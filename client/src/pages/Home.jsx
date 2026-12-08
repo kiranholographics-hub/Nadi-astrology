@@ -297,7 +297,14 @@ export default function Home() {
       )}
 
       <section className="section-tight">
-        <div className="wrap">
+        <div className="wrap stack" style={{ '--gap': '12px' }}>
+          <Link to="/rashi-nakshatra-calculator" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
+            <span className="stack" style={{ '--gap': '4px' }}>
+              <span className="serif" style={{ fontSize: 24 }}>{t('Find your rashi & nakshatra', 'अपनी राशि और नक्षत्र जानें')}</span>
+              <span className="muted">{t('Moon sign, nakshatra and pada, name letters, Lagna and dasha from your birth details — free.', 'जन्म विवरण से चंद्र राशि, नक्षत्र और चरण, नाम अक्षर, लग्न और दशा — मुफ़्त।')}</span>
+            </span>
+            <span className="link-arrow">{t('Calculate', 'गणना करें')} →</span>
+          </Link>
           <Link to="/rahu-kaal-jaipur" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
             <span className="stack" style={{ '--gap': '4px' }}>
               <span className="serif" style={{ fontSize: 24 }}>{t('Rahu Kaal & Choghadiya today', 'आज का राहु काल और चौघड़िया')}</span>
