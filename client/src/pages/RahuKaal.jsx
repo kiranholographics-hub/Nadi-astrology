@@ -282,6 +282,7 @@ export default function RahuKaal() {
         <div className="wrap row center" style={{ '--gap': '14px', justifyContent: 'center' }}>
           <Link to="/kp-prashna" className="btn">{t('Ask one question with KP Prashna', 'केपी प्रश्न से एक सवाल पूछें')}</Link>
           <Link to="/vedic-astrology" className="btn-ghost">{t('Muhurat from your birth chart', 'कुंडली से मुहूर्त')}</Link>
+          <Link to="/rashi-nakshatra-calculator" className="btn-ghost">{t('Find your rashi & nakshatra', 'अपनी राशि और नक्षत्र जानें')}</Link>
         </div>
       </section>
     </PageShell>
