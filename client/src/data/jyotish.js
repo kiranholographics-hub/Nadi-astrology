@@ -13,7 +13,7 @@ export function julianDay(y, m, d, hour, minute, utcOffset) {
 }
 
 // ΔT (TT − UT) in seconds, rough polynomial fits (Espenak & Meeus) — a few seconds is plenty here.
-function deltaT(jd) {
+export function deltaT(jd) {
   const y = 2000 + (jd - 2451545) / 365.25;
   if (y < 1900) return 0;
   if (y < 1920) { const t = y - 1900; return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * t ** 3 - 0.000197 * t ** 4; }
