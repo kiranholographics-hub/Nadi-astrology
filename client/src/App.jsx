@@ -24,6 +24,7 @@ import Gallery from './pages/Gallery.jsx';
 import CountryPage from './pages/CountryPage.jsx';
 import RahuKaal from './pages/RahuKaal.jsx';
 import RashiCalculator from './pages/RashiCalculator.jsx';
+import AajKaPanchang from './pages/AajKaPanchang.jsx';
 
 // Admin is loaded only when someone opens /admin, so the public site stays light.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -52,6 +53,7 @@ function SiteRoutes() {
       <Route path="rahu-kaal-jaipur" element={<RahuKaal />} />
       <Route path="rahu-kaal/:city" element={<RahuKaal />} />
       <Route path="rashi-nakshatra-calculator" element={<RashiCalculator />} />
+      <Route path="aaj-ka-panchang" element={<AajKaPanchang />} />
       <Route path="blog" element={<BlogList />} />
       <Route path="blog/:slug" element={<BlogPost />} />
       <Route path="privacy-policy" element={<Legal page="privacy-policy" />} />

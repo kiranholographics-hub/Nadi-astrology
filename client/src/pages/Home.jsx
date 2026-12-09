@@ -298,6 +298,13 @@ export default function Home() {
 
       <section className="section-tight">
         <div className="wrap stack" style={{ '--gap': '12px' }}>
+          <Link to="/aaj-ka-panchang" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
+            <span className="stack" style={{ '--gap': '4px' }}>
+              <span className="serif" style={{ fontSize: 24 }}>{t('Aaj Ka Panchang', 'आज का पंचांग')}</span>
+              <span className="muted">{t('Today’s tithi, nakshatra, yoga and karana with end times, and the next Ekadashi and Purnima.', 'आज की तिथि, नक्षत्र, योग और करण समाप्ति समय के साथ, और अगली एकादशी व पूर्णिमा।')}</span>
+            </span>
+            <span className="link-arrow">{t('See today’s panchang', 'आज का पंचांग देखें')} →</span>
+          </Link>
           <Link to="/rashi-nakshatra-calculator" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
             <span className="stack" style={{ '--gap': '4px' }}>
               <span className="serif" style={{ fontSize: 24 }}>{t('Find your rashi & nakshatra', 'अपनी राशि और नक्षत्र जानें')}</span>
