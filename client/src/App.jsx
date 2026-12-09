@@ -26,6 +26,7 @@ import RahuKaal from './pages/RahuKaal.jsx';
 import RashiCalculator from './pages/RashiCalculator.jsx';
 import AajKaPanchang from './pages/AajKaPanchang.jsx';
 import TithiYear from './pages/TithiYear.jsx';
+import HinduCalendar from './pages/HinduCalendar.jsx';
 
 // Admin is loaded only when someone opens /admin, so the public site stays light.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -57,6 +58,8 @@ function SiteRoutes() {
       <Route path="aaj-ka-panchang" element={<AajKaPanchang />} />
       <Route path="ekadashi-2027" element={<TithiYear kind="ekadashi" year={2027} />} />
       <Route path="purnima-amavasya-2027" element={<TithiYear kind="purnima-amavasya" year={2027} />} />
+      <Route path="hindu-calendar-2027" element={<HinduCalendar />} />
+      <Route path="hindu-calendar-2027/:month" element={<HinduCalendar />} />
       <Route path="blog" element={<BlogList />} />
       <Route path="blog/:slug" element={<BlogPost />} />
       <Route path="privacy-policy" element={<Legal page="privacy-policy" />} />

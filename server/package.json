@@ -10,7 +10,8 @@
     "seed": "node src/seed/seed.js",
     "build:client": "node scripts/build-client.js",
     "pm2": "pm2 start deploy/ecosystem.config.cjs --env production",
-    "admin:create": "node scripts/create-admin.js"
+    "admin:create": "node scripts/create-admin.js",
+    "check": "node scripts/check-seed.js"
   },
   "dependencies": {
     "compression": "^1.7.5",
@@ -24,7 +25,7 @@
     "multer": "^1.4.5-lts.1",
     "sanitize-html": "^2.13.1"
   },
-  "description": "Pt. Rajneesh Sharma website — API + server for the built React site",
+  "description": "Pt. Rajneesh Sharma website \u2014 API + server for the built React site",
   "engines": {
     "node": ">=18.18"
   }
