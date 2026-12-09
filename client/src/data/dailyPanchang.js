@@ -151,3 +151,66 @@ export function istParts(jd) {
   const t = new Date(ms);
   return { date: { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }, minutes: t.getUTCHours() * 60 + t.getUTCMinutes() };
 }
+
+// Amanta month (0 = Chaitra) and Adhik flag for the lunar month containing jd.
+export function lunarMonthAt(jd) {
+  const e = pos(jd).elong;
+  const prevNM = newMoonNear(jd - e / 12.19);
+  const nextNM = newMoonNear(jd + (360 - e) / 12.19);
+  const s1 = Math.floor(pos(prevNM).sunSid / 30);
+  const s2 = Math.floor(pos(nextNM).sunSid / 30);
+  return { amanta: (s1 + 1) % 12, adhik: s1 === s2 };
+}
+
+const EKADASHI_SHUKLA = [['Kamada', 'कामदा'], ['Mohini', 'मोहिनी'], ['Nirjala', 'निर्जला'], ['Devshayani', 'देवशयनी'], ['Shravana Putrada', 'श्रावण पुत्रदा'], ['Parivartini', 'परिवर्तिनी'], ['Papankusha', 'पापांकुशा'], ['Devutthana (Prabodhini)', 'देवउठनी (प्रबोधिनी)'], ['Mokshada', 'मोक्षदा'], ['Pausha Putrada', 'पौष पुत्रदा'], ['Jaya', 'जया'], ['Amalaki', 'आमलकी']];
+const EKADASHI_KRISHNA = [['Varuthini', 'वरूथिनी'], ['Apara', 'अपरा'], ['Yogini', 'योगिनी'], ['Kamika', 'कामिका'], ['Aja', 'अजा'], ['Indira', 'इंदिरा'], ['Rama', 'रमा'], ['Utpanna', 'उत्पन्ना'], ['Saphala', 'सफला'], ['Shattila', 'षटतिला'], ['Vijaya', 'विजया'], ['Papmochani', 'पापमोचनी']];
+// Only festivals kept on the day the tithi is current at sunrise (evening / night ones such as Holika Dahan
+// or Sharad Purnima follow other rules and are left out).
+const PURNIMA_FEST = { 0: L('Hanuman Jayanti', 'हनुमान जयंती'), 1: L('Buddha Purnima', 'बुद्ध पूर्णिमा'), 3: L('Guru Purnima', 'गुरु पूर्णिमा'), 4: L('Raksha Bandhan', 'रक्षा बंधन'), 7: L('Kartik Purnima snan', 'कार्तिक पूर्णिमा स्नान'), 10: L('Magh Purnima snan', 'माघ पूर्णिमा स्नान') };
+// keyed by the purnimanta month of the Amavasya
+const AMAVASYA_FEST = { 2: L('Shani Jayanti', 'शनि जयंती'), 4: L('Hariyali Amavasya', 'हरियाली अमावस्या'), 7: L('Diwali (Lakshmi Puja)', 'दीपावली (लक्ष्मी पूजा)'), 10: L('Mauni Amavasya', 'मौनी अमावस्या') };
+
+// Every Ekadashi, Purnima and Amavasya whose tithi starts in `year`, with start / end (JD UT), the
+// civil date whose sunrise (at `city`) falls inside the tithi, its name and the festival linked to it.
+export function yearTithis(year, city, kinds = ['ekadashi', 'purnima', 'amavasya']) {
+  const start = Date.UTC(year, 0, 1) / 86400000 + 2440587.5 - IST / 24;
+  const stop = Date.UTC(year + 1, 0, 1) / 86400000 + 2440587.5 - IST / 24;
+  const kindOf = (i) => (i === 10 || i === 25 ? 'ekadashi' : i === 14 ? 'purnima' : i === 29 ? 'amavasya' : null);
+  const out = [];
+  let jd = start;
+  let first = true;
+  while (jd < stop) {
+    const { idx, end } = limb('tithi', jd);
+    const kind = kindOf(idx);
+    if (!first && kind && kinds.includes(kind)) {
+      const mid = (jd + end) / 2;
+      const { amanta, adhik } = lunarMonthAt(mid);
+      const shukla = idx < 15;
+      const purn = shukla || adhik ? amanta : (amanta + 1) % 12;
+      // day of observance: the first civil day whose sunrise is inside the tithi, else the day it starts
+      const s = istParts(jd).date;
+      let day = null;
+      for (let k = 0; k < 3 && !day; k++) {
+        const dd = addDays(s, k);
+        const rise = jdOf(dd, sunTimes(dd, city.lat, city.lon).sunrise);
+        if (rise >= jd && rise < end) day = dd;
+      }
+      let name;
+      let festival = null;
+      if (kind === 'ekadashi') {
+        const [en, hi] = adhik ? (shukla ? ['Padmini', 'पद्मिनी'] : ['Parama', 'परमा']) : (shukla ? EKADASHI_SHUKLA : EKADASHI_KRISHNA)[amanta];
+        name = L(`${en} Ekadashi`, `${hi} एकादशी`);
+      } else if (kind === 'purnima') {
+        name = L(`${adhik ? 'Adhik ' : ''}${MONTHS[purn].en} Purnima`, `${adhik ? 'अधिक ' : ''}${MONTHS[purn].hi} पूर्णिमा`);
+        if (!adhik) festival = PURNIMA_FEST[purn] || null;
+      } else {
+        name = L(`${adhik ? 'Adhik ' : ''}${MONTHS[purn].en} Amavasya`, `${adhik ? 'अधिक ' : ''}${MONTHS[purn].hi} अमावस्या`);
+        if (!adhik) festival = AMAVASYA_FEST[purn] || null;
+      }
+      out.push({ kind, idx, start: jd, end, day: day || s, shukla, amanta, purnimanta: purn, adhik, name, festival, paksha: shukla ? L('Shukla', 'शुक्ल') : L('Krishna', 'कृष्ण') });
+    }
+    first = false;
+    jd = end + 1e-6;
+  }
+  return out;
+}

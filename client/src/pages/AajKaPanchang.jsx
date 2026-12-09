@@ -161,6 +161,7 @@ export default function AajKaPanchang() {
               </tbody>
             </table>
           </div>
+          <p className="body" style={{ margin: 0 }}><Link to="/ekadashi-2027">{t('Ekadashi 2027 — full list', 'एकादशी 2027 — पूरी सूची')} →</Link> · <Link to="/purnima-amavasya-2027">{t('Purnima & Amavasya 2027', 'पूर्णिमा और अमावस्या 2027')} →</Link></p>
           <p className="muted" style={{ fontSize: 14 }}>{t('These are the tithi times. The day a vrat is kept follows its own rules (for example the tithi at sunrise, or at moonrise for some Purnima fasts), so the fasting date can be the next day.', 'ये तिथि के समय हैं। व्रत किस दिन रखा जाए, इसके अपने नियम हैं (जैसे सूर्योदय के समय की तिथि, या कुछ पूर्णिमा व्रतों में चंद्रोदय के समय की), इसलिए व्रत की तारीख अगले दिन भी हो सकती है।')}</p>
         </div>
       </section>
