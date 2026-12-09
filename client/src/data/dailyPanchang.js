@@ -214,3 +214,52 @@ export function yearTithis(year, city, kinds = ['ekadashi', 'purnima', 'amavasya
   }
   return out;
 }
+
+const SIGNS = [['Mesha', 'मेष'], ['Vrishabha', 'वृषभ'], ['Mithuna', 'मिथुन'], ['Karka', 'कर्क'], ['Simha', 'सिंह'], ['Kanya', 'कन्या'], ['Tula', 'तुला'], ['Vrishchika', 'वृश्चिक'], ['Dhanu', 'धनु'], ['Makara', 'मकर'], ['Kumbha', 'कुंभ'], ['Meena', 'मीन']];
+
+// The twelve solar ingresses (sidereal) of a year: { sign, jd, name }.
+export function sankrantis(year) {
+  const start = Date.UTC(year, 0, 1) / 86400000 + 2440587.5 - IST / 24;
+  const stop = Date.UTC(year + 1, 0, 1) / 86400000 + 2440587.5 - IST / 24;
+  const out = [];
+  let prev = Math.floor(pos(start).sunSid / 30);
+  for (let jd = start + 1; jd <= stop; jd += 1) {
+    const s = Math.floor(pos(jd).sunSid / 30);
+    if (s !== prev) {
+      let lo = jd - 1;
+      let hi = jd;
+      for (let k = 0; k < 40; k++) {
+        const mid = (lo + hi) / 2;
+        if (Math.floor(pos(mid).sunSid / 30) === prev) lo = mid;
+        else hi = mid;
+      }
+      if (hi < stop) out.push({ sign: s, jd: hi, name: L(`${SIGNS[s][0]} Sankranti`, `${SIGNS[s][1]} संक्रांति`) });
+      prev = s;
+    }
+  }
+  return out;
+}
+
+const monthCache = new Map();
+// Every day of a month at a place: the panchang at sunrise plus the named days that fall on it.
+export function monthCalendar(year, month, city) {
+  const key = `${year}-${month}-${city.id}`;
+  if (monthCache.has(key)) return monthCache.get(key);
+  const named = yearTithis(year, city).filter((x) => x.day.m === month && x.day.y === year);
+  const sank = sankrantis(year).filter((x) => istParts(x.jd).date.m === month);
+  const days = [];
+  for (let d = 1; d <= new Date(Date.UTC(year, month, 0)).getUTCDate(); d++) {
+    const date = { y: year, m: month, d };
+    const p = dailyPanchang(date, city);
+    days.push({
+      date, sunrise: p.sunrise, sunset: p.sunset,
+      tithi: p.tithi[0], nakshatra: p.nakshatra[0], yoga: p.yoga[0],
+      paksha: p.paksha, purnimanta: p.purnimanta, amanta: p.amanta, adhik: p.adhik,
+      events: named.filter((x) => x.day.d === d),
+      sankranti: sank.filter((x) => istParts(x.jd).date.d === d),
+    });
+  }
+  const res = { days, named, sankrantis: sank };
+  monthCache.set(key, res);
+  return res;
+}

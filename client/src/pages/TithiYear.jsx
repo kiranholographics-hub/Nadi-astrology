@@ -143,6 +143,7 @@ export default function TithiYear({ kind, year }) {
       <section className="section-tight">
         <div className="wrap row center" style={{ '--gap': '14px', justifyContent: 'center' }}>
           <Link to="/aaj-ka-panchang" className="btn-ghost">{t('Aaj Ka Panchang', 'आज का पंचांग')}</Link>
+          <Link to={`/hindu-calendar-${year}`} className="btn-ghost">{t(`Hindu Calendar ${year}`, `हिंदू कैलेंडर ${year}`)}</Link>
           <Link to={isE ? `/purnima-amavasya-${year}` : `/ekadashi-${year}`} className="btn-ghost">{isE ? t(`Purnima & Amavasya ${year}`, `पूर्णिमा और अमावस्या ${year}`) : t(`Ekadashi ${year}`, `एकादशी ${year}`)}</Link>
           <Link to="/vedic-astrology" className="btn">{t('Ask for a muhurat', 'मुहूर्त पूछें')}</Link>
         </div>

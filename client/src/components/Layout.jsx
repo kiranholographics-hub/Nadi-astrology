@@ -155,6 +155,7 @@ function Footer({ disclaimer = DISCLAIMER.default }) {
           <Link to="/blog">{t('Blog', 'ब्लॉग')}</Link>
           <Link to="/aaj-ka-panchang">{t('Aaj Ka Panchang', 'आज का पंचांग')}</Link>
           <Link to="/ekadashi-2027">{t('Ekadashi 2027', 'एकादशी 2027')}</Link>
+          <Link to="/hindu-calendar-2027">{t('Hindu Calendar 2027', 'हिंदू कैलेंडर 2027')}</Link>
           <Link to="/rahu-kaal-jaipur">{t('Rahu Kaal Today', 'आज का राहु काल')}</Link>
           <Link to="/rashi-nakshatra-calculator">{t('Rashi & Nakshatra Calculator', 'राशि और नक्षत्र कैलकुलेटर')}</Link>
           <a href={SITE.youtube}>YouTube</a>
