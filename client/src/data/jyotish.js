@@ -78,10 +78,13 @@ function nutation(T) {
   return (-17.2 * Math.sin(rad(omega)) - 1.32 * Math.sin(rad(2 * L)) - 0.23 * Math.sin(rad(2 * Lp)) + 0.21 * Math.sin(rad(2 * omega))) / 3600;
 }
 
-// Lahiri ayanamsa, degrees (23°51'11" at J2000 plus general precession).
+// Lahiri ayanamsa, degrees: 23°15′00.658″ on 21 March 1956 (the Indian Calendar Reform Committee's
+// definition), carried to other dates with the general precession in longitude.
+const precession = (T) => (5029.0966 * T + 1.11113 * T * T) / 3600;
+const T1956 = (2435553.5 - 2451545) / 36525;
 export function ayanamsa(jde) {
   const T = (jde - 2451545) / 36525;
-  return 23.85306 + (5029.0966 * T + 1.11113 * T * T) / 3600;
+  return 23.250183 + precession(T) - precession(T1956);
 }
 
 // Tropical ascendant (degrees) for a Julian Day (UT), latitude and east longitude.

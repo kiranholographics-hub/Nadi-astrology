@@ -52137,9 +52137,11 @@ function nutation(T) {
   const Lp = 218.3165 + 481267.8813 * T;
   return (-17.2 * Math.sin(rad(omega)) - 1.32 * Math.sin(rad(2 * L2)) - 0.23 * Math.sin(rad(2 * Lp)) + 0.21 * Math.sin(rad(2 * omega))) / 3600;
 }
+const precession = (T) => (5029.0966 * T + 1.11113 * T * T) / 3600;
+const T1956 = (24355535e-1 - 2451545) / 36525;
 function ayanamsa(jde) {
   const T = (jde - 2451545) / 36525;
-  return 23.85306 + (5029.0966 * T + 1.11113 * T * T) / 3600;
+  return 23.250183 + precession(T) - precession(T1956);
 }
 function ascendant(jd, lat, lon) {
   const T = (jd - 2451545) / 36525;
