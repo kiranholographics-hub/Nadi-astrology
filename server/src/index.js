@@ -62,8 +62,13 @@ async function start() {
     let added = 0;
     for (const p of posts) {
       if (await Post.exists({ slug: p.slug })) continue;
-      await Post.create({ ...p, content: cleanHtml(p.content), contentHi: cleanHtml(p.contentHi), status: 'draft', allCountries: true });
-      added++;
+      // one bad article must never stop the server from starting
+      try {
+        await Post.create({ ...p, content: cleanHtml(p.content), contentHi: cleanHtml(p.contentHi), status: 'draft', allCountries: true });
+        added++;
+      } catch (err) {
+        console.error(`[seed] could not add blog draft "${p.slug}": ${err.message}`);
+      }
     }
     await SeedState.create({ key });
     console.log(`[seed] added ${added} blog drafts (${key})`);

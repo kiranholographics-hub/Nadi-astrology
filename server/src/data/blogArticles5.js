@@ -471,7 +471,7 @@ export const blogPosts5 = [
     excerpt: 'Why Makar Sankranti falls on 15 January in 2027, when the Sun enters Makara, how the punya kaal is decided, and what is done on the day.',
     excerptHi: '2027 में मकर संक्रांति 15 जनवरी को क्यों है, सूर्य मकर में कब प्रवेश करता है, पुण्य काल कैसे तय होता है, और इस दिन क्या किया जाता है।',
     seoTitle: 'Makar Sankranti 2027 Date, Time & Punya Kaal',
-    metaDescription: 'Makar Sankranti 2027 is on Friday, 15 January: the Sun enters Makara at about 9:11 PM IST on 14 January, so the punya kaal is from sunrise on the 15th. Rituals and meaning.',
+    metaDescription: 'Makar Sankranti 2027 is on Friday, 15 January: the Sun enters Makara at about 9:11 PM IST on the 14th, so punya kaal is from sunrise on the 15th.',
     content: `
 <p>Makar Sankranti marks the Sun’s entry into Makara (Capricorn) in the sidereal zodiac. Unlike most Hindu festivals it follows the Sun, not the Moon, which is why it comes on 14 or 15 January almost every year. In <strong>2027 it falls on Friday, 15 January</strong>.</p>
 
@@ -605,7 +605,7 @@ export const blogPosts5 = [
     excerpt: 'The right zones for a toilet and a bathroom, which way the WC should face, where water should drain, and simple fixes for a toilet in the north-east.',
     excerptHi: 'शौचालय और बाथरूम के लिए सही ज़ोन, WC का मुख किधर हो, पानी की निकासी कहाँ हो, और उत्तर-पूर्व में बने शौचालय के सरल सुधार।',
     seoTitle: 'Toilet Vastu: Best Direction, WC Facing & Remedies',
-    metaDescription: 'Toilet and bathroom Vastu: best zones (west, north-west, south of south-west), WC facing north-south, drainage, exhaust, colours, and remedies for a toilet in the north-east.',
+    metaDescription: 'Toilet and bathroom Vastu: best zones (west, north-west), WC facing north-south, drainage, exhaust, colours, and remedies for a toilet in the north-east.',
     content: `
 <p>A toilet is where waste leaves the house, so Vastu Shastra is careful about where it goes. A toilet in the wrong zone is one of the most common Vastu faults in modern flats, where space is tight. The good news is that most of it can be managed without breaking walls.</p>
 
