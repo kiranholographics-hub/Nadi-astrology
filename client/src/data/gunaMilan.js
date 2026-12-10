@@ -180,3 +180,10 @@ export function verdict(total) {
 }
 
 export const GUNA_INTERNALS = { NAK_YONI, YONI_TABLE, NAK_GANA, VASHYA_TABLE, maitriScore };
+
+// Per-nakshatra attributes used by the nakshatra pages
+export const nakAttributes = (nak) => ({
+  gana: GANA_NAMES[NAK_GANA[nak]],
+  yoni: YONI_NAMES[NAK_YONI[nak]],
+  nadi: NADI_NAMES[nadiOf(nak)],
+});

@@ -250,6 +250,7 @@ export default function GunaMilan() {
         <div className="wrap row center" style={{ '--gap': '14px', justifyContent: 'center' }}>
           <Link to="/rashi-nakshatra-calculator" className="btn-ghost">{t('Find your rashi & nakshatra', 'अपनी राशि और नक्षत्र जानें')}</Link>
           <Link to="/kundli-milan" className="btn-ghost">{t('Kundli Milan consultation', 'कुंडली मिलान परामर्श')}</Link>
+          <Link to="/nakshatra" className="btn-ghost">{t('Nakshatra compatibility', 'नक्षत्र मिलान')}</Link>
           <Link to="/blog/guna-milan-36-gunas-explained" className="btn-ghost">{t('36 gunas explained', '36 गुण विस्तार से')}</Link>
           <Link to="/aaj-ka-panchang" className="btn-ghost">{t('Aaj Ka Panchang', 'आज का पंचांग')}</Link>
         </div>

@@ -69,7 +69,7 @@ function requireReact_production_min() {
     if (a && a.defaultProps) for (d in g = a.defaultProps, g) void 0 === c[d] && (c[d] = g[d]);
     return { $$typeof: l2, type: a, key: k, ref: h, props: c, _owner: K.current };
   }
-  function N(a, b) {
+  function N2(a, b) {
     return { $$typeof: l2, type: a.type, key: b, ref: a.ref, props: a.props, _owner: a._owner };
   }
   function O(a) {
@@ -104,7 +104,7 @@ function requireReact_production_min() {
     }
     if (h) return h = a, c = c(h), a = "" === d ? "." + Q(h, 0) : d, I(c) ? (e = "", null != a && (e = a.replace(P, "$&/") + "/"), R(c, b, e, "", function(a2) {
       return a2;
-    })) : null != c && (O(c) && (c = N(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P, "$&/") + "/") + a)), b.push(c)), 1;
+    })) : null != c && (O(c) && (c = N2(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P, "$&/") + "/") + a)), b.push(c)), 1;
     h = 0;
     d = "" === d ? "." : d + ":";
     if (I(a)) for (var g = 0; g < a.length; g++) {
@@ -3852,7 +3852,7 @@ function requireReactDomServerLegacy_node_production_min() {
   function mb(a, b) {
     return a === b && (0 !== a || 1 / a === 1 / b) || a !== a && b !== b;
   }
-  var nb = "function" === typeof Object.is ? Object.is : mb, H = null, ob = null, I = null, J = null, K = false, L2 = false, M = 0, N = null, O = 0;
+  var nb = "function" === typeof Object.is ? Object.is : mb, H = null, ob = null, I = null, J = null, K = false, L2 = false, M = 0, N2 = null, O = 0;
   function P() {
     if (null === H) throw Error("Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:\n1. You might have mismatching versions of React and the renderer (such as React DOM)\n2. You might be breaking the Rules of Hooks\n3. You might have more than one copy of React in the same app\nSee https://reactjs.org/link/invalid-hook-call for tips about how to debug and fix this problem.");
     return H;
@@ -3870,7 +3870,7 @@ function requireReactDomServerLegacy_node_production_min() {
     L2 = false;
     I = null;
     O = 0;
-    J = N = null;
+    J = N2 = null;
   }
   function ub(a, b) {
     return "function" === typeof b ? b(a) : b;
@@ -3881,8 +3881,8 @@ function requireReactDomServerLegacy_node_production_min() {
     if (K) {
       var d = J.queue;
       b = d.dispatch;
-      if (null !== N && (c = N.get(d), void 0 !== c)) {
-        N.delete(d);
+      if (null !== N2 && (c = N2.get(d), void 0 !== c)) {
+        N2.delete(d);
         d = J.memoizedState;
         do
           d = a(d, c.action), c = c.next;
@@ -3923,7 +3923,7 @@ function requireReactDomServerLegacy_node_production_min() {
   }
   function wb(a, b, c) {
     if (25 <= O) throw Error("Too many re-renders. React limits the number of renders to prevent an infinite loop.");
-    if (a === H) if (L2 = true, a = { action: c, next: null }, null === N && (N = /* @__PURE__ */ new Map()), c = N.get(b), void 0 === c) N.set(b, a);
+    if (a === H) if (L2 = true, a = { action: c, next: null }, null === N2 && (N2 = /* @__PURE__ */ new Map()), c = N2.get(b), void 0 === c) N2.set(b, a);
     else {
       for (b = c; null !== b.next; ) b = b.next;
       b.next = a;
@@ -4948,7 +4948,7 @@ function requireReactDomServer_node_production_min() {
   }
   var Ja = x(' selected=""');
   function Ka(a, b, c, d) {
-    a.push(N(c));
+    a.push(N2(c));
     var f = c = null, e;
     for (e in b) if (y.call(b, e)) {
       var g = b[e];
@@ -4968,7 +4968,7 @@ function requireReactDomServer_node_production_min() {
     return "string" === typeof c ? (a.push(F(c)), null) : c;
   }
   var La = x("\n"), Ma = /^[a-zA-Z][a-zA-Z:_\.\-\d]*$/, Na = /* @__PURE__ */ new Map();
-  function N(a) {
+  function N2(a) {
     var b = Na.get(a);
     if (void 0 === b) {
       if (!Ma.test(a)) throw Error("Invalid tag: " + a);
@@ -4981,7 +4981,7 @@ function requireReactDomServer_node_production_min() {
   function Pa(a, b, c, d, f) {
     switch (b) {
       case "select":
-        a.push(N("select"));
+        a.push(N2("select"));
         var e = null, g = null;
         for (p in c) if (y.call(c, p)) {
           var h = c[p];
@@ -5004,7 +5004,7 @@ function requireReactDomServer_node_production_min() {
         return e;
       case "option":
         g = f.selectedValue;
-        a.push(N("option"));
+        a.push(N2("option"));
         var m = h = null, n = null;
         var p = null;
         for (e in c) if (y.call(c, e)) {
@@ -5037,7 +5037,7 @@ function requireReactDomServer_node_production_min() {
         M(a, p, h);
         return h;
       case "textarea":
-        a.push(N("textarea"));
+        a.push(N2("textarea"));
         p = g = e = null;
         for (h in c) if (y.call(c, h) && (m = c[h], null != m)) switch (h) {
           case "children":
@@ -5065,7 +5065,7 @@ function requireReactDomServer_node_production_min() {
         null !== e && a.push(F("" + e));
         return null;
       case "input":
-        a.push(N("input"));
+        a.push(N2("input"));
         m = p = h = e = null;
         for (g in c) if (y.call(c, g) && (n = c[g], null != n)) switch (g) {
           case "children":
@@ -5091,7 +5091,7 @@ function requireReactDomServer_node_production_min() {
         a.push(Ha);
         return null;
       case "menuitem":
-        a.push(N("menuitem"));
+        a.push(N2("menuitem"));
         for (var C in c) if (y.call(c, C) && (e = c[C], null != e)) switch (C) {
           case "children":
           case "dangerouslySetInnerHTML":
@@ -5102,7 +5102,7 @@ function requireReactDomServer_node_production_min() {
         a.push(L2);
         return null;
       case "title":
-        a.push(N("title"));
+        a.push(N2("title"));
         e = null;
         for (v in c) if (y.call(c, v) && (g = c[v], null != g)) switch (v) {
           case "children":
@@ -5117,7 +5117,7 @@ function requireReactDomServer_node_production_min() {
         return e;
       case "listing":
       case "pre":
-        a.push(N(b));
+        a.push(N2(b));
         g = e = null;
         for (m in c) if (y.call(c, m) && (h = c[m], null != h)) switch (m) {
           case "children":
@@ -5152,7 +5152,7 @@ function requireReactDomServer_node_production_min() {
       case "source":
       case "track":
       case "wbr":
-        a.push(N(b));
+        a.push(N2(b));
         for (var D in c) if (y.call(c, D) && (e = c[D], null != e)) switch (D) {
           case "children":
           case "dangerouslySetInnerHTML":
@@ -5180,7 +5180,7 @@ function requireReactDomServer_node_production_min() {
         );
       default:
         if (-1 === b.indexOf("-") && "string" !== typeof c.is) return Ka(a, c, b, d);
-        a.push(N(b));
+        a.push(N2(b));
         g = e = null;
         for (n in c) if (y.call(c, n) && (h = c[n], null != h)) switch (n) {
           case "children":
@@ -18200,7 +18200,7 @@ function requireScheduler_production_min() {
         v = null, y = c, z = false;
       }
     }
-    var N = false, O = null, L2 = -1, P = 5, Q = -1;
+    var N2 = false, O = null, L2 = -1, P = 5, Q = -1;
     function M() {
       return exports.unstable_now() - Q < P ? false : true;
     }
@@ -18212,9 +18212,9 @@ function requireScheduler_production_min() {
         try {
           b = O(true, a);
         } finally {
-          b ? S() : (N = false, O = null);
+          b ? S() : (N2 = false, O = null);
         }
-      } else N = false;
+      } else N2 = false;
     }
     var S;
     if ("function" === typeof F) S = function() {
@@ -18231,7 +18231,7 @@ function requireScheduler_production_min() {
     };
     function I(a) {
       O = a;
-      N || (N = true, S());
+      N2 || (N2 = true, S());
     }
     function K(a, b) {
       L2 = D(function() {
@@ -21603,7 +21603,7 @@ function requireReactDom_production_min() {
     for (var a = 0; a < Dh.length; a++) Dh[a]._workInProgressVersionPrimary = null;
     Dh.length = 0;
   }
-  var Fh = ua.ReactCurrentDispatcher, Gh = ua.ReactCurrentBatchConfig, Hh = 0, M = null, N = null, O = null, Ih = false, Jh = false, Kh = 0, Lh = 0;
+  var Fh = ua.ReactCurrentDispatcher, Gh = ua.ReactCurrentBatchConfig, Hh = 0, M = null, N2 = null, O = null, Ih = false, Jh = false, Kh = 0, Lh = 0;
   function P() {
     throw Error(p(321));
   }
@@ -21627,16 +21627,16 @@ function requireReactDom_production_min() {
         Kh = 0;
         if (25 <= f) throw Error(p(301));
         f += 1;
-        O = N = null;
+        O = N2 = null;
         b.updateQueue = null;
         Fh.current = Qh;
         a = c(d, e);
       } while (Jh);
     }
     Fh.current = Rh;
-    b = null !== N && null !== N.next;
+    b = null !== N2 && null !== N2.next;
     Hh = 0;
-    O = N = M = null;
+    O = N2 = M = null;
     Ih = false;
     if (b) throw Error(p(300));
     return a;
@@ -21652,16 +21652,16 @@ function requireReactDom_production_min() {
     return O;
   }
   function Uh() {
-    if (null === N) {
+    if (null === N2) {
       var a = M.alternate;
       a = null !== a ? a.memoizedState : null;
-    } else a = N.next;
+    } else a = N2.next;
     var b = null === O ? M.memoizedState : O.next;
-    if (null !== b) O = b, N = a;
+    if (null !== b) O = b, N2 = a;
     else {
       if (null === a) throw Error(p(310));
-      N = a;
-      a = { memoizedState: N.memoizedState, baseState: N.baseState, baseQueue: N.baseQueue, queue: N.queue, next: null };
+      N2 = a;
+      a = { memoizedState: N2.memoizedState, baseState: N2.baseState, baseQueue: N2.baseQueue, queue: N2.queue, next: null };
       null === O ? M.memoizedState = O = a : O = O.next = a;
     }
     return O;
@@ -21673,7 +21673,7 @@ function requireReactDom_production_min() {
     var b = Uh(), c = b.queue;
     if (null === c) throw Error(p(311));
     c.lastRenderedReducer = a;
-    var d = N, e = d.baseQueue, f = c.pending;
+    var d = N2, e = d.baseQueue, f = c.pending;
     if (null !== f) {
       if (null !== e) {
         var g = e.next;
@@ -21810,8 +21810,8 @@ function requireReactDom_production_min() {
     var e = Uh();
     d = void 0 === d ? null : d;
     var f = void 0;
-    if (null !== N) {
-      var g = N.memoizedState;
+    if (null !== N2) {
+      var g = N2.memoizedState;
       f = g.destroy;
       if (null !== d && Mh(d, g.deps)) {
         e.memoizedState = bi(b, c, f, d);
@@ -22027,7 +22027,7 @@ function requireReactDom_production_min() {
     useDebugValue: ri,
     useDeferredValue: function(a) {
       var b = Uh();
-      return ui(b, N.memoizedState, a);
+      return ui(b, N2.memoizedState, a);
     },
     useTransition: function() {
       var a = Wh(Vh)[0], b = Uh().memoizedState;
@@ -22041,7 +22041,7 @@ function requireReactDom_production_min() {
     return Xh(Vh);
   }, useDebugValue: ri, useDeferredValue: function(a) {
     var b = Uh();
-    return null === N ? b.memoizedState = a : ui(b, N.memoizedState, a);
+    return null === N2 ? b.memoizedState = a : ui(b, N2.memoizedState, a);
   }, useTransition: function() {
     var a = Xh(Vh)[0], b = Uh().memoizedState;
     return [a, b];
@@ -24131,7 +24131,7 @@ function requireReactDom_production_min() {
           Ih = false;
         }
         Hh = 0;
-        O = N = M = null;
+        O = N2 = M = null;
         Jh = false;
         Kh = 0;
         nk.current = null;
@@ -47619,6 +47619,7 @@ function Footer({ disclaimer = DISCLAIMER.default }) {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/ekadashi-2027", children: t("Ekadashi 2027", "एकादशी 2027") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/hindu-calendar-2027", children: t("Hindu Calendar 2027", "हिंदू कैलेंडर 2027") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/rahu-kaal-jaipur", children: t("Rahu Kaal Today", "आज का राहु काल") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/nakshatra", children: t("27 Nakshatras", "27 नक्षत्र") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/guna-milan-calculator", children: t("Guna Milan Calculator", "गुण मिलान कैलकुलेटर") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/rashi-nakshatra-calculator", children: t("Rashi & Nakshatra Calculator", "राशि और नक्षत्र कैलकुलेटर") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: SITE.youtube, children: "YouTube" }),
@@ -48040,80 +48041,80 @@ function BlogPost() {
     }
   );
 }
-const L$s = (en, hi) => ({ en, hi });
+const L$u = (en, hi) => ({ en, hi });
 const YT_VIDEOS = [
-  { youtubeId: "epBUAZBx6zU", cat: "Pandit ji", title: L$s("Pt. Rajneesh Sharma — Astro & Vastu Consultant, Nadi Astrology", "पं. रजनीश शर्मा — एस्ट्रो व वास्तु कंसल्टेंट, नाड़ी ज्योतिष") },
-  { youtubeId: "7jMrmJWPYBg", cat: "Pandit ji", title: L$s("Is your golden period starting? Jupiter transit 2026", "क्या शुरू होने वाला है आपका स्वर्णिम समय? गुरु गोचर 2026") },
-  { youtubeId: "zrz-VDAcWVo", cat: "Pandit ji", title: L$s("Shani Sade Sati: don’t fear it — remedies that help", "शनि साढ़ेसाती से डरें नहीं! ये उपाय करें") },
-  { youtubeId: "9LcwWW0fKGc", cat: "Pandit ji", title: L$s("Why do breakups happen even after love? The astrology reason", "प्यार होने के बाद भी ब्रेकअप क्यों होता है? ज्योतिषीय कारण") }
+  { youtubeId: "epBUAZBx6zU", cat: "Pandit ji", title: L$u("Pt. Rajneesh Sharma — Astro & Vastu Consultant, Nadi Astrology", "पं. रजनीश शर्मा — एस्ट्रो व वास्तु कंसल्टेंट, नाड़ी ज्योतिष") },
+  { youtubeId: "7jMrmJWPYBg", cat: "Pandit ji", title: L$u("Is your golden period starting? Jupiter transit 2026", "क्या शुरू होने वाला है आपका स्वर्णिम समय? गुरु गोचर 2026") },
+  { youtubeId: "zrz-VDAcWVo", cat: "Pandit ji", title: L$u("Shani Sade Sati: don’t fear it — remedies that help", "शनि साढ़ेसाती से डरें नहीं! ये उपाय करें") },
+  { youtubeId: "9LcwWW0fKGc", cat: "Pandit ji", title: L$u("Why do breakups happen even after love? The astrology reason", "प्यार होने के बाद भी ब्रेकअप क्यों होता है? ज्योतिषीय कारण") }
 ];
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const ytEmbed = (id) => `https://www.youtube-nocookie.com/embed/${id}`;
-const L$r = (en, hi) => ({ en, hi });
+const L$t = (en, hi) => ({ en, hi });
 const FAQ_GROUPS = [
   {
-    title: L$r("Consultation", "परामर्श"),
+    title: L$t("Consultation", "परामर्श"),
     items: [
-      [L$r("How long is a consultation?", "परामर्श कितनी देर का होता है?"), L$r("Vedic birth chart: 30 or 60 minutes. KP Prashna: 20–30 minutes. Kundli Matching: report + 20-minute call.", "वैदिक कुंडली: 30 या 60 मिनट। केपी प्रश्न: 20–30 मिनट। कुंडली मिलान: रिपोर्ट + 20 मिनट कॉल।")],
-      [L$r("What if I don’t know my birth time?", "जन्म समय नहीं पता तो क्या करें?"), L$r("KP Prashna does not need a birth time.", "केपी प्रश्न में जन्म समय की ज़रूरत नहीं होती।")],
-      [L$r("How does an online consultation work?", "ऑनलाइन परामर्श कैसे होता है?"), L$r("Over a Zoom or WhatsApp video call. Slots are shown in your own time zone, and you receive the call recording and a written summary.", "Zoom या WhatsApp वीडियो कॉल पर। स्लॉट आपके टाइम ज़ोन में दिखते हैं, और कॉल की रिकॉर्डिंग व लिखित सारांश मिलता है।")],
-      [L$r("Which languages do you speak?", "किस भाषा में बात होती है?"), L$r("English and Hindi. Nadi readings are translated from Tamil.", "हिंदी और अंग्रेज़ी। नाड़ी रीडिंग में तमिल से अनुवाद होता है।")],
-      [L$r("How do I pay?", "भुगतान कैसे करें?"), L$r("India: Razorpay (UPI, card, netbanking). International: PayPal (USD).", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग)। विदेश: PayPal (USD)।")],
-      [L$r("Can I cancel or reschedule a booking?", "क्या बुकिंग कैंसल या री-शेड्यूल कर सकते हैं?"), L$r("Message us on WhatsApp as early as you can; we will tell you the options for moving or cancelling your slot.", "जितनी जल्दी हो सके WhatsApp पर बताएँ; स्लॉट बदलने या कैंसल करने के विकल्प बता दिए जाएँगे।")]
+      [L$t("How long is a consultation?", "परामर्श कितनी देर का होता है?"), L$t("Vedic birth chart: 30 or 60 minutes. KP Prashna: 20–30 minutes. Kundli Matching: report + 20-minute call.", "वैदिक कुंडली: 30 या 60 मिनट। केपी प्रश्न: 20–30 मिनट। कुंडली मिलान: रिपोर्ट + 20 मिनट कॉल।")],
+      [L$t("What if I don’t know my birth time?", "जन्म समय नहीं पता तो क्या करें?"), L$t("KP Prashna does not need a birth time.", "केपी प्रश्न में जन्म समय की ज़रूरत नहीं होती।")],
+      [L$t("How does an online consultation work?", "ऑनलाइन परामर्श कैसे होता है?"), L$t("Over a Zoom or WhatsApp video call. Slots are shown in your own time zone, and you receive the call recording and a written summary.", "Zoom या WhatsApp वीडियो कॉल पर। स्लॉट आपके टाइम ज़ोन में दिखते हैं, और कॉल की रिकॉर्डिंग व लिखित सारांश मिलता है।")],
+      [L$t("Which languages do you speak?", "किस भाषा में बात होती है?"), L$t("English and Hindi. Nadi readings are translated from Tamil.", "हिंदी और अंग्रेज़ी। नाड़ी रीडिंग में तमिल से अनुवाद होता है।")],
+      [L$t("How do I pay?", "भुगतान कैसे करें?"), L$t("India: Razorpay (UPI, card, netbanking). International: PayPal (USD).", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग)। विदेश: PayPal (USD)।")],
+      [L$t("Can I cancel or reschedule a booking?", "क्या बुकिंग कैंसल या री-शेड्यूल कर सकते हैं?"), L$t("Message us on WhatsApp as early as you can; we will tell you the options for moving or cancelling your slot.", "जितनी जल्दी हो सके WhatsApp पर बताएँ; स्लॉट बदलने या कैंसल करने के विकल्प बता दिए जाएँगे।")]
     ]
   },
   {
-    title: L$r("Vedic astrology & birth chart", "वैदिक ज्योतिष और कुंडली"),
+    title: L$t("Vedic astrology & birth chart", "वैदिक ज्योतिष और कुंडली"),
     items: [
-      [L$r("What details do I need for a birth chart reading?", "कुंडली परामर्श के लिए क्या जानकारी चाहिए?"), L$r("Date of birth, exact time of birth and place of birth. The time from a birth certificate or hospital record is best.", "जन्म तिथि, जन्म का सही समय और जन्म स्थान। जन्म प्रमाण-पत्र या अस्पताल के रिकॉर्ड वाला समय सबसे अच्छा है।")],
-      [L$r("What is a dasha?", "दशा क्या होती है?"), L$r("In the Vimshottari dasha system your life is divided into periods ruled by the nine planets. The running dasha shows which areas of life are active now and when events are likely.", "विंशोत्तरी दशा पद्धति में जीवन को नौ ग्रहों की अवधियों में बाँटा जाता है। चल रही दशा बताती है कि अभी जीवन के कौन-से क्षेत्र सक्रिय हैं और घटनाएँ कब संभव हैं।")],
-      [L$r("What is Shani Sade Sati?", "शनि साढ़ेसाती क्या है?"), L$r("The roughly seven and a half years when Saturn moves through the sign before your Moon sign, the Moon sign and the sign after it. How hard it is depends on your own chart — it is not the same for everyone.", "लगभग साढ़े सात साल की वह अवधि जब शनि आपकी चंद्र राशि से पहली, चंद्र राशि और उसके बाद की राशि से गुज़रते हैं। यह कितनी कठिन होगी, यह आपकी अपनी कुंडली पर निर्भर है — सबके लिए एक जैसी नहीं।")],
-      [L$r("Do I have to wear a gemstone?", "क्या रत्न पहनना ज़रूरी है?"), L$r("No. A gemstone is suggested only when it clearly suits your chart. Mantra, daan, fasting or a yantra are simpler remedies with no risk.", "नहीं। रत्न तभी सुझाया जाता है जब वह कुंडली के अनुसार साफ़ तौर पर उचित हो। मंत्र, दान, व्रत या यंत्र बिना जोखिम के सरल उपाय हैं।")]
+      [L$t("What details do I need for a birth chart reading?", "कुंडली परामर्श के लिए क्या जानकारी चाहिए?"), L$t("Date of birth, exact time of birth and place of birth. The time from a birth certificate or hospital record is best.", "जन्म तिथि, जन्म का सही समय और जन्म स्थान। जन्म प्रमाण-पत्र या अस्पताल के रिकॉर्ड वाला समय सबसे अच्छा है।")],
+      [L$t("What is a dasha?", "दशा क्या होती है?"), L$t("In the Vimshottari dasha system your life is divided into periods ruled by the nine planets. The running dasha shows which areas of life are active now and when events are likely.", "विंशोत्तरी दशा पद्धति में जीवन को नौ ग्रहों की अवधियों में बाँटा जाता है। चल रही दशा बताती है कि अभी जीवन के कौन-से क्षेत्र सक्रिय हैं और घटनाएँ कब संभव हैं।")],
+      [L$t("What is Shani Sade Sati?", "शनि साढ़ेसाती क्या है?"), L$t("The roughly seven and a half years when Saturn moves through the sign before your Moon sign, the Moon sign and the sign after it. How hard it is depends on your own chart — it is not the same for everyone.", "लगभग साढ़े सात साल की वह अवधि जब शनि आपकी चंद्र राशि से पहली, चंद्र राशि और उसके बाद की राशि से गुज़रते हैं। यह कितनी कठिन होगी, यह आपकी अपनी कुंडली पर निर्भर है — सबके लिए एक जैसी नहीं।")],
+      [L$t("Do I have to wear a gemstone?", "क्या रत्न पहनना ज़रूरी है?"), L$t("No. A gemstone is suggested only when it clearly suits your chart. Mantra, daan, fasting or a yantra are simpler remedies with no risk.", "नहीं। रत्न तभी सुझाया जाता है जब वह कुंडली के अनुसार साफ़ तौर पर उचित हो। मंत्र, दान, व्रत या यंत्र बिना जोखिम के सरल उपाय हैं।")]
     ]
   },
   {
-    title: L$r("KP Prashna", "केपी प्रश्न"),
+    title: L$t("KP Prashna", "केपी प्रश्न"),
     items: [
-      [L$r("What is KP Prashna?", "केपी प्रश्न क्या है?"), L$r("Horary astrology in the Krishnamurti Paddhati system. You choose a number from 1 to 249 while thinking of one question, and a chart cast from that number and the moment gives a yes/no answer with timing.", "कृष्णमूर्ति पद्धति का प्रश्न ज्योतिष। आप एक प्रश्न मन में रखकर 1 से 249 के बीच नंबर चुनते हैं, और उस नंबर व पल से बनी कुंडली समय के साथ हाँ/ना उत्तर देती है।")],
-      [L$r("Which questions suit KP Prashna?", "केपी प्रश्न किन सवालों के लिए ठीक है?"), L$r("One clear question at a time: a job, promotion, visa, marriage proposal, property deal, court case or a lost item.", "एक बार में एक साफ़ सवाल: नौकरी, प्रमोशन, वीज़ा, शादी का रिश्ता, प्रॉपर्टी का सौदा, कोर्ट केस या खोई वस्तु।")],
-      [L$r("What is the difference between KP and Vedic astrology?", "केपी और वैदिक ज्योतिष में क्या अंतर है?"), L$r("KP is built on Vedic astrology but adds the sub-lord, which makes it sharper for yes/no questions and timing. Vedic astrology is better for a full picture of life.", "केपी वैदिक ज्योतिष पर ही आधारित है, लेकिन इसमें सब-लॉर्ड जुड़ता है, जिससे हाँ/ना और समय बताने में यह ज़्यादा सटीक होती है। जीवन की पूरी तस्वीर के लिए वैदिक ज्योतिष बेहतर है।")]
+      [L$t("What is KP Prashna?", "केपी प्रश्न क्या है?"), L$t("Horary astrology in the Krishnamurti Paddhati system. You choose a number from 1 to 249 while thinking of one question, and a chart cast from that number and the moment gives a yes/no answer with timing.", "कृष्णमूर्ति पद्धति का प्रश्न ज्योतिष। आप एक प्रश्न मन में रखकर 1 से 249 के बीच नंबर चुनते हैं, और उस नंबर व पल से बनी कुंडली समय के साथ हाँ/ना उत्तर देती है।")],
+      [L$t("Which questions suit KP Prashna?", "केपी प्रश्न किन सवालों के लिए ठीक है?"), L$t("One clear question at a time: a job, promotion, visa, marriage proposal, property deal, court case or a lost item.", "एक बार में एक साफ़ सवाल: नौकरी, प्रमोशन, वीज़ा, शादी का रिश्ता, प्रॉपर्टी का सौदा, कोर्ट केस या खोई वस्तु।")],
+      [L$t("What is the difference between KP and Vedic astrology?", "केपी और वैदिक ज्योतिष में क्या अंतर है?"), L$t("KP is built on Vedic astrology but adds the sub-lord, which makes it sharper for yes/no questions and timing. Vedic astrology is better for a full picture of life.", "केपी वैदिक ज्योतिष पर ही आधारित है, लेकिन इसमें सब-लॉर्ड जुड़ता है, जिससे हाँ/ना और समय बताने में यह ज़्यादा सटीक होती है। जीवन की पूरी तस्वीर के लिए वैदिक ज्योतिष बेहतर है।")]
     ]
   },
   {
-    title: L$r("Kundli matching", "कुंडली मिलान"),
+    title: L$t("Kundli matching", "कुंडली मिलान"),
     items: [
-      [L$r("How many gunas should match for marriage?", "शादी के लिए कितने गुण मिलने चाहिए?"), L$r("Out of 36, 18 or more is traditionally acceptable, 24+ good and 28+ very good — but Manglik dosha, Nadi and Bhakoot dosha and the 7th house also decide the final advice.", "36 में से 18 या अधिक परंपरा से स्वीकार्य, 24+ अच्छे और 28+ बहुत अच्छे माने जाते हैं — लेकिन अंतिम सलाह मांगलिक दोष, नाड़ी व भकूट दोष और सप्तम भाव से भी तय होती है।")],
-      [L$r("Can a Manglik marry a non-Manglik?", "क्या मांगलिक की शादी गैर-मांगलिक से हो सकती है?"), L$r("Often, yes. In many charts Manglik dosha is cancelled by other factors. Where it is active, matching with another Manglik or remedies are considered.", "अक्सर हाँ। कई कुंडलियों में दूसरे कारणों से मांगलिक दोष का परिहार हो जाता है। जहाँ सक्रिय हो, वहाँ दूसरे मांगलिक से मिलान या उपाय देखे जाते हैं।")],
-      [L$r("What is Nadi dosha?", "नाड़ी दोष क्या है?"), L$r("When both partners have the same Nadi (Aadi, Madhya or Antya), the Nadi koota scores 0 of 8. It has recognised exceptions, so it should be checked in the full charts.", "जब दोनों की नाड़ी (आदि, मध्य या अंत्य) एक हो, तो नाड़ी कूट में 8 में से 0 गुण मिलते हैं। इसके मान्य अपवाद हैं, इसलिए इसे पूरी कुंडलियों में देखना चाहिए।")]
+      [L$t("How many gunas should match for marriage?", "शादी के लिए कितने गुण मिलने चाहिए?"), L$t("Out of 36, 18 or more is traditionally acceptable, 24+ good and 28+ very good — but Manglik dosha, Nadi and Bhakoot dosha and the 7th house also decide the final advice.", "36 में से 18 या अधिक परंपरा से स्वीकार्य, 24+ अच्छे और 28+ बहुत अच्छे माने जाते हैं — लेकिन अंतिम सलाह मांगलिक दोष, नाड़ी व भकूट दोष और सप्तम भाव से भी तय होती है।")],
+      [L$t("Can a Manglik marry a non-Manglik?", "क्या मांगलिक की शादी गैर-मांगलिक से हो सकती है?"), L$t("Often, yes. In many charts Manglik dosha is cancelled by other factors. Where it is active, matching with another Manglik or remedies are considered.", "अक्सर हाँ। कई कुंडलियों में दूसरे कारणों से मांगलिक दोष का परिहार हो जाता है। जहाँ सक्रिय हो, वहाँ दूसरे मांगलिक से मिलान या उपाय देखे जाते हैं।")],
+      [L$t("What is Nadi dosha?", "नाड़ी दोष क्या है?"), L$t("When both partners have the same Nadi (Aadi, Madhya or Antya), the Nadi koota scores 0 of 8. It has recognised exceptions, so it should be checked in the full charts.", "जब दोनों की नाड़ी (आदि, मध्य या अंत्य) एक हो, तो नाड़ी कूट में 8 में से 0 गुण मिलते हैं। इसके मान्य अपवाद हैं, इसलिए इसे पूरी कुंडलियों में देखना चाहिए।")]
     ]
   },
   {
-    title: L$r("Nadi", "नाड़ी"),
+    title: L$t("Nadi", "नाड़ी"),
     items: [
-      [L$r("What is the Nadi reading process?", "नाड़ी रीडिंग की प्रक्रिया क्या है?"), L$r("Send your thumb impression → Nadi readers search for your leaf (you answer yes/no) → the leaf is read → Pandit ji adds Vedic/KP analysis and remedies.", "अंगूठे का निशान भेजें → नाड़ी रीडर पट्टा खोजते हैं (आप हाँ/ना कहते हैं) → पट्टा पढ़ा जाता है → पंडित जी वैदिक/केपी विश्लेषण और उपाय बताते हैं।")],
-      [L$r("What if my leaf is not found?", "नाड़ी पट्टा न मिले तो?"), L$r("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")],
-      [L$r("Who reads the leaf, and what is Pandit ji’s role?", "पट्टा कौन पढ़ता है और पंडित जी की भूमिका क्या है?"), L$r("Traditional Nadi readers read the leaf; Pandit ji interprets it alongside your birth chart and suggests remedies.", "पट्टा पारंपरिक नाड़ी रीडर पढ़ते हैं; पंडित जी कुंडली के साथ विश्लेषण और उपाय बताते हैं।")],
-      [L$r("Do I need my birth time for a Nadi reading?", "क्या नाड़ी रीडिंग के लिए जन्म समय चाहिए?"), L$r("No. The leaf is found from the thumb impression alone — men give the right thumb, women the left.", "नहीं। पट्टा सिर्फ़ अंगूठे के निशान से मिलता है — पुरुष दायाँ और महिलाएँ बायाँ अंगूठा देती हैं।")],
-      [L$r("Can I get a Nadi reading from abroad?", "क्या विदेश से नाड़ी रीडिंग हो सकती है?"), L$r("Yes. Upload a photo of your thumb impression, and join the reading on a video call with live translation into English or Hindi. You receive the recording.", "हाँ। अंगूठे के निशान की फोटो अपलोड करें, और अंग्रेज़ी या हिंदी अनुवाद के साथ वीडियो कॉल पर रीडिंग में जुड़ें। रिकॉर्डिंग आपको मिलती है।")]
+      [L$t("What is the Nadi reading process?", "नाड़ी रीडिंग की प्रक्रिया क्या है?"), L$t("Send your thumb impression → Nadi readers search for your leaf (you answer yes/no) → the leaf is read → Pandit ji adds Vedic/KP analysis and remedies.", "अंगूठे का निशान भेजें → नाड़ी रीडर पट्टा खोजते हैं (आप हाँ/ना कहते हैं) → पट्टा पढ़ा जाता है → पंडित जी वैदिक/केपी विश्लेषण और उपाय बताते हैं।")],
+      [L$t("What if my leaf is not found?", "नाड़ी पट्टा न मिले तो?"), L$t("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")],
+      [L$t("Who reads the leaf, and what is Pandit ji’s role?", "पट्टा कौन पढ़ता है और पंडित जी की भूमिका क्या है?"), L$t("Traditional Nadi readers read the leaf; Pandit ji interprets it alongside your birth chart and suggests remedies.", "पट्टा पारंपरिक नाड़ी रीडर पढ़ते हैं; पंडित जी कुंडली के साथ विश्लेषण और उपाय बताते हैं।")],
+      [L$t("Do I need my birth time for a Nadi reading?", "क्या नाड़ी रीडिंग के लिए जन्म समय चाहिए?"), L$t("No. The leaf is found from the thumb impression alone — men give the right thumb, women the left.", "नहीं। पट्टा सिर्फ़ अंगूठे के निशान से मिलता है — पुरुष दायाँ और महिलाएँ बायाँ अंगूठा देती हैं।")],
+      [L$t("Can I get a Nadi reading from abroad?", "क्या विदेश से नाड़ी रीडिंग हो सकती है?"), L$t("Yes. Upload a photo of your thumb impression, and join the reading on a video call with live translation into English or Hindi. You receive the recording.", "हाँ। अंगूठे के निशान की फोटो अपलोड करें, और अंग्रेज़ी या हिंदी अनुवाद के साथ वीडियो कॉल पर रीडिंग में जुड़ें। रिकॉर्डिंग आपको मिलती है।")]
     ]
   },
   {
-    title: L$r("Vastu", "वास्तु"),
+    title: L$t("Vastu", "वास्तु"),
     items: [
-      [L$r("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$r("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
-      [L$r("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$r("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
-      [L$r("Is a south-facing home bad?", "क्या दक्षिणमुखी घर बुरा होता है?"), L$r("No. What matters is the pada of the south wall where the entrance sits, the layout and the family’s birth charts. Most doshas can be corrected without demolition.", "नहीं। असली बात यह है कि मुख्य द्वार दक्षिण दीवार के किस पद में है, नक्शा कैसा है और परिवार की कुंडलियाँ क्या कहती हैं। ज़्यादातर दोष बिना तोड़-फोड़ ठीक हो जाते हैं।")],
-      [L$r("Can Vastu be done for a rented home or a flat?", "क्या किराए के घर या फ्लैट का वास्तु हो सकता है?"), L$r("Yes. The remedies then focus on how rooms are used, furniture placement, colours and yantras.", "हाँ। तब उपाय कमरों के उपयोग, फर्नीचर की जगह, रंग और यंत्रों पर केंद्रित होते हैं।")]
+      [L$t("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$t("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
+      [L$t("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$t("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
+      [L$t("Is a south-facing home bad?", "क्या दक्षिणमुखी घर बुरा होता है?"), L$t("No. What matters is the pada of the south wall where the entrance sits, the layout and the family’s birth charts. Most doshas can be corrected without demolition.", "नहीं। असली बात यह है कि मुख्य द्वार दक्षिण दीवार के किस पद में है, नक्शा कैसा है और परिवार की कुंडलियाँ क्या कहती हैं। ज़्यादातर दोष बिना तोड़-फोड़ ठीक हो जाते हैं।")],
+      [L$t("Can Vastu be done for a rented home or a flat?", "क्या किराए के घर या फ्लैट का वास्तु हो सकता है?"), L$t("Yes. The remedies then focus on how rooms are used, furniture placement, colours and yantras.", "हाँ। तब उपाय कमरों के उपयोग, फर्नीचर की जगह, रंग और यंत्रों पर केंद्रित होते हैं।")]
     ]
   },
   {
-    title: L$r("Yantra", "यंत्र"),
+    title: L$t("Yantra", "यंत्र"),
     items: [
-      [L$r("How long does a yantra take to arrive?", "यंत्र कितने दिन में पहुँचेगा?"), L$r("The delivery time to your city is confirmed on WhatsApp before dispatch. Orders abroad take longer than orders within India.", "आपके शहर तक डिलीवरी का समय डिस्पैच से पहले WhatsApp पर बताया जाता है। विदेश के ऑर्डर भारत से ज़्यादा समय लेते हैं।")],
-      [L$r("How do I know the yantra is genuine and energised?", "कैसे पता चले कि यंत्र असली और प्राण-प्रतिष्ठित है?"), L$r("Every order comes with a video of the pran-pratishtha and a metal certificate.", "हर ऑर्डर के साथ प्राण-प्रतिष्ठा का वीडियो और धातु का सर्टिफ़िकेट।")],
-      [L$r("What if the yantra arrives broken or wrong?", "टूटा या गलत यंत्र पहुँचे तो?"), L$r("Free replacement.", "मुफ़्त रिप्लेसमेंट।")],
-      [L$r("Who pays customs duty for international orders?", "विदेश में कस्टम ड्यूटी कौन देगा?"), L$r("Customs duty is paid by the buyer.", "कस्टम ड्यूटी खरीदार देगा।")],
-      [L$r("How do I choose the right yantra?", "सही यंत्र कैसे चुनें?"), L$r("Choose by purpose — wealth, business, planetary peace, protection, Vastu, education or marriage. For a dosha in your chart, ask first: there is free 10-minute advice on WhatsApp.", "उद्देश्य से चुनें — धन, व्यापार, ग्रह शांति, रक्षा, वास्तु, शिक्षा या विवाह। कुंडली के किसी दोष के लिए पहले पूछ लें: WhatsApp पर 10 मिनट की मुफ़्त सलाह मिलती है।")]
+      [L$t("How long does a yantra take to arrive?", "यंत्र कितने दिन में पहुँचेगा?"), L$t("The delivery time to your city is confirmed on WhatsApp before dispatch. Orders abroad take longer than orders within India.", "आपके शहर तक डिलीवरी का समय डिस्पैच से पहले WhatsApp पर बताया जाता है। विदेश के ऑर्डर भारत से ज़्यादा समय लेते हैं।")],
+      [L$t("How do I know the yantra is genuine and energised?", "कैसे पता चले कि यंत्र असली और प्राण-प्रतिष्ठित है?"), L$t("Every order comes with a video of the pran-pratishtha and a metal certificate.", "हर ऑर्डर के साथ प्राण-प्रतिष्ठा का वीडियो और धातु का सर्टिफ़िकेट।")],
+      [L$t("What if the yantra arrives broken or wrong?", "टूटा या गलत यंत्र पहुँचे तो?"), L$t("Free replacement.", "मुफ़्त रिप्लेसमेंट।")],
+      [L$t("Who pays customs duty for international orders?", "विदेश में कस्टम ड्यूटी कौन देगा?"), L$t("Customs duty is paid by the buyer.", "कस्टम ड्यूटी खरीदार देगा।")],
+      [L$t("How do I choose the right yantra?", "सही यंत्र कैसे चुनें?"), L$t("Choose by purpose — wealth, business, planetary peace, protection, Vastu, education or marriage. For a dosha in your chart, ask first: there is free 10-minute advice on WhatsApp.", "उद्देश्य से चुनें — धन, व्यापार, ग्रह शांति, रक्षा, वास्तु, शिक्षा या विवाह। कुंडली के किसी दोष के लिए पहले पूछ लें: WhatsApp पर 10 मिनट की मुफ़्त सलाह मिलती है।")]
     ]
   }
 ];
@@ -48596,18 +48597,18 @@ function PhotoRows({ categories: categories2 }) {
 }
 const RASHI = ["MESHA", "VRISHABHA", "MITHUNA", "KARKA", "SIMHA", "KANYA", "TULA", "VRISHCHIKA", "DHANU", "MAKARA", "KUMBHA", "MEENA"];
 const RASHI_HI = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
-const L$q = (en, hi) => ({ en, hi });
-const PHOTO = L$q("Photo", "फोटो");
+const L$s = (en, hi) => ({ en, hi });
+const PHOTO = L$s("Photo", "फोटो");
 const SLIDE_PHOTOS = [
-  ["5bbf2e74e39f9c000154e9fe.jpg", L$q("Pt. Rajneesh Sharma", "पं. रजनीश शर्मा")],
-  ["6239c0b77c2b6200017f0b72.jpeg", L$q("At the Jaipur office", "जयपुर ऑफिस में")],
-  ["65a8e4aba3262caf1dc07ffe.jpeg", L$q("Nadi reading for a client from abroad", "विदेशी क्लाइंट के लिए नाड़ी रीडिंग")],
-  ["65a8e5c782390dd225e76837.jpeg", L$q("Clients from Switzerland", "स्विट्ज़रलैंड से आए क्लाइंट")],
-  ["65a8e5c682390dd225e76835.jpeg", L$q("Clients from the USA", "अमेरिका से आए क्लाइंट")]
+  ["5bbf2e74e39f9c000154e9fe.jpg", L$s("Pt. Rajneesh Sharma", "पं. रजनीश शर्मा")],
+  ["6239c0b77c2b6200017f0b72.jpeg", L$s("At the Jaipur office", "जयपुर ऑफिस में")],
+  ["65a8e4aba3262caf1dc07ffe.jpeg", L$s("Nadi reading for a client from abroad", "विदेशी क्लाइंट के लिए नाड़ी रीडिंग")],
+  ["65a8e5c782390dd225e76837.jpeg", L$s("Clients from Switzerland", "स्विट्ज़रलैंड से आए क्लाइंट")],
+  ["65a8e5c682390dd225e76835.jpeg", L$s("Clients from the USA", "अमेरिका से आए क्लाइंट")]
 ];
 const SLIDES = SLIDE_PHOTOS.map(([file, title]) => {
   const g = GALLERY.find((x) => x.src === file);
-  return { type: "photo", kind: PHOTO, title, label: g ? L$q(g.alt, g.altHi) : title, src: g ? imgUrl(g) : "" };
+  return { type: "photo", kind: PHOTO, title, label: g ? L$s(g.alt, g.altHi) : title, src: g ? imgUrl(g) : "" };
 });
 const BGS = ["#11132A", "#141127", "#0F1624", "#16122A", "#121426"];
 const DURATION = 6e3;
@@ -48669,16 +48670,16 @@ function HeroMedia() {
   ] });
 }
 const SERVICES$1 = [
-  { to: "/nadi-astrology", title: L$q("Nadi Reading", "नाड़ी रीडिंग"), text: L$q("Your leaf is searched for from your thumb impression, followed by Pandit ji’s Vedic/KP analysis.", "अंगूठे के निशान से पट्टा खोजा जाता है, फिर पंडित जी का वैदिक/केपी विश्लेषण।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 34 C10 18 22 8 34 6 C32 18 22 30 6 34Z M10 30 L28 12" }) },
-  { to: "/vedic-astrology", title: L$q("Vedic Birth Chart", "वैदिक कुंडली"), text: L$q("A complete analysis of career, marriage, business and dasha periods — 30 or 60 minutes.", "करियर, शादी, व्यापार और दशा का पूरा विश्लेषण, 30 या 60 मिनट।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  { to: "/nadi-astrology", title: L$s("Nadi Reading", "नाड़ी रीडिंग"), text: L$s("Your leaf is searched for from your thumb impression, followed by Pandit ji’s Vedic/KP analysis.", "अंगूठे के निशान से पट्टा खोजा जाता है, फिर पंडित जी का वैदिक/केपी विश्लेषण।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 34 C10 18 22 8 34 6 C32 18 22 30 6 34Z M10 30 L28 12" }) },
+  { to: "/vedic-astrology", title: L$s("Vedic Birth Chart", "वैदिक कुंडली"), text: L$s("A complete analysis of career, marriage, business and dasha periods — 30 or 60 minutes.", "करियर, शादी, व्यापार और दशा का पूरा विश्लेषण, 30 या 60 मिनट।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "6", y: "6", width: "28", height: "28" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 6 L34 34 M34 6 L6 34 M20 6 L34 20 L20 34 L6 20Z" })
   ] }) },
-  { to: "/kp-prashna", title: L$q("KP Prashna", "केपी प्रश्न"), text: L$q("One question, answered with timing. No birth time needed.", "एक प्रश्न, समय के साथ उत्तर। जन्म समय की ज़रूरत नहीं।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  { to: "/kp-prashna", title: L$s("KP Prashna", "केपी प्रश्न"), text: L$s("One question, answered with timing. No birth time needed.", "एक प्रश्न, समय के साथ उत्तर। जन्म समय की ज़रूरत नहीं।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "20", cy: "20", r: "14" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M20 10 L20 20 L27 24" })
   ] }) },
-  { to: "/vastu-consultant-jaipur", title: L$q("Vastu Consultation", "वास्तु परामर्श"), text: L$q("Home, office, factory. Online from your floor plan or by site visit — remedies without demolition.", "घर, ऑफिस, फैक्ट्री। फ्लोर प्लान से ऑनलाइन या साइट विज़िट, बिना तोड़-फोड़ उपाय।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  { to: "/vastu-consultant-jaipur", title: L$s("Vastu Consultation", "वास्तु परामर्श"), text: L$s("Home, office, factory. Online from your floor plan or by site visit — remedies without demolition.", "घर, ऑफिस, फैक्ट्री। फ्लोर प्लान से ऑनलाइन या साइट विज़िट, बिना तोड़-फोड़ उपाय।"), icon: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 18 L20 6 L34 18 V34 H6Z" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M16 34 V24 H24 V34" })
   ] }), inrOnly: true }
@@ -48714,10 +48715,10 @@ function Home() {
       /* @__PURE__ */ jsxRuntimeExports.jsx(HeroMedia, {})
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", style: { paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Stats, { items: [["12+", L$q("years of experience", "साल का अनुभव")], ["4000+", L$q("office-visit clients", "ऑफिस विज़िट क्लाइंट")], ["60+", L$q("international office visits", "विदेशी क्लाइंट ऑफिस आए")], ["10+", L$q("years of Vedic & KP practice", "साल वैदिक और केपी अभ्यास")]] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Stats, { items: [["12+", L$s("years of experience", "साल का अनुभव")], ["4000+", L$s("office-visit clients", "ऑफिस विज़िट क्लाइंट")], ["60+", L$s("international office visits", "विदेशी क्लाइंट ऑफिस आए")], ["10+", L$s("years of Vedic & KP practice", "साल वैदिक और केपी अभ्यास")]] }),
       SITE.googleReviewUrl
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Marquee, { words: [L$q("Vedic Birth Chart", "वैदिक कुंडली"), L$q("KP Prashna", "केपी प्रश्न"), L$q("Nadi Leaf Reading", "नाड़ी पट्टा"), L$q("Astro-Vastu", "एस्ट्रो-वास्तु"), L$q("Kundli Matching", "कुंडली मिलान"), L$q("Energized Yantras", "प्राण-प्रतिष्ठित यंत्र")] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Marquee, { words: [L$s("Vedic Birth Chart", "वैदिक कुंडली"), L$s("KP Prashna", "केपी प्रश्न"), L$s("Nadi Leaf Reading", "नाड़ी पट्टा"), L$s("Astro-Vastu", "एस्ट्रो-वास्तु"), L$s("Kundli Matching", "कुंडली मिलान"), L$s("Energized Yantras", "प्राण-प्रतिष्ठित यंत्र")] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "40px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(SectionHead, { eyebrow: t("Gallery", "गैलरी"), title: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
         t("Our work,", "हमारा काम,"),
@@ -48753,12 +48754,12 @@ function Home() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("guidance on?", "मार्गदर्शन चाहिए?") })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "320px", "--gap": "16px" }, children: [
-        ["/vedic-astrology", L$q("Career & business", "करियर और व्यापार"), L$q("Job or business? Which field, and when to make the change — read from your birth chart and dasha.", "नौकरी या व्यापार? कौन-सा क्षेत्र, और बदलाव कब करें — कुंडली और दशा से।"), L$q("Vedic birth chart consultation", "वैदिक कुंडली परामर्श")],
-        ["/kundli-milan", L$q("Marriage & matching", "विवाह और मिलान"), L$q("Guna milan, Manglik check and the right time for the wedding — before you say yes.", "गुण मिलान, मांगलिक जाँच और शादी का सही समय — हाँ कहने से पहले।"), L$q("Kundli matching", "कुंडली मिलान")],
-        ["/kp-prashna", L$q("One urgent question", "एक ज़रूरी सवाल"), L$q("Will I get the job, the visa, the property? A yes/no answer with timing — no birth time needed.", "नौकरी, वीज़ा, प्रॉपर्टी मिलेगी? समय के साथ हाँ/ना उत्तर — जन्म समय की ज़रूरत नहीं।"), L$q("KP Prashna", "केपी प्रश्न")],
-        ["/nadi-astrology", L$q("Your Nadi leaf", "आपका नाड़ी पट्टा"), L$q("Find your palm leaf from your thumb impression — at the Jaipur office or online from abroad.", "अंगूठे के निशान से अपना ताड़-पत्र खोजें — जयपुर ऑफिस में या विदेश से ऑनलाइन।"), L$q("Nadi palm leaf reading", "नाड़ी ताड़-पत्र रीडिंग")],
-        ["/online-vastu-consultation", L$q("Home, office & new property", "घर, ऑफिस और नई प्रॉपर्टी"), L$q("Send your floor plan for an Astro-Vastu report — remedies without demolition first.", "एस्ट्रो-वास्तु रिपोर्ट के लिए फ्लोर प्लान भेजें — पहले बिना तोड़-फोड़ उपाय।"), L$q("Online Vastu consultation", "ऑनलाइन वास्तु परामर्श")],
-        ["/yantra-shop", L$q("Remedies & yantras", "उपाय और यंत्र"), L$q("Energized yantras for wealth, business, planetary peace and protection, shipped worldwide.", "धन, व्यापार, ग्रह शांति और रक्षा के लिए प्राण-प्रतिष्ठित यंत्र, दुनिया भर में शिपिंग।"), L$q("Energized yantra shop", "प्राण-प्रतिष्ठित यंत्र शॉप")]
+        ["/vedic-astrology", L$s("Career & business", "करियर और व्यापार"), L$s("Job or business? Which field, and when to make the change — read from your birth chart and dasha.", "नौकरी या व्यापार? कौन-सा क्षेत्र, और बदलाव कब करें — कुंडली और दशा से।"), L$s("Vedic birth chart consultation", "वैदिक कुंडली परामर्श")],
+        ["/kundli-milan", L$s("Marriage & matching", "विवाह और मिलान"), L$s("Guna milan, Manglik check and the right time for the wedding — before you say yes.", "गुण मिलान, मांगलिक जाँच और शादी का सही समय — हाँ कहने से पहले।"), L$s("Kundli matching", "कुंडली मिलान")],
+        ["/kp-prashna", L$s("One urgent question", "एक ज़रूरी सवाल"), L$s("Will I get the job, the visa, the property? A yes/no answer with timing — no birth time needed.", "नौकरी, वीज़ा, प्रॉपर्टी मिलेगी? समय के साथ हाँ/ना उत्तर — जन्म समय की ज़रूरत नहीं।"), L$s("KP Prashna", "केपी प्रश्न")],
+        ["/nadi-astrology", L$s("Your Nadi leaf", "आपका नाड़ी पट्टा"), L$s("Find your palm leaf from your thumb impression — at the Jaipur office or online from abroad.", "अंगूठे के निशान से अपना ताड़-पत्र खोजें — जयपुर ऑफिस में या विदेश से ऑनलाइन।"), L$s("Nadi palm leaf reading", "नाड़ी ताड़-पत्र रीडिंग")],
+        ["/online-vastu-consultation", L$s("Home, office & new property", "घर, ऑफिस और नई प्रॉपर्टी"), L$s("Send your floor plan for an Astro-Vastu report — remedies without demolition first.", "एस्ट्रो-वास्तु रिपोर्ट के लिए फ्लोर प्लान भेजें — पहले बिना तोड़-फोड़ उपाय।"), L$s("Online Vastu consultation", "ऑनलाइन वास्तु परामर्श")],
+        ["/yantra-shop", L$s("Remedies & yantras", "उपाय और यंत्र"), L$s("Energized yantras for wealth, business, planetary peace and protection, shipped worldwide.", "धन, व्यापार, ग्रह शांति और रक्षा के लिए प्राण-प्रतिष्ठित यंत्र, दुनिया भर में शिपिंग।"), L$s("Energized yantra shop", "प्राण-प्रतिष्ठित यंत्र शॉप")]
       ].map(([to, h, d, a]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to, className: "card", style: { padding: 26, gap: 10 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 24, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", style: { flex: 1 }, children: t(d) }),
@@ -48790,9 +48791,9 @@ function Home() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "44px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("How it works", "कैसे काम करता है") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { min: 260, items: [
-        [L$q("Choose a service and slot", "सेवा और स्लॉट चुनें"), L$q("A calendar in your own time zone. Office visit or video call.", "आपके टाइम ज़ोन में कैलेंडर। ऑफिस विज़िट या वीडियो कॉल।")],
-        [L$q("Send your details and pay", "जानकारी भेजें और भुगतान करें"), L$q("Birth details, thumb impression or floor plan. India: Razorpay · International: PayPal.", "जन्म विवरण, अंगूठे का निशान या फ्लोर प्लान। भारत: Razorpay · विदेश: PayPal।")],
-        [L$q("Consultation and recording", "परामर्श और रिकॉर्डिंग"), L$q("Speak directly with Pandit ji; a written summary of remedies follows on WhatsApp.", "पंडित जी से सीधी बात, उपायों का लिखित सारांश WhatsApp पर।")]
+        [L$s("Choose a service and slot", "सेवा और स्लॉट चुनें"), L$s("A calendar in your own time zone. Office visit or video call.", "आपके टाइम ज़ोन में कैलेंडर। ऑफिस विज़िट या वीडियो कॉल।")],
+        [L$s("Send your details and pay", "जानकारी भेजें और भुगतान करें"), L$s("Birth details, thumb impression or floor plan. India: Razorpay · International: PayPal.", "जन्म विवरण, अंगूठे का निशान या फ्लोर प्लान। भारत: Razorpay · विदेश: PayPal।")],
+        [L$s("Consultation and recording", "परामर्श और रिकॉर्डिंग"), L$s("Speak directly with Pandit ji; a written summary of remedies follows on WhatsApp.", "पंडित जी से सीधी बात, उपायों का लिखित सारांश WhatsApp पर।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "40px" }, children: [
@@ -48904,7 +48905,7 @@ function Home() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/book?service=vedic-60", className: "btn", style: { alignSelf: "flex-start" }, children: t("Book an office visit", "ऑफिस विज़िट बुक करें") })
       ] })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { id: "faq", title: L$q("Frequently Asked Questions", "अक्सर पूछे जाने वाले प्रश्न"), items: HOME_FAQ }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { id: "faq", title: L$s("Frequently Asked Questions", "अक्सर पूछे जाने वाले प्रश्न"), items: HOME_FAQ }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap z", style: { maxWidth: 860, paddingBottom: "var(--sp-section)", textAlign: "center" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: "/faq", className: "link-arrow", children: [
       t("See all questions", "सभी प्रश्न-उत्तर देखें"),
       " →"
@@ -48996,44 +48997,44 @@ function Field({ f, t }) {
     /* @__PURE__ */ jsxRuntimeExports.jsx("input", { name: f.name, type: f.type || "text", className: "input", required: f.required, min: f.min, max: f.max, defaultValue: f.defaultValue, onChange: f.onChange, value: f.value })
   ] });
 }
-const L$p = (en, hi) => ({ en, hi });
+const L$r = (en, hi) => ({ en, hi });
 const NADI_PHOTO = "https://fpimages.withfloats.com/actual/65a8e4aba3262caf1dc07ffe.jpeg";
 const KANDAMS = [
-  [L$p("Kandam 1 · General", "कांडम 1 · सामान्य"), L$p("The essence of your life", "जीवन का सार")],
-  [L$p("Kandam 2 · Family, wealth", "कांडम 2 · परिवार, धन"), L$p("Education and family", "शिक्षा और कुटुंब")],
-  [L$p("Kandam 7 · Marriage", "कांडम 7 · विवाह"), L$p("Marriage and life partner", "शादी और जीवनसाथी")],
-  [L$p("Kandam 10 · Career", "कांडम 10 · करियर"), L$p("Job and business", "नौकरी और व्यापार")],
-  [L$p("Kandam 12 · Foreign lands", "कांडम 12 · विदेश"), L$p("Expenses, travel, moksha", "खर्च, यात्रा, मोक्ष")],
-  [L$p("Kandam 13 · Shanti", "कांडम 13 · शांति"), L$p("Past karma and remedies", "पूर्व कर्म और उपाय")]
+  [L$r("Kandam 1 · General", "कांडम 1 · सामान्य"), L$r("The essence of your life", "जीवन का सार")],
+  [L$r("Kandam 2 · Family, wealth", "कांडम 2 · परिवार, धन"), L$r("Education and family", "शिक्षा और कुटुंब")],
+  [L$r("Kandam 7 · Marriage", "कांडम 7 · विवाह"), L$r("Marriage and life partner", "शादी और जीवनसाथी")],
+  [L$r("Kandam 10 · Career", "कांडम 10 · करियर"), L$r("Job and business", "नौकरी और व्यापार")],
+  [L$r("Kandam 12 · Foreign lands", "कांडम 12 · विदेश"), L$r("Expenses, travel, moksha", "खर्च, यात्रा, मोक्ष")],
+  [L$r("Kandam 13 · Shanti", "कांडम 13 · शांति"), L$r("Past karma and remedies", "पूर्व कर्म और उपाय")]
 ];
 const ALL_KANDAMS = [
-  L$p("1 · General — a summary of your whole life, with your name and family details", "1 · सामान्य — पूरे जीवन का सार, आपके नाम और परिवार के विवरण के साथ"),
-  L$p("2 · Family, wealth, education and speech", "2 · परिवार, धन, शिक्षा और वाणी"),
-  L$p("3 · Siblings, courage and effort", "3 · भाई-बहन, साहस और पराक्रम"),
-  L$p("4 · Mother, home, land, vehicles and comforts", "4 · माता, घर, ज़मीन, वाहन और सुख"),
-  L$p("5 · Children and their future", "5 · संतान और उनका भविष्य"),
-  L$p("6 · Health problems, debts, enemies and court cases", "6 · रोग, कर्ज़, शत्रु और कोर्ट-केस"),
-  L$p("7 · Marriage and life partner", "7 · विवाह और जीवनसाथी"),
-  L$p("8 · Longevity and accidents", "8 · आयु और दुर्घटनाएँ"),
-  L$p("9 · Father, fortune, spirituality and pilgrimages", "9 · पिता, भाग्य, आध्यात्म और तीर्थ"),
-  L$p("10 · Career, job and business", "10 · करियर, नौकरी और व्यापार"),
-  L$p("11 · Gains, profits and second marriage", "11 · लाभ, आय और दूसरा विवाह"),
-  L$p("12 · Expenses, foreign travel and settlement abroad, moksha", "12 · खर्च, विदेश यात्रा और विदेश में बसना, मोक्ष"),
-  L$p("13 · Shanti — past-life karma and the remedies for it", "13 · शांति — पूर्व जन्म के कर्म और उनके उपाय"),
-  L$p("14 · Deeksha — mantra and protection (raksha)", "14 · दीक्षा — मंत्र और रक्षा"),
-  L$p("15 · Aushadha — traditional medicine for illnesses", "15 · औषध — रोगों के लिए पारंपरिक औषधि"),
-  L$p("16 · Dasa-Bhukti — predictions period by period (planetary dashas)", "16 · दशा-भुक्ति — ग्रहों की दशा के अनुसार समय-समय की भविष्यवाणी")
+  L$r("1 · General — a summary of your whole life, with your name and family details", "1 · सामान्य — पूरे जीवन का सार, आपके नाम और परिवार के विवरण के साथ"),
+  L$r("2 · Family, wealth, education and speech", "2 · परिवार, धन, शिक्षा और वाणी"),
+  L$r("3 · Siblings, courage and effort", "3 · भाई-बहन, साहस और पराक्रम"),
+  L$r("4 · Mother, home, land, vehicles and comforts", "4 · माता, घर, ज़मीन, वाहन और सुख"),
+  L$r("5 · Children and their future", "5 · संतान और उनका भविष्य"),
+  L$r("6 · Health problems, debts, enemies and court cases", "6 · रोग, कर्ज़, शत्रु और कोर्ट-केस"),
+  L$r("7 · Marriage and life partner", "7 · विवाह और जीवनसाथी"),
+  L$r("8 · Longevity and accidents", "8 · आयु और दुर्घटनाएँ"),
+  L$r("9 · Father, fortune, spirituality and pilgrimages", "9 · पिता, भाग्य, आध्यात्म और तीर्थ"),
+  L$r("10 · Career, job and business", "10 · करियर, नौकरी और व्यापार"),
+  L$r("11 · Gains, profits and second marriage", "11 · लाभ, आय और दूसरा विवाह"),
+  L$r("12 · Expenses, foreign travel and settlement abroad, moksha", "12 · खर्च, विदेश यात्रा और विदेश में बसना, मोक्ष"),
+  L$r("13 · Shanti — past-life karma and the remedies for it", "13 · शांति — पूर्व जन्म के कर्म और उनके उपाय"),
+  L$r("14 · Deeksha — mantra and protection (raksha)", "14 · दीक्षा — मंत्र और रक्षा"),
+  L$r("15 · Aushadha — traditional medicine for illnesses", "15 · औषध — रोगों के लिए पारंपरिक औषधि"),
+  L$r("16 · Dasa-Bhukti — predictions period by period (planetary dashas)", "16 · दशा-भुक्ति — ग्रहों की दशा के अनुसार समय-समय की भविष्यवाणी")
 ];
 function Nadi() {
   const t = useT();
   const countries = useCountries();
   const price = usePrice();
   const { currency } = useApp();
-  const note = currency === "USD" ? L$p("for international clients · PayPal", "विदेशी क्लाइंट के लिए · PayPal") : L$p("India · Razorpay (UPI, card)", "भारत · Razorpay (UPI, कार्ड)");
-  const cta = { to: "#form", label: L$p("Book Nadi Reading", "नाड़ी रीडिंग बुक करें") };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$p("Nadi Astrology: Palm Leaf Reading in Jaipur & Online", "नाड़ी ज्योतिष: जयपुर और ऑनलाइन ताड़-पत्र रीडिंग"), description: L$p("Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.", "पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.jyotish, seed: 11, children: [
+  const note = currency === "USD" ? L$r("for international clients · PayPal", "विदेशी क्लाइंट के लिए · PayPal") : L$r("India · Razorpay (UPI, card)", "भारत · Razorpay (UPI, कार्ड)");
+  const cta = { to: "#form", label: L$r("Book Nadi Reading", "नाड़ी रीडिंग बुक करें") };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$r("Nadi Astrology: Palm Leaf Reading in Jaipur & Online", "नाड़ी ज्योतिष: जयपुर और ऑनलाइन ताड़-पत्र रीडिंग"), description: L$r("Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.", "पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.jyotish, seed: 11, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$p("Nadi Astrology", "नाड़ी ज्योतिष") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$r("Nadi Astrology", "नाड़ी ज्योतिष") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -49080,9 +49081,9 @@ function Nadi() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("Once the leaf is found, it is read chapter by chapter (kandam) — general life, career, marriage, health, foreign travel, and the Shanti kandam with remedies for past karma. Pt. Rajneesh Sharma, a Vedic and KP astrologer in Jaipur, then checks what the leaf says against your birth chart and current dasha, so you get both: the Nadi reading and a clear, practical plan with remedies and timing.", "पट्टा मिलने के बाद उसे अध्याय (कांडम) के अनुसार पढ़ा जाता है — सामान्य जीवन, करियर, विवाह, स्वास्थ्य, विदेश यात्रा, और शांति कांडम जिसमें पूर्व कर्मों के उपाय होते हैं। इसके बाद जयपुर के वैदिक और केपी ज्योतिषी पं. रजनीश शर्मा पट्टे की बातों को आपकी कुंडली और चल रही दशा से मिलाकर देखते हैं, ताकि आपको दोनों मिलें: नाड़ी रीडिंग और उपाय व समय के साथ एक साफ़, व्यावहारिक योजना।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "240px", "--gap": "16px" }, children: [
-        [L$p("Nadi reading in Jaipur", "जयपुर में नाड़ी रीडिंग"), L$p("Come to the office in Jaipur, give your thumb impression and sit through the reading with a translator.", "जयपुर ऑफिस आएँ, अंगूठे का निशान दें और अनुवादक के साथ रीडिंग में बैठें।")],
-        [L$p("Online Nadi reading", "ऑनलाइन नाड़ी रीडिंग"), L$p("From anywhere in India or abroad: upload a thumb photo and join the reading on a video call.", "भारत या विदेश में कहीं से भी: अंगूठे की फोटो अपलोड करें और वीडियो कॉल पर रीडिंग में जुड़ें।")],
-        [L$p("Reading + astrology", "रीडिंग + ज्योतिष"), L$p("The leaf reading is cross-checked with Vedic/KP astrology, so remedies and timing are practical.", "पट्टे की रीडिंग को वैदिक/केपी ज्योतिष से मिलाया जाता है, ताकि उपाय और समय व्यावहारिक हों।")]
+        [L$r("Nadi reading in Jaipur", "जयपुर में नाड़ी रीडिंग"), L$r("Come to the office in Jaipur, give your thumb impression and sit through the reading with a translator.", "जयपुर ऑफिस आएँ, अंगूठे का निशान दें और अनुवादक के साथ रीडिंग में बैठें।")],
+        [L$r("Online Nadi reading", "ऑनलाइन नाड़ी रीडिंग"), L$r("From anywhere in India or abroad: upload a thumb photo and join the reading on a video call.", "भारत या विदेश में कहीं से भी: अंगूठे की फोटो अपलोड करें और वीडियो कॉल पर रीडिंग में जुड़ें।")],
+        [L$r("Reading + astrology", "रीडिंग + ज्योतिष"), L$r("The leaf reading is cross-checked with Vedic/KP astrology, so remedies and timing are practical.", "पट्टे की रीडिंग को वैदिक/केपी ज्योतिष से मिलाया जाता है, ताकि उपाय और समय व्यावहारिक हों।")]
       ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 26, gap: 8 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 24, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -49095,10 +49096,10 @@ function Nadi() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("4 Steps", "4 चरण") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { items: [
-        [L$p("Send your thumb impression", "अंगूठे का निशान भेजें"), L$p("Men: right thumb · Women: left thumb. Upload online or give it at the office.", "पुरुष: दायाँ अंगूठा · महिला: बायाँ। ऑनलाइन अपलोड या ऑफिस में।")],
-        [L$p("Your leaf is searched for", "पट्टा खोजा जाता है"), L$p("The Nadi reader asks questions; you simply answer yes or no.", "नाड़ी रीडर प्रश्न पूछते हैं, आप सिर्फ़ हाँ या ना कहते हैं।")],
-        [L$p("Your leaf is read", "पट्टा पढ़ा जाता है"), L$p("On a video call or at the office, with translation. You receive the recording.", "वीडियो कॉल या ऑफिस में, अनुवाद के साथ। रिकॉर्डिंग मिलती है।")],
-        [L$p("Pandit ji’s analysis", "पंडित जी का विश्लेषण"), L$p("Vedic/KP analysis with your birth chart, remedies and yantra advice.", "कुंडली के साथ वैदिक/केपी विश्लेषण, उपाय और यंत्र सलाह।")]
+        [L$r("Send your thumb impression", "अंगूठे का निशान भेजें"), L$r("Men: right thumb · Women: left thumb. Upload online or give it at the office.", "पुरुष: दायाँ अंगूठा · महिला: बायाँ। ऑनलाइन अपलोड या ऑफिस में।")],
+        [L$r("Your leaf is searched for", "पट्टा खोजा जाता है"), L$r("The Nadi reader asks questions; you simply answer yes or no.", "नाड़ी रीडर प्रश्न पूछते हैं, आप सिर्फ़ हाँ या ना कहते हैं।")],
+        [L$r("Your leaf is read", "पट्टा पढ़ा जाता है"), L$r("On a video call or at the office, with translation. You receive the recording.", "वीडियो कॉल या ऑफिस में, अनुवाद के साथ। रिकॉर्डिंग मिलती है।")],
+        [L$r("Pandit ji’s analysis", "पंडित जी का विश्लेषण"), L$r("Vedic/KP analysis with your birth chart, remedies and yantra advice.", "कुंडली के साथ वैदिक/केपी विश्लेषण, उपाय और यंत्र सलाह।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "36px" }, children: [
@@ -49122,9 +49123,9 @@ function Nadi() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "40px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("Packages & Fees", "पैकेज और फ़ीस") }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid reveal", style: { "--min": "280px" }, children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$p("General (Kandam 1)", "सामान्य (कांडम 1)"), price: price(null, null), sub: note, points: [L$p("Leaf search + general reading", "पट्टा खोज + सामान्य रीडिंग"), L$p("Recording", "रिकॉर्डिंग")] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$p("RECOMMENDED", "सुझाया गया"), title: L$p("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण"), price: price(null, null), sub: note, points: [L$p("2 kandams of your choice", "आपकी पसंद के 2 कांडम"), L$p("Vedic/KP analysis by Pt. Rajneesh Sharma", "पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण"), L$p("Written summary of remedies", "उपायों का लिखित सारांश")] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$p("Shanti Kandam (remedies)", "शांति कांडम (उपाय)"), price: price(null, null), sub: note, points: [L$p("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), L$p("Yantra advice", "यंत्र सलाह")] })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$r("General (Kandam 1)", "सामान्य (कांडम 1)"), price: price(null, null), sub: note, points: [L$r("Leaf search + general reading", "पट्टा खोज + सामान्य रीडिंग"), L$r("Recording", "रिकॉर्डिंग")] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$r("RECOMMENDED", "सुझाया गया"), title: L$r("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण"), price: price(null, null), sub: note, points: [L$r("2 kandams of your choice", "आपकी पसंद के 2 कांडम"), L$r("Vedic/KP analysis by Pt. Rajneesh Sharma", "पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण"), L$r("Written summary of remedies", "उपायों का लिखित सारांश")] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$r("Shanti Kandam (remedies)", "शांति कांडम (उपाय)"), price: price(null, null), sub: note, points: [L$r("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), L$r("Yantra advice", "यंत्र सलाह")] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", style: { fontSize: 14 }, children: t("If no leaf is found, ask on WhatsApp about the refund terms before you book. India: Razorpay (UPI, card) · International: PayPal.", "पट्टा न मिले तो क्या होगा, यह बुकिंग से पहले WhatsApp पर पूछ लें। भारत: Razorpay (UPI, कार्ड) · विदेश: PayPal।") })
     ] }) }),
@@ -49132,22 +49133,22 @@ function Nadi() {
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         BookingForm,
         {
-          title: L$p("Send your thumb impression and details", "अंगूठे का निशान और जानकारी भेजें"),
+          title: L$r("Send your thumb impression and details", "अंगूठे का निशान और जानकारी भेजें"),
           services: [
-            { value: "nadi-general-2-kandam", label: L$p("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण") },
-            { value: "nadi-general", label: L$p("General (Kandam 1)", "सामान्य (कांडम 1)") },
-            { value: "nadi-shanti", label: L$p("Shanti Kandam (remedies)", "शांति कांडम (उपाय)") }
+            { value: "nadi-general-2-kandam", label: L$r("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण") },
+            { value: "nadi-general", label: L$r("General (Kandam 1)", "सामान्य (कांडम 1)") },
+            { value: "nadi-shanti", label: L$r("Shanti Kandam (remedies)", "शांति कांडम (उपाय)") }
           ],
           fields: [
-            { name: "name", label: L$p("Full name", "पूरा नाम"), required: true },
-            { name: "phone", label: L$p("WhatsApp number", "WhatsApp नंबर"), type: "tel", required: true },
-            { name: "gender", label: L$p("Gender", "लिंग"), type: "select", options: [{ value: "purush", label: L$p("Male", "पुरुष") }, { value: "mahila", label: L$p("Female", "महिला") }] },
-            { name: "country", label: L$p("Country", "देश") },
-            { name: "thumbImpression", label: L$p("Thumb impression photo", "अंगूठे के निशान की फोटो"), type: "file", full: true, icon: "thumb", accept: "image/*", hint: L$p("Upload a photo (Men: right thumb · Women: left thumb)", "फोटो अपलोड करें (पुरुष: दायाँ · महिला: बायाँ)") }
+            { name: "name", label: L$r("Full name", "पूरा नाम"), required: true },
+            { name: "phone", label: L$r("WhatsApp number", "WhatsApp नंबर"), type: "tel", required: true },
+            { name: "gender", label: L$r("Gender", "लिंग"), type: "select", options: [{ value: "purush", label: L$r("Male", "पुरुष") }, { value: "mahila", label: L$r("Female", "महिला") }] },
+            { name: "country", label: L$r("Country", "देश") },
+            { name: "thumbImpression", label: L$r("Thumb impression photo", "अंगूठे के निशान की फोटो"), type: "file", full: true, icon: "thumb", accept: "image/*", hint: L$r("Upload a photo (Men: right thumb · Women: left thumb)", "फोटो अपलोड करें (पुरुष: दायाँ · महिला: बायाँ)") }
           ]
         }
       ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$p("Nadi client video testimonial", "नाड़ी क्लाइंट का वीडियो अनुभव") })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$r("Nadi client video testimonial", "नाड़ी क्लाइंट का वीडियो अनुभव") })
     ] }) }),
     countries.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "24px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack reveal", style: { "--gap": "10px" }, children: [
@@ -49167,14 +49168,14 @@ function Nadi() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "serif", style: { fontSize: 24 }, children: t(c.name, c.nameHi || null) })
       ] }, c.slug)) })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$p("Nadi Astrology FAQ", "नाड़ी ज्योतिष — प्रश्न-उत्तर"), items: [
-      [L$p("Is a leaf found for everyone?", "क्या हर व्यक्ति का पट्टा मिलता है?"), L$p("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")],
-      [L$p("Is an online reading as accurate as one at the office?", "क्या ऑनलाइन रीडिंग ऑफिस जितनी ही सही होती है?"), L$p("Yes. The leaf is searched from your thumb impression, so the process is the same — you answer the reader’s yes/no questions live on the video call, and you receive the recording.", "हाँ। पट्टा अंगूठे के निशान से खोजा जाता है, इसलिए प्रक्रिया वही रहती है — आप वीडियो कॉल पर लाइव रीडर के हाँ/ना वाले सवालों का जवाब देते हैं, और रिकॉर्डिंग आपको मिलती है।")],
-      [L$p("Who reads the leaf, and what is Pandit ji’s role?", "पट्टा कौन पढ़ता है और पंडित जी की भूमिका क्या है?"), L$p("Traditional Nadi readers read the leaf; Pandit ji interprets it alongside your birth chart and suggests remedies.", "पट्टा पारंपरिक नाड़ी रीडर पढ़ते हैं; पंडित जी कुंडली के साथ विश्लेषण और उपाय बताते हैं।")],
-      [L$p("Do I need my birth time or birth chart for a Nadi reading?", "क्या नाड़ी रीडिंग के लिए जन्म समय या कुंडली चाहिए?"), L$p("No. The leaf is found from the thumb impression alone. If you know your birth details, Pandit ji also uses them for the Vedic/KP analysis.", "नहीं। पट्टा सिर्फ़ अंगूठे के निशान से मिलता है। जन्म विवरण पता हो तो पंडित जी उसे वैदिक/केपी विश्लेषण में भी इस्तेमाल करते हैं।")],
-      [L$p("Which thumb impression should I send?", "किस अंगूठे का निशान भेजें?"), L$p("Men send the right thumb and women the left thumb. Press the thumb on an ink pad, roll it gently on white paper, and send a clear, well-lit photo.", "पुरुष दाएँ और महिलाएँ बाएँ अंगूठे का निशान भेजें। अंगूठे को स्याही पैड पर लगाकर सफ़ेद कागज़ पर हल्का घुमाएँ, और साफ़, अच्छी रोशनी में फोटो भेजें।")],
-      [L$p("In which language is the leaf read?", "पट्टा किस भाषा में पढ़ा जाता है?"), L$p("The leaves are written in old Tamil. The reader reads them in Tamil and it is translated into Hindi or English for you during the session.", "पत्र पुरानी तमिल में लिखे होते हैं। रीडर तमिल में पढ़ते हैं और सत्र के दौरान आपके लिए हिंदी या अंग्रेज़ी में अनुवाद किया जाता है।")],
-      [L$p("What is the Shanti kandam?", "शांति कांडम क्या है?"), L$p("Kandam 13 describes karma from past lives that is said to cause present problems, and the traditional remedies for it — pooja, mantra, temple visits and charity.", "कांडम 13 में पूर्व जन्म के उन कर्मों का वर्णन होता है जिन्हें वर्तमान समस्याओं का कारण माना जाता है, और उनके पारंपरिक उपाय — पूजा, मंत्र, मंदिर दर्शन और दान।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$r("Nadi Astrology FAQ", "नाड़ी ज्योतिष — प्रश्न-उत्तर"), items: [
+      [L$r("Is a leaf found for everyone?", "क्या हर व्यक्ति का पट्टा मिलता है?"), L$r("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")],
+      [L$r("Is an online reading as accurate as one at the office?", "क्या ऑनलाइन रीडिंग ऑफिस जितनी ही सही होती है?"), L$r("Yes. The leaf is searched from your thumb impression, so the process is the same — you answer the reader’s yes/no questions live on the video call, and you receive the recording.", "हाँ। पट्टा अंगूठे के निशान से खोजा जाता है, इसलिए प्रक्रिया वही रहती है — आप वीडियो कॉल पर लाइव रीडर के हाँ/ना वाले सवालों का जवाब देते हैं, और रिकॉर्डिंग आपको मिलती है।")],
+      [L$r("Who reads the leaf, and what is Pandit ji’s role?", "पट्टा कौन पढ़ता है और पंडित जी की भूमिका क्या है?"), L$r("Traditional Nadi readers read the leaf; Pandit ji interprets it alongside your birth chart and suggests remedies.", "पट्टा पारंपरिक नाड़ी रीडर पढ़ते हैं; पंडित जी कुंडली के साथ विश्लेषण और उपाय बताते हैं।")],
+      [L$r("Do I need my birth time or birth chart for a Nadi reading?", "क्या नाड़ी रीडिंग के लिए जन्म समय या कुंडली चाहिए?"), L$r("No. The leaf is found from the thumb impression alone. If you know your birth details, Pandit ji also uses them for the Vedic/KP analysis.", "नहीं। पट्टा सिर्फ़ अंगूठे के निशान से मिलता है। जन्म विवरण पता हो तो पंडित जी उसे वैदिक/केपी विश्लेषण में भी इस्तेमाल करते हैं।")],
+      [L$r("Which thumb impression should I send?", "किस अंगूठे का निशान भेजें?"), L$r("Men send the right thumb and women the left thumb. Press the thumb on an ink pad, roll it gently on white paper, and send a clear, well-lit photo.", "पुरुष दाएँ और महिलाएँ बाएँ अंगूठे का निशान भेजें। अंगूठे को स्याही पैड पर लगाकर सफ़ेद कागज़ पर हल्का घुमाएँ, और साफ़, अच्छी रोशनी में फोटो भेजें।")],
+      [L$r("In which language is the leaf read?", "पट्टा किस भाषा में पढ़ा जाता है?"), L$r("The leaves are written in old Tamil. The reader reads them in Tamil and it is translated into Hindi or English for you during the session.", "पत्र पुरानी तमिल में लिखे होते हैं। रीडर तमिल में पढ़ते हैं और सत्र के दौरान आपके लिए हिंदी या अंग्रेज़ी में अनुवाद किया जाता है।")],
+      [L$r("What is the Shanti kandam?", "शांति कांडम क्या है?"), L$r("Kandam 13 describes karma from past lives that is said to cause present problems, and the traditional remedies for it — pooja, mantra, temple visits and charity.", "कांडम 13 में पूर्व जन्म के उन कर्मों का वर्णन होता है जिन्हें वर्तमान समस्याओं का कारण माना जाता है, और उनके पारंपरिक उपाय — पूजा, मंत्र, मंदिर दर्शन और दान।")]
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -49188,15 +49189,15 @@ function Nadi() {
     ] })
   ] });
 }
-const L$o = (en, hi) => ({ en, hi });
+const L$q = (en, hi) => ({ en, hi });
 const PLANETS$1 = [["Su · Bu", 300, 220], ["Ma", 215, 165], ["Gu", 385, 165], ["Sa", 170, 305], ["Ra", 430, 305], ["Ch · Sh", 300, 395], ["Ke", 215, 445]];
 function Vedic() {
   const t = useT();
   const price = usePrice();
-  const cta = { to: "#form", label: L$o("Book Birth Chart Consultation", "कुंडली परामर्श बुक करें") };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$o("Vedic Astrologer in Jaipur: Birth Chart Consultation", "जयपुर में वैदिक ज्योतिषी: कुंडली परामर्श"), description: L$o("Vedic birth chart consultation with Pt. Rajneesh Sharma, Jaipur — career, marriage, business, dasha periods and remedies. 30 or 60 minutes, office visit or video call.", "पं. रजनीश शर्मा, जयपुर से वैदिक कुंडली परामर्श — करियर, शादी, व्यापार, दशा और उपाय। 30 या 60 मिनट, ऑफिस विज़िट या वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.default, seed: 23, children: [
+  const cta = { to: "#form", label: L$q("Book Birth Chart Consultation", "कुंडली परामर्श बुक करें") };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$q("Vedic Astrologer in Jaipur: Birth Chart Consultation", "जयपुर में वैदिक ज्योतिषी: कुंडली परामर्श"), description: L$q("Vedic birth chart consultation with Pt. Rajneesh Sharma, Jaipur — career, marriage, business, dasha periods and remedies. 30 or 60 minutes, office visit or video call.", "पं. रजनीश शर्मा, जयपुर से वैदिक कुंडली परामर्श — करियर, शादी, व्यापार, दशा और उपाय। 30 या 60 मिनट, ऑफिस विज़िट या वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.default, seed: 23, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$o("Vedic Astrology", "वैदिक ज्योतिष") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$q("Vedic Astrology", "वैदिक ज्योतिष") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -49237,9 +49238,9 @@ function Vedic() {
           t("Who it’s for", "किसके लिए")
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2", style: { fontSize: "clamp(32px,3.6vw,48px)" }, children: t("When the decision is a big one.", "जब फ़ैसला बड़ा हो।") }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "row", style: { "--gap": "10px" }, children: [L$o("Career", "करियर"), L$o("Marriage", "शादी"), L$o("Business", "व्यापार"), L$o("Life direction", "जीवन की दिशा")].map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "chip", style: { fontSize: 15, padding: "12px 20px" }, children: t(c) }, c.en)) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "row", style: { "--gap": "10px" }, children: [L$q("Career", "करियर"), L$q("Marriage", "शादी"), L$q("Business", "व्यापार"), L$q("Life direction", "जीवन की दिशा")].map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "chip", style: { fontSize: 15, padding: "12px 20px" }, children: t(c) }, c.en)) })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hairline reveal", style: { flex: "1.3 1 480px", "--min": "200px" }, children: [["I", L$o("Chart analysis", "कुंडली विश्लेषण"), L$o("Analysis of the ascendant, planets and houses", "लग्न, ग्रह और भाव का विश्लेषण")], ["II", L$o("Dasha", "दशा"), L$o("Which period you are in now, and what comes next", "अभी कौन-सा समय चल रहा है, आगे क्या")], ["III", L$o("Remedies", "उपाय"), L$o("Remedies and guidance rooted in the shastras", "शास्त्र-आधारित उपाय और मार्गदर्शन")], ["IV", L$o("Recording", "रिकॉर्डिंग"), L$o("Call recording and a written summary on WhatsApp", "कॉल की रिकॉर्डिंग और लिखित सारांश WhatsApp पर")]].map(([n, head, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { padding: "30px 26px", gap: 10 }, children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hairline reveal", style: { flex: "1.3 1 480px", "--min": "200px" }, children: [["I", L$q("Chart analysis", "कुंडली विश्लेषण"), L$q("Analysis of the ascendant, planets and houses", "लग्न, ग्रह और भाव का विश्लेषण")], ["II", L$q("Dasha", "दशा"), L$q("Which period you are in now, and what comes next", "अभी कौन-सा समय चल रहा है, आगे क्या")], ["III", L$q("Remedies", "उपाय"), L$q("Remedies and guidance rooted in the shastras", "शास्त्र-आधारित उपाय और मार्गदर्शन")], ["IV", L$q("Recording", "रिकॉर्डिंग"), L$q("Call recording and a written summary on WhatsApp", "कॉल की रिकॉर्डिंग और लिखित सारांश WhatsApp पर")]].map(([n, head, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { padding: "30px 26px", gap: 10 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "big-num", style: { fontSize: 40 }, children: n }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { fontSize: 18, fontWeight: 600 }, children: t(head) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "muted", style: { fontSize: 14, lineHeight: 1.6 }, children: t(d) })
@@ -49257,10 +49258,10 @@ function Vedic() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("In a consultation with Pt. Rajneesh Sharma, the birth chart (D-1) is read together with divisional charts such as the Navamsha (D-9) for marriage and the Dashamsha (D-10) for career, the current dasha and the transits of Saturn and Jupiter. You get clear answers to your questions and simple remedies — mantra, daan, gemstone guidance or a yantra — only where they are really needed.", "पं. रजनीश शर्मा के साथ परामर्श में जन्म कुंडली (D-1) को विभागीय कुंडलियों के साथ पढ़ा जाता है — विवाह के लिए नवांश (D-9) और करियर के लिए दशमांश (D-10) — साथ में चल रही दशा और शनि व गुरु का गोचर। आपको अपने प्रश्नों के साफ़ उत्तर और सरल उपाय मिलते हैं — मंत्र, दान, रत्न सलाह या यंत्र — केवल वहीं जहाँ सच में ज़रूरत हो।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "190px", "--gap": "16px" }, children: [
-        [L$o("Career & business", "करियर और व्यापार"), L$o("Job or business, the right field, promotion and job-change timing from the 10th house and D-10.", "नौकरी या व्यापार, सही क्षेत्र, प्रमोशन और नौकरी बदलने का समय — दशम भाव और D-10 से।")],
-        [L$o("Marriage & relationships", "विवाह और संबंध"), L$o("When marriage is likely, the nature of the partner, Manglik dosha and delays — from the 7th house and Navamsha.", "विवाह कब संभव, जीवनसाथी का स्वभाव, मांगलिक दोष और देरी — सप्तम भाव और नवांश से।")],
-        [L$o("Health & family", "स्वास्थ्य और परिवार"), L$o("Sensitive periods for health, children, parents and property.", "स्वास्थ्य, संतान, माता-पिता और संपत्ति के लिए संवेदनशील समय।")],
-        [L$o("Sade Sati & doshas", "साढ़ेसाती और दोष"), L$o("Shani Sade Sati, Kaal Sarp, Pitra dosha — what they really mean in your chart, without fear.", "शनि साढ़ेसाती, कालसर्प, पितृ दोष — आपकी कुंडली में इनका असली अर्थ, बिना डर के।")]
+        [L$q("Career & business", "करियर और व्यापार"), L$q("Job or business, the right field, promotion and job-change timing from the 10th house and D-10.", "नौकरी या व्यापार, सही क्षेत्र, प्रमोशन और नौकरी बदलने का समय — दशम भाव और D-10 से।")],
+        [L$q("Marriage & relationships", "विवाह और संबंध"), L$q("When marriage is likely, the nature of the partner, Manglik dosha and delays — from the 7th house and Navamsha.", "विवाह कब संभव, जीवनसाथी का स्वभाव, मांगलिक दोष और देरी — सप्तम भाव और नवांश से।")],
+        [L$q("Health & family", "स्वास्थ्य और परिवार"), L$q("Sensitive periods for health, children, parents and property.", "स्वास्थ्य, संतान, माता-पिता और संपत्ति के लिए संवेदनशील समय।")],
+        [L$q("Sade Sati & doshas", "साढ़ेसाती और दोष"), L$q("Shani Sade Sati, Kaal Sarp, Pitra dosha — what they really mean in your chart, without fear.", "शनि साढ़ेसाती, कालसर्प, पितृ दोष — आपकी कुंडली में इनका असली अर्थ, बिना डर के।")]
       ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 24, gap: 8 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -49269,47 +49270,47 @@ function Vedic() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "packages", className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "40px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("Packages & Fees", "पैकेज और फ़ीस") }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid reveal", style: { "--min": "280px" }, children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { kicker: L$o("30 MIN · OFFICE OR VIDEO CALL", "30 मिनट · ऑफिस या वीडियो कॉल"), title: L$o("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट"), price: price(null, null), points: [L$o("1–2 main questions", "1–2 मुख्य प्रश्न"), L$o("Dasha and remedies", "दशा और उपाय"), L$o("Recording", "रिकॉर्डिंग")] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, kicker: L$o("60 MIN · OFFICE OR VIDEO CALL", "60 मिनट · ऑफिस या वीडियो कॉल"), title: L$o("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट"), price: price(null, null), points: [L$o("Full birth chart analysis", "पूरी कुंडली का विश्लेषण"), L$o("Career, marriage, business, dasha", "करियर, शादी, व्यापार, दशा"), L$o("Remedies + recording + written summary", "उपाय + रिकॉर्डिंग + लिखित सारांश")] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { kicker: L$o("BEFORE MARRIAGE", "शादी से पहले"), title: L$o("Kundli Matching", "कुंडली मिलान"), price: price(null, null), points: [L$o("Report + 20 min call", "रिपोर्ट + 20 मिनट कॉल"), L$o("Guna milan, Manglik check", "गुण मिलान, मांगलिक जाँच"), L$o("Guidance", "मार्गदर्शन")], to: "/kundli-milan", cta: L$o("View Kundli Matching", "कुंडली मिलान देखें") })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { kicker: L$q("30 MIN · OFFICE OR VIDEO CALL", "30 मिनट · ऑफिस या वीडियो कॉल"), title: L$q("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट"), price: price(null, null), points: [L$q("1–2 main questions", "1–2 मुख्य प्रश्न"), L$q("Dasha and remedies", "दशा और उपाय"), L$q("Recording", "रिकॉर्डिंग")] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, kicker: L$q("60 MIN · OFFICE OR VIDEO CALL", "60 मिनट · ऑफिस या वीडियो कॉल"), title: L$q("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट"), price: price(null, null), points: [L$q("Full birth chart analysis", "पूरी कुंडली का विश्लेषण"), L$q("Career, marriage, business, dasha", "करियर, शादी, व्यापार, दशा"), L$q("Remedies + recording + written summary", "उपाय + रिकॉर्डिंग + लिखित सारांश")] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { kicker: L$q("BEFORE MARRIAGE", "शादी से पहले"), title: L$q("Kundli Matching", "कुंडली मिलान"), price: price(null, null), points: [L$q("Report + 20 min call", "रिपोर्ट + 20 मिनट कॉल"), L$q("Guna milan, Manglik check", "गुण मिलान, मांगलिक जाँच"), L$q("Guidance", "मार्गदर्शन")], to: "/kundli-milan", cta: L$q("View Kundli Matching", "कुंडली मिलान देखें") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", style: { fontSize: 14 }, children: t("India: Razorpay (UPI, card, netbanking) · International: PayPal (USD).", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग) · विदेश: PayPal (USD)।") })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "44px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("How it works", "कैसे काम करता है") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { min: 260, items: [
-        [L$o("Choose a service and slot", "सेवा और स्लॉट चुनें"), L$o("A calendar in your own time zone. Office visit or video call.", "आपके टाइम ज़ोन में कैलेंडर। ऑफिस विज़िट या वीडियो कॉल।")],
-        [L$o("Birth details and payment", "जन्म विवरण और भुगतान"), L$o("Date, time and place of birth, and your question. India: Razorpay · International: PayPal.", "जन्म तिथि, समय, स्थान और आपका प्रश्न। भारत: Razorpay · विदेश: PayPal।")],
-        [L$o("Consultation and recording", "परामर्श और रिकॉर्डिंग"), L$o("Speak directly with Pandit ji; a written summary of remedies follows on WhatsApp.", "पंडित जी से सीधी बात, उपायों का लिखित सारांश WhatsApp पर।")]
+        [L$q("Choose a service and slot", "सेवा और स्लॉट चुनें"), L$q("A calendar in your own time zone. Office visit or video call.", "आपके टाइम ज़ोन में कैलेंडर। ऑफिस विज़िट या वीडियो कॉल।")],
+        [L$q("Birth details and payment", "जन्म विवरण और भुगतान"), L$q("Date, time and place of birth, and your question. India: Razorpay · International: PayPal.", "जन्म तिथि, समय, स्थान और आपका प्रश्न। भारत: Razorpay · विदेश: PayPal।")],
+        [L$q("Consultation and recording", "परामर्श और रिकॉर्डिंग"), L$q("Speak directly with Pandit ji; a written summary of remedies follows on WhatsApp.", "पंडित जी से सीधी बात, उपायों का लिखित सारांश WhatsApp पर।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "form", className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row", style: { "--gap": "48px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         BookingForm,
         {
-          title: L$o("Send your birth details", "जन्म विवरण भेजें"),
-          submitLabel: L$o("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
+          title: L$q("Send your birth details", "जन्म विवरण भेजें"),
+          submitLabel: L$q("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
           services: [
-            { value: "vedic-60", label: L$o("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट") },
-            { value: "vedic-30", label: L$o("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट") },
-            { value: "kundli-milan", label: L$o("Kundli Matching", "कुंडली मिलान") }
+            { value: "vedic-60", label: L$q("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट") },
+            { value: "vedic-30", label: L$q("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट") },
+            { value: "kundli-milan", label: L$q("Kundli Matching", "कुंडली मिलान") }
           ],
           fields: [
-            { name: "name", label: L$o("Full name", "पूरा नाम"), required: true },
-            { name: "phone", label: L$o("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
-            { name: "dob", label: L$o("Date of birth", "जन्म तिथि"), type: "date" },
-            { name: "tob", label: L$o("Time of birth", "जन्म समय"), type: "time" },
-            { name: "pob", label: L$o("Place of birth", "जन्म स्थान") },
-            { name: "mode", label: L$o("How would you like to meet?", "कैसे मिलना है"), type: "select", options: [{ value: "video", label: L$o("Video call", "वीडियो कॉल") }, { value: "office", label: L$o("Office visit (Jaipur)", "ऑफिस विज़िट (जयपुर)") }] },
-            { name: "question", label: L$o("Your question", "आपका प्रश्न"), type: "textarea", full: true }
+            { name: "name", label: L$q("Full name", "पूरा नाम"), required: true },
+            { name: "phone", label: L$q("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
+            { name: "dob", label: L$q("Date of birth", "जन्म तिथि"), type: "date" },
+            { name: "tob", label: L$q("Time of birth", "जन्म समय"), type: "time" },
+            { name: "pob", label: L$q("Place of birth", "जन्म स्थान") },
+            { name: "mode", label: L$q("How would you like to meet?", "कैसे मिलना है"), type: "select", options: [{ value: "video", label: L$q("Video call", "वीडियो कॉल") }, { value: "office", label: L$q("Office visit (Jaipur)", "ऑफिस विज़िट (जयपुर)") }] },
+            { name: "question", label: L$q("Your question", "आपका प्रश्न"), type: "textarea", full: true }
           ]
         }
       ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$o("Birth chart client video testimonial", "कुंडली क्लाइंट का वीडियो अनुभव"), city: L$o("[Name], [City]", "[नाम], [शहर]") })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$q("Birth chart client video testimonial", "कुंडली क्लाइंट का वीडियो अनुभव"), city: L$q("[Name], [City]", "[नाम], [शहर]") })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$o("Vedic Astrology FAQ", "वैदिक ज्योतिष — प्रश्न-उत्तर"), items: [
-      [L$o("How long is a consultation?", "परामर्श कितनी देर का होता है?"), L$o("30 or 60 minutes. Kundli Matching is a report + 20-minute call.", "30 या 60 मिनट। कुंडली मिलान में रिपोर्ट + 20 मिनट कॉल।")],
-      [L$o("What if I don’t know my birth time?", "जन्म समय नहीं पता तो क्या करें?"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$q("Vedic Astrology FAQ", "वैदिक ज्योतिष — प्रश्न-उत्तर"), items: [
+      [L$q("How long is a consultation?", "परामर्श कितनी देर का होता है?"), L$q("30 or 60 minutes. Kundli Matching is a report + 20-minute call.", "30 या 60 मिनट। कुंडली मिलान में रिपोर्ट + 20 मिनट कॉल।")],
+      [L$q("What if I don’t know my birth time?", "जन्म समय नहीं पता तो क्या करें?"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
         t("KP Prashna does not need a birth time.", "केपी प्रश्न में जन्म समय की ज़रूरत नहीं होती।"),
         " ",
         /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: "/kp-prashna", children: [
@@ -49317,7 +49318,7 @@ function Vedic() {
           " →"
         ] })
       ] })],
-      [L$o("Do you also suggest yantras?", "क्या यंत्र भी सुझाया जाता है?"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      [L$q("Do you also suggest yantras?", "क्या यंत्र भी सुझाया जाता है?"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
         t("If needed, a yantra is suggested during the consultation and the direct link is sent to you on WhatsApp.", "ज़रूरत हो तो परामर्श में यंत्र सुझाया जाता है, और उसका सीधा लिंक WhatsApp पर भेजा जाता है।"),
         " ",
         /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: "/yantra-shop", children: [
@@ -49325,10 +49326,10 @@ function Vedic() {
           " →"
         ] })
       ] })],
-      [L$o("What details do I need for a birth chart reading?", "कुंडली परामर्श के लिए क्या जानकारी चाहिए?"), L$o("Your date of birth, exact time of birth and place of birth. The birth time from a birth certificate or hospital record is best; even a 10–15 minute difference can change some divisional charts.", "जन्म तिथि, जन्म का सही समय और जन्म स्थान। जन्म प्रमाण-पत्र या अस्पताल के रिकॉर्ड वाला समय सबसे अच्छा है; 10–15 मिनट का अंतर भी कुछ विभागीय कुंडलियाँ बदल सकता है।")],
-      [L$o("What is the difference between Vedic and Western astrology?", "वैदिक और पश्चिमी ज्योतिष में क्या अंतर है?"), L$o("Vedic astrology uses the sidereal zodiac (aligned with the stars), the 27 nakshatras and the dasha system for timing. Western astrology uses the tropical zodiac, so your sign can differ by one.", "वैदिक ज्योतिष निरयन राशिचक्र (तारों के अनुसार), 27 नक्षत्र और समय बताने के लिए दशा पद्धति का उपयोग करता है। पश्चिमी ज्योतिष सायन राशिचक्र लेता है, इसलिए आपकी राशि एक आगे-पीछे हो सकती है।")],
-      [L$o("Should I book 30 or 60 minutes?", "30 मिनट बुक करूँ या 60 मिनट?"), L$o("30 minutes suits one or two focused questions. Choose 60 minutes for a full life reading — career, marriage, health and the coming dasha periods.", "30 मिनट एक-दो ख़ास प्रश्नों के लिए ठीक है। पूरे जीवन की रीडिंग — करियर, विवाह, स्वास्थ्य और आने वाली दशाओं — के लिए 60 मिनट चुनें।")],
-      [L$o("Do I have to wear a gemstone?", "क्या रत्न पहनना ज़रूरी है?"), L$o("No. A gemstone is suggested only when it clearly suits your chart. Many remedies — mantra, daan, fasting or a yantra — cost little and carry no risk.", "नहीं। रत्न तभी सुझाया जाता है जब वह कुंडली के अनुसार साफ़ तौर पर उचित हो। कई उपाय — मंत्र, दान, व्रत या यंत्र — कम खर्च के और बिना जोखिम के होते हैं।")]
+      [L$q("What details do I need for a birth chart reading?", "कुंडली परामर्श के लिए क्या जानकारी चाहिए?"), L$q("Your date of birth, exact time of birth and place of birth. The birth time from a birth certificate or hospital record is best; even a 10–15 minute difference can change some divisional charts.", "जन्म तिथि, जन्म का सही समय और जन्म स्थान। जन्म प्रमाण-पत्र या अस्पताल के रिकॉर्ड वाला समय सबसे अच्छा है; 10–15 मिनट का अंतर भी कुछ विभागीय कुंडलियाँ बदल सकता है।")],
+      [L$q("What is the difference between Vedic and Western astrology?", "वैदिक और पश्चिमी ज्योतिष में क्या अंतर है?"), L$q("Vedic astrology uses the sidereal zodiac (aligned with the stars), the 27 nakshatras and the dasha system for timing. Western astrology uses the tropical zodiac, so your sign can differ by one.", "वैदिक ज्योतिष निरयन राशिचक्र (तारों के अनुसार), 27 नक्षत्र और समय बताने के लिए दशा पद्धति का उपयोग करता है। पश्चिमी ज्योतिष सायन राशिचक्र लेता है, इसलिए आपकी राशि एक आगे-पीछे हो सकती है।")],
+      [L$q("Should I book 30 or 60 minutes?", "30 मिनट बुक करूँ या 60 मिनट?"), L$q("30 minutes suits one or two focused questions. Choose 60 minutes for a full life reading — career, marriage, health and the coming dasha periods.", "30 मिनट एक-दो ख़ास प्रश्नों के लिए ठीक है। पूरे जीवन की रीडिंग — करियर, विवाह, स्वास्थ्य और आने वाली दशाओं — के लिए 60 मिनट चुनें।")],
+      [L$q("Do I have to wear a gemstone?", "क्या रत्न पहनना ज़रूरी है?"), L$q("No. A gemstone is suggested only when it clearly suits your chart. Many remedies — mantra, daan, fasting or a yantra — cost little and carry no risk.", "नहीं। रत्न तभी सुझाया जाता है जब वह कुंडली के अनुसार साफ़ तौर पर उचित हो। कई उपाय — मंत्र, दान, व्रत या यंत्र — कम खर्च के और बिना जोखिम के होते हैं।")]
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -49340,14 +49341,14 @@ function Vedic() {
     ] })
   ] });
 }
-const L$n = (en, hi) => ({ en, hi });
+const L$p = (en, hi) => ({ en, hi });
 const QUESTIONS = [
-  L$n("When will I get married?", "शादी कब होगी?"),
-  L$n("When will I get a job?", "नौकरी कब मिलेगी?"),
-  L$n("Will this property deal go through?", "यह प्रॉपर्टी डील होगी या नहीं?"),
-  L$n("Will I move abroad?", "विदेश जाना होगा?"),
-  L$n("When will I be promoted?", "प्रमोशन कब होगा?"),
-  L$n("Is this business partnership right?", "क्या यह बिज़नेस पार्टनरशिप सही है?")
+  L$p("When will I get married?", "शादी कब होगी?"),
+  L$p("When will I get a job?", "नौकरी कब मिलेगी?"),
+  L$p("Will this property deal go through?", "यह प्रॉपर्टी डील होगी या नहीं?"),
+  L$p("Will I move abroad?", "विदेश जाना होगा?"),
+  L$p("When will I be promoted?", "प्रमोशन कब होगा?"),
+  L$p("Is this business partnership right?", "क्या यह बिज़नेस पार्टनरशिप सही है?")
 ];
 function KPPrashna() {
   const t = useT();
@@ -49359,10 +49360,10 @@ function KPPrashna() {
     const n = parseInt(v, 10);
     if (!Number.isNaN(n)) setNum(String(Math.max(1, Math.min(249, n))));
   };
-  const cta = { to: "#form", label: L$n("Ask your question", "अपना प्रश्न पूछें") };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$n("KP Prashna — One Question, Answered with Timing", "केपी प्रश्न — एक प्रश्न, समय के साथ उत्तर"), description: L$n("KP Prashna (horary astrology) with Pt. Rajneesh Sharma: pick a number from 1–249 and get your specific question answered with timing. No birth time needed.", "पं. रजनीश शर्मा के साथ केपी प्रश्न: 1–249 में से एक नंबर चुनें और अपने विशेष प्रश्न का समय के साथ उत्तर पाएँ। जन्म समय की ज़रूरत नहीं।"), cta, disclaimer: DISCLAIMER.default, seed: 31, children: [
+  const cta = { to: "#form", label: L$p("Ask your question", "अपना प्रश्न पूछें") };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$p("KP Prashna — One Question, Answered with Timing", "केपी प्रश्न — एक प्रश्न, समय के साथ उत्तर"), description: L$p("KP Prashna (horary astrology) with Pt. Rajneesh Sharma: pick a number from 1–249 and get your specific question answered with timing. No birth time needed.", "पं. रजनीश शर्मा के साथ केपी प्रश्न: 1–249 में से एक नंबर चुनें और अपने विशेष प्रश्न का समय के साथ उत्तर पाएँ। जन्म समय की ज़रूरत नहीं।"), cta, disclaimer: DISCLAIMER.default, seed: 31, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$n("KP Prashna", "केपी प्रश्न") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$p("KP Prashna", "केपी प्रश्न") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -49439,10 +49440,10 @@ function KPPrashna() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("Because the chart comes from the number and the moment, KP Prashna works even if you do not know your birth time — and it is often the fastest way to an answer when you face one urgent decision.", "चूँकि कुंडली नंबर और उस पल से बनती है, इसलिए जन्म समय न पता हो तब भी केपी प्रश्न काम करता है — और जब सामने एक ज़रूरी फ़ैसला हो, तो यह अक्सर उत्तर पाने का सबसे तेज़ तरीका है।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "190px", "--gap": "16px" }, children: [
-        [L$n("Job & career", "नौकरी और करियर"), L$n("Will I get this job? When will the promotion or transfer come?", "यह नौकरी मिलेगी? प्रमोशन या ट्रांसफ़र कब होगा?")],
-        [L$n("Visa & abroad", "वीज़ा और विदेश"), L$n("Will my visa be approved? When can I travel or settle abroad?", "वीज़ा मिलेगा? विदेश जाना या बसना कब होगा?")],
-        [L$n("Marriage", "विवाह"), L$n("Will this proposal work out? When will I get married?", "यह रिश्ता होगा? मेरी शादी कब होगी?")],
-        [L$n("Property & money", "संपत्ति और धन"), L$n("Will the property deal go through? Will I recover my money? Will I win the case?", "प्रॉपर्टी का सौदा होगा? पैसा वापस मिलेगा? केस जीतूँगा?")]
+        [L$p("Job & career", "नौकरी और करियर"), L$p("Will I get this job? When will the promotion or transfer come?", "यह नौकरी मिलेगी? प्रमोशन या ट्रांसफ़र कब होगा?")],
+        [L$p("Visa & abroad", "वीज़ा और विदेश"), L$p("Will my visa be approved? When can I travel or settle abroad?", "वीज़ा मिलेगा? विदेश जाना या बसना कब होगा?")],
+        [L$p("Marriage", "विवाह"), L$p("Will this proposal work out? When will I get married?", "यह रिश्ता होगा? मेरी शादी कब होगी?")],
+        [L$p("Property & money", "संपत्ति और धन"), L$p("Will the property deal go through? Will I recover my money? Will I win the case?", "प्रॉपर्टी का सौदा होगा? पैसा वापस मिलेगा? केस जीतूँगा?")]
       ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 24, gap: 8 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -49451,10 +49452,10 @@ function KPPrashna() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how", className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "44px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("How it works", "कैसे काम करता है") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { items: [
-        [L$n("One clear question", "एक साफ़ प्रश्न"), L$n("Only one specific question at a time.", "एक बार में एक ही विशेष प्रश्न।")],
-        [L$n("A number from 1–249", "1–249 नंबर"), L$n("Hold your question in mind and choose a number.", "प्रश्न मन में रखकर एक नंबर चुनें।")],
-        [L$n("Horary chart", "प्रश्न कुंडली"), L$n("A KP horary chart is cast from that number and the time.", "उस नंबर और समय से केपी प्रश्न कुंडली बनती है।")],
-        [L$n("Answer with timing", "समय के साथ उत्तर"), L$n("The answer and likely timing on a 20–30 minute call.", "20–30 मिनट की कॉल पर उत्तर और संभावित समय।")]
+        [L$p("One clear question", "एक साफ़ प्रश्न"), L$p("Only one specific question at a time.", "एक बार में एक ही विशेष प्रश्न।")],
+        [L$p("A number from 1–249", "1–249 नंबर"), L$p("Hold your question in mind and choose a number.", "प्रश्न मन में रखकर एक नंबर चुनें।")],
+        [L$p("Horary chart", "प्रश्न कुंडली"), L$p("A KP horary chart is cast from that number and the time.", "उस नंबर और समय से केपी प्रश्न कुंडली बनती है।")],
+        [L$p("Answer with timing", "समय के साथ उत्तर"), L$p("The answer and likely timing on a 20–30 minute call.", "20–30 मिनट की कॉल पर उत्तर और संभावित समय।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "form", className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section row", style: { "--gap": "48px" }, children: [
@@ -49462,32 +49463,32 @@ function KPPrashna() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "eyebrow", style: { letterSpacing: ".25em", fontSize: 12 }, children: t("20–30 MIN CALL", "20–30 मिनट कॉल") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "h3", style: { fontSize: 34 }, children: t("KP Prashna", "केपी प्रश्न") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-price", style: { fontSize: 48 }, children: price(null, null) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-list", children: [L$n("Horary chart from a number 1–249", "1–249 नंबर से प्रश्न कुंडली"), L$n("Answer with timing", "समय के साथ उत्तर"), L$n("No birth time needed", "जन्म समय की ज़रूरत नहीं"), L$n("Recording + WhatsApp summary", "रिकॉर्डिंग + WhatsApp सारांश")].map((p) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tick", children: t(p) }, p.en)) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-list", children: [L$p("Horary chart from a number 1–249", "1–249 नंबर से प्रश्न कुंडली"), L$p("Answer with timing", "समय के साथ उत्तर"), L$p("No birth time needed", "जन्म समय की ज़रूरत नहीं"), L$p("Recording + WhatsApp summary", "रिकॉर्डिंग + WhatsApp सारांश")].map((p) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tick", children: t(p) }, p.en)) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "small", children: t("India: Razorpay · International: PayPal", "भारत: Razorpay · विदेश: PayPal") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         BookingForm,
         {
-          title: L$n("Send your question", "अपना प्रश्न भेजें"),
-          submitLabel: L$n("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
-          services: [{ value: "kp-prashna", label: L$n("KP Prashna", "केपी प्रश्न") }],
+          title: L$p("Send your question", "अपना प्रश्न भेजें"),
+          submitLabel: L$p("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
+          services: [{ value: "kp-prashna", label: L$p("KP Prashna", "केपी प्रश्न") }],
           fields: [
-            { name: "name", label: L$n("Full name", "पूरा नाम"), required: true },
-            { name: "phone", label: L$n("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
-            { name: "kpNumber", label: L$n("Your number (1–249)", "आपका नंबर (1–249)"), type: "number", min: 1, max: 249, value: num, onChange: onNum },
-            { name: "city", label: L$n("Which city are you in right now?", "अभी आप किस शहर में हैं") },
-            { name: "question", label: L$n("Your one question", "आपका एक प्रश्न"), type: "textarea", full: true, rows: 3 }
+            { name: "name", label: L$p("Full name", "पूरा नाम"), required: true },
+            { name: "phone", label: L$p("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
+            { name: "kpNumber", label: L$p("Your number (1–249)", "आपका नंबर (1–249)"), type: "number", min: 1, max: 249, value: num, onChange: onNum },
+            { name: "city", label: L$p("Which city are you in right now?", "अभी आप किस शहर में हैं") },
+            { name: "question", label: L$p("Your one question", "आपका एक प्रश्न"), type: "textarea", full: true, rows: 3 }
           ]
         }
       )
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$n("KP Prashna FAQ", "केपी प्रश्न — प्रश्न-उत्तर"), items: [
-      [L$n("I don’t know my birth time — will it still work?", "जन्म समय नहीं पता — फिर भी चलेगा?"), L$n("Yes. KP Prashna does not need a birth time; the chart is cast from the number you choose and the time of your question.", "हाँ। केपी प्रश्न में जन्म समय की ज़रूरत नहीं होती; कुंडली आपके चुने नंबर और प्रश्न के समय से बनती है।")],
-      [L$n("How many questions per number?", "एक नंबर पर कितने प्रश्न?"), L$n("One number, one question. A second question needs a separate prashna.", "एक नंबर, एक प्रश्न। दूसरे प्रश्न के लिए अलग प्रश्न।")],
-      [L$n("What is the difference between KP and Vedic astrology?", "केपी और वैदिक में क्या फ़र्क है?"), L$n("KP is built on Vedic astrology but adds the sub-lord and uses the Placidus house system, which makes it sharper for yes/no questions and timing. Vedic astrology is better for a full picture of life, nature and long-term planning. Pandit ji uses both.", "केपी वैदिक ज्योतिष पर ही आधारित है, लेकिन इसमें सब-लॉर्ड जुड़ता है और प्लेसिडस भाव पद्धति ली जाती है, जिससे हाँ/ना और समय बताने में यह ज़्यादा सटीक होती है। जीवन की पूरी तस्वीर, स्वभाव और लंबी योजना के लिए वैदिक ज्योतिष बेहतर है। पंडित जी दोनों का उपयोग करते हैं।")],
-      [L$n("How do I choose the number?", "नंबर कैसे चुनें?"), L$n("Sit quietly, think about your question, and say the first number between 1 and 249 that comes to mind. Do not calculate or pick a “lucky” number.", "शांत बैठकर अपने प्रश्न के बारे में सोचें, और 1 से 249 के बीच जो पहला नंबर मन में आए वह बोलें। गिनती न करें और “लकी” नंबर न चुनें।")],
-      [L$n("Can I ask the same question again?", "क्या वही प्रश्न दोबारा पूछ सकते हैं?"), L$n("Not soon after. Asking again with a new number because you did not like the answer does not give a reliable result. Ask again only when the situation has really changed.", "तुरंत नहीं। जवाब पसंद न आने पर नए नंबर से दोबारा पूछने से भरोसेमंद नतीजा नहीं मिलता। स्थिति सच में बदलने पर ही दोबारा पूछें।")],
-      [L$n("Can I ask on behalf of someone else?", "क्या किसी और के लिए प्रश्न पूछ सकते हैं?"), L$n("Yes — for example a parent asking about a child’s job or marriage. The chart is then read from the house of that relative.", "हाँ — जैसे माता-पिता बच्चे की नौकरी या शादी के बारे में। तब कुंडली उस रिश्तेदार के भाव से पढ़ी जाती है।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$p("KP Prashna FAQ", "केपी प्रश्न — प्रश्न-उत्तर"), items: [
+      [L$p("I don’t know my birth time — will it still work?", "जन्म समय नहीं पता — फिर भी चलेगा?"), L$p("Yes. KP Prashna does not need a birth time; the chart is cast from the number you choose and the time of your question.", "हाँ। केपी प्रश्न में जन्म समय की ज़रूरत नहीं होती; कुंडली आपके चुने नंबर और प्रश्न के समय से बनती है।")],
+      [L$p("How many questions per number?", "एक नंबर पर कितने प्रश्न?"), L$p("One number, one question. A second question needs a separate prashna.", "एक नंबर, एक प्रश्न। दूसरे प्रश्न के लिए अलग प्रश्न।")],
+      [L$p("What is the difference between KP and Vedic astrology?", "केपी और वैदिक में क्या फ़र्क है?"), L$p("KP is built on Vedic astrology but adds the sub-lord and uses the Placidus house system, which makes it sharper for yes/no questions and timing. Vedic astrology is better for a full picture of life, nature and long-term planning. Pandit ji uses both.", "केपी वैदिक ज्योतिष पर ही आधारित है, लेकिन इसमें सब-लॉर्ड जुड़ता है और प्लेसिडस भाव पद्धति ली जाती है, जिससे हाँ/ना और समय बताने में यह ज़्यादा सटीक होती है। जीवन की पूरी तस्वीर, स्वभाव और लंबी योजना के लिए वैदिक ज्योतिष बेहतर है। पंडित जी दोनों का उपयोग करते हैं।")],
+      [L$p("How do I choose the number?", "नंबर कैसे चुनें?"), L$p("Sit quietly, think about your question, and say the first number between 1 and 249 that comes to mind. Do not calculate or pick a “lucky” number.", "शांत बैठकर अपने प्रश्न के बारे में सोचें, और 1 से 249 के बीच जो पहला नंबर मन में आए वह बोलें। गिनती न करें और “लकी” नंबर न चुनें।")],
+      [L$p("Can I ask the same question again?", "क्या वही प्रश्न दोबारा पूछ सकते हैं?"), L$p("Not soon after. Asking again with a new number because you did not like the answer does not give a reliable result. Ask again only when the situation has really changed.", "तुरंत नहीं। जवाब पसंद न आने पर नए नंबर से दोबारा पूछने से भरोसेमंद नतीजा नहीं मिलता। स्थिति सच में बदलने पर ही दोबारा पूछें।")],
+      [L$p("Can I ask on behalf of someone else?", "क्या किसी और के लिए प्रश्न पूछ सकते हैं?"), L$p("Yes — for example a parent asking about a child’s job or marriage. The chart is then read from the house of that relative.", "हाँ — जैसे माता-पिता बच्चे की नौकरी या शादी के बारे में। तब कुंडली उस रिश्तेदार के भाव से पढ़ी जाती है।")]
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -49499,52 +49500,52 @@ function KPPrashna() {
     ] })
   ] });
 }
-const L$m = (en, hi) => ({ en, hi });
+const L$o = (en, hi) => ({ en, hi });
 const ZONES = [[300, 40], [400, 60], [484, 116], [540, 200], [560, 300], [540, 400], [484, 484], [400, 540], [300, 560], [200, 540], [116, 484], [60, 400], [40, 300], [60, 200], [116, 116], [200, 60]];
 const DIRS = [["N", 300, 30], ["NE", 500, 105], ["E", 575, 304], ["SE", 500, 508], ["S", 300, 582], ["SW", 100, 508], ["W", 25, 304], ["NW", 100, 105]];
 const PROPERTIES = [
-  [L$m("Vastu for Home", "घर का वास्तु"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  [L$o("Vastu for Home", "घर का वास्तु"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 18 L20 6 L34 18 V34 H6Z" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M16 34 V24 H24 V34" })
   ] })],
-  [L$m("Flat / Apartment", "फ्लैट / अपार्टमेंट"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  [L$o("Flat / Apartment", "फ्लैट / अपार्टमेंट"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "10", y: "4", width: "20", height: "32" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M15 10 H18 M22 10 H25 M15 16 H18 M22 16 H25 M15 22 H18 M22 22 H25 M18 36 V30 H22 V36" })
   ] })],
-  [L$m("Plot & new home", "प्लॉट और नया घर"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  [L$o("Plot & new home", "प्लॉट और नया घर"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "6", y: "10", width: "28", height: "22", strokeDasharray: "3 3" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M20 4 V10" })
   ] })],
-  [L$m("Office", "ऑफिस"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  [L$o("Office", "ऑफिस"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "6", y: "12", width: "28", height: "20", rx: "2" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M15 12 V8 H25 V12 M6 20 H34" })
   ] })],
-  [L$m("Shop", "दुकान"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+  [L$o("Shop", "दुकान"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6 14 L9 6 H31 L34 14 Z M8 14 V34 H32 V14" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M16 34 V24 H24 V34" })
   ] })],
-  [L$m("Factory", "फैक्ट्री"), /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M4 34 V18 L14 24 V18 L24 24 V8 H32 V34 Z" })]
+  [L$o("Factory", "फैक्ट्री"), /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M4 34 V18 L14 24 V18 L24 24 V8 H32 V34 Z" })]
 ];
 const ROOMS = [
-  [L$m("East facing house", "पूर्वमुखी घर"), L$m("Linked with the Sun, health and recognition. Keep the east side open and light; avoid heavy storage or a toilet in the north-east corner.", "सूर्य, स्वास्थ्य और मान-सम्मान से जुड़ा। पूर्व दिशा खुली और हल्की रखें; उत्तर-पूर्व कोने में भारी सामान या शौचालय से बचें।")],
-  [L$m("West facing house", "पश्चिममुखी घर"), L$m("Often good for business and gains when the entrance is in the right pada (segment) of the west wall. The south-west should stay heavy and closed.", "मुख्य द्वार पश्चिम दीवार के सही पद में हो तो अक्सर व्यापार और लाभ के लिए अच्छा। दक्षिण-पश्चिम भारी और बंद रहना चाहिए।")],
-  [L$m("North facing house", "उत्तरमुखी घर"), L$m("The north is the zone of Kuber — money and opportunities. Keep it clutter-free, with water or green elements rather than heavy furniture.", "उत्तर कुबेर का क्षेत्र है — धन और अवसर। इसे साफ़-सुथरा रखें, भारी फर्नीचर की बजाय पानी या हरियाली रखें।")],
-  [L$m("South facing house", "दक्षिणमुखी घर"), L$m("Not bad by itself, as many fear. What matters is the entrance pada and the birth charts of the family — this is where Astro-Vastu helps most.", "जैसा लोग डरते हैं, अपने आप में बुरा नहीं। असली बात मुख्य द्वार का पद और परिवार की कुंडलियाँ हैं — यहीं एस्ट्रो-वास्तु सबसे ज़्यादा मदद करता है।")],
-  [L$m("Main door", "मुख्य द्वार"), L$m("The door decides much of the energy coming in. Each wall has 8 padas; the right one depends on the direction and on the owner’s chart.", "घर में आने वाली ऊर्जा का बड़ा हिस्सा मुख्य द्वार तय करता है। हर दीवार के 8 पद होते हैं; सही पद दिशा और मालिक की कुंडली पर निर्भर है।")],
-  [L$m("Kitchen", "रसोई"), L$m("Best in the south-east (Agni zone), with the cook facing east. North-east and directly opposite the main door are avoided.", "सबसे अच्छी दक्षिण-पूर्व (अग्नि कोण) में, खाना बनाते समय मुख पूर्व की ओर। उत्तर-पूर्व और मुख्य द्वार के ठीक सामने रसोई से बचें।")],
-  [L$m("Master bedroom", "मुख्य शयनकक्ष"), L$m("South-west gives stability to the head of the family. Sleep with the head to the south or east; avoid mirrors facing the bed.", "दक्षिण-पश्चिम परिवार के मुखिया को स्थिरता देता है। सिर दक्षिण या पूर्व की ओर रखकर सोएँ; बेड के सामने शीशा न रखें।")],
-  [L$m("Pooja room", "पूजा कक्ष"), L$m("North-east (Ishaan) is ideal, facing east or north while praying. Not under a staircase or next to a toilet wall.", "उत्तर-पूर्व (ईशान) सबसे अच्छा, पूजा करते समय मुख पूर्व या उत्तर की ओर। सीढ़ी के नीचे या शौचालय की दीवार से सटा न हो।")],
-  [L$m("Toilet", "शौचालय"), L$m("Preferred in the west or north-west; never in the north-east or the centre (Brahmasthan). Many toilet doshas can be corrected without demolition.", "पश्चिम या उत्तर-पश्चिम बेहतर; उत्तर-पूर्व या घर के बीच (ब्रह्मस्थान) में कभी नहीं। कई शौचालय दोष बिना तोड़-फोड़ ठीक किए जा सकते हैं।")],
-  [L$m("Wealth zone", "धन क्षेत्र"), L$m("The north (and south-west for savings). Keep the locker in the south-west, opening towards the north.", "उत्तर (और बचत के लिए दक्षिण-पश्चिम)। तिजोरी दक्षिण-पश्चिम में रखें, जिसका दरवाज़ा उत्तर की ओर खुले।")]
+  [L$o("East facing house", "पूर्वमुखी घर"), L$o("Linked with the Sun, health and recognition. Keep the east side open and light; avoid heavy storage or a toilet in the north-east corner.", "सूर्य, स्वास्थ्य और मान-सम्मान से जुड़ा। पूर्व दिशा खुली और हल्की रखें; उत्तर-पूर्व कोने में भारी सामान या शौचालय से बचें।")],
+  [L$o("West facing house", "पश्चिममुखी घर"), L$o("Often good for business and gains when the entrance is in the right pada (segment) of the west wall. The south-west should stay heavy and closed.", "मुख्य द्वार पश्चिम दीवार के सही पद में हो तो अक्सर व्यापार और लाभ के लिए अच्छा। दक्षिण-पश्चिम भारी और बंद रहना चाहिए।")],
+  [L$o("North facing house", "उत्तरमुखी घर"), L$o("The north is the zone of Kuber — money and opportunities. Keep it clutter-free, with water or green elements rather than heavy furniture.", "उत्तर कुबेर का क्षेत्र है — धन और अवसर। इसे साफ़-सुथरा रखें, भारी फर्नीचर की बजाय पानी या हरियाली रखें।")],
+  [L$o("South facing house", "दक्षिणमुखी घर"), L$o("Not bad by itself, as many fear. What matters is the entrance pada and the birth charts of the family — this is where Astro-Vastu helps most.", "जैसा लोग डरते हैं, अपने आप में बुरा नहीं। असली बात मुख्य द्वार का पद और परिवार की कुंडलियाँ हैं — यहीं एस्ट्रो-वास्तु सबसे ज़्यादा मदद करता है।")],
+  [L$o("Main door", "मुख्य द्वार"), L$o("The door decides much of the energy coming in. Each wall has 8 padas; the right one depends on the direction and on the owner’s chart.", "घर में आने वाली ऊर्जा का बड़ा हिस्सा मुख्य द्वार तय करता है। हर दीवार के 8 पद होते हैं; सही पद दिशा और मालिक की कुंडली पर निर्भर है।")],
+  [L$o("Kitchen", "रसोई"), L$o("Best in the south-east (Agni zone), with the cook facing east. North-east and directly opposite the main door are avoided.", "सबसे अच्छी दक्षिण-पूर्व (अग्नि कोण) में, खाना बनाते समय मुख पूर्व की ओर। उत्तर-पूर्व और मुख्य द्वार के ठीक सामने रसोई से बचें।")],
+  [L$o("Master bedroom", "मुख्य शयनकक्ष"), L$o("South-west gives stability to the head of the family. Sleep with the head to the south or east; avoid mirrors facing the bed.", "दक्षिण-पश्चिम परिवार के मुखिया को स्थिरता देता है। सिर दक्षिण या पूर्व की ओर रखकर सोएँ; बेड के सामने शीशा न रखें।")],
+  [L$o("Pooja room", "पूजा कक्ष"), L$o("North-east (Ishaan) is ideal, facing east or north while praying. Not under a staircase or next to a toilet wall.", "उत्तर-पूर्व (ईशान) सबसे अच्छा, पूजा करते समय मुख पूर्व या उत्तर की ओर। सीढ़ी के नीचे या शौचालय की दीवार से सटा न हो।")],
+  [L$o("Toilet", "शौचालय"), L$o("Preferred in the west or north-west; never in the north-east or the centre (Brahmasthan). Many toilet doshas can be corrected without demolition.", "पश्चिम या उत्तर-पश्चिम बेहतर; उत्तर-पूर्व या घर के बीच (ब्रह्मस्थान) में कभी नहीं। कई शौचालय दोष बिना तोड़-फोड़ ठीक किए जा सकते हैं।")],
+  [L$o("Wealth zone", "धन क्षेत्र"), L$o("The north (and south-west for savings). Keep the locker in the south-west, opening towards the north.", "उत्तर (और बचत के लिए दक्षिण-पश्चिम)। तिजोरी दक्षिण-पश्चिम में रखें, जिसका दरवाज़ा उत्तर की ओर खुले।")]
 ];
 function Vastu() {
   const t = useT();
   const price = usePrice();
   const { currency } = useApp();
-  const cta = { to: "#form", label: L$m("Send floor plan", "फ्लोर प्लान भेजें") };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$m("Vastu Consultant in Jaipur: Home, Office & Factory", "जयपुर में वास्तु सलाहकार: घर, ऑफिस और फैक्ट्री"), description: L$m("Astro-Vastu by Pt. Rajneesh Sharma, Jaipur: your floor plan read together with the birth charts of up to 5 family members. Remedies without demolition first. Online report, quick call or site visit.", "पं. रजनीश शर्मा, जयपुर द्वारा एस्ट्रो-वास्तु: घर के प्लान के साथ परिवार के 5 सदस्यों तक की कुंडली। पहले बिना तोड़-फोड़ उपाय। ऑनलाइन रिपोर्ट, क्विक कॉल या साइट विज़िट।"), cta, disclaimer: DISCLAIMER.vastu, seed: 41, children: [
+  const cta = { to: "#form", label: L$o("Send floor plan", "फ्लोर प्लान भेजें") };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$o("Vastu Consultant in Jaipur: Home, Office & Factory", "जयपुर में वास्तु सलाहकार: घर, ऑफिस और फैक्ट्री"), description: L$o("Astro-Vastu by Pt. Rajneesh Sharma, Jaipur: your floor plan read together with the birth charts of up to 5 family members. Remedies without demolition first. Online report, quick call or site visit.", "पं. रजनीश शर्मा, जयपुर द्वारा एस्ट्रो-वास्तु: घर के प्लान के साथ परिवार के 5 सदस्यों तक की कुंडली। पहले बिना तोड़-फोड़ उपाय। ऑनलाइन रिपोर्ट, क्विक कॉल या साइट विज़िट।"), cta, disclaimer: DISCLAIMER.vastu, seed: 41, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$m("Vastu Consultant", "वास्तु सलाहकार") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$o("Vastu Consultant", "वास्तु सलाहकार") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", style: { flexBasis: 440 }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -49601,9 +49602,9 @@ function Vastu() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("Vastu consultation", "वास्तु परामर्श") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid reveal", style: { "--min": "280px" }, children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$m("Quick call", "क्विक कॉल"), price: price(null, null), sub: L$m("30 min · before buying a flat or plot", "30 मिनट · फ्लैट/प्लॉट लेने से पहले"), points: [L$m("Verbal guidance on your floor plan", "फ्लोर प्लान पर मौखिक मार्गदर्शन"), L$m("WhatsApp summary", "WhatsApp सारांश")], cta: L$m("Book a call", "कॉल बुक करें") }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$m("ASTRO-VASTU", "एस्ट्रो-वास्तु"), title: L$m("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट"), price: t("Quote by area", "क्षेत्रफल के अनुसार"), sub: L$m("Per sq.ft of built-up area · India + international", "निर्मित क्षेत्रफल के प्रति वर्ग फ़ुट · भारत + विदेश"), points: [L$m("PDF report: doshas, zone-wise markings", "PDF रिपोर्ट: दोष, ज़ोन-वार मार्किंग"), L$m("Matched with birth charts of up to 5 members", "5 सदस्यों तक कुंडली मिलान"), L$m("Remedies without demolition, priority list", "बिना तोड़-फोड़ उपाय, प्राथमिकता सूची"), L$m("Follow-up call", "फॉलो-अप कॉल")], cta: L$m("Upload your plan", "प्लान अपलोड करें") }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$m("Site visit", "साइट विज़िट"), price: price(null, null), sub: L$m("Jaipur · Rajasthan · outstation", "जयपुर · राजस्थान · बाहर"), points: [L$m("On-site compass reading", "साइट पर कंपास रीडिंग"), L$m("Home, office, shop, factory", "घर, ऑफिस, दुकान, फैक्ट्री"), L$m("Report + follow-up", "रिपोर्ट + फॉलो-अप")], cta: L$m("Book a visit", "विज़िट बुक करें") })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$o("Quick call", "क्विक कॉल"), price: price(null, null), sub: L$o("30 min · before buying a flat or plot", "30 मिनट · फ्लैट/प्लॉट लेने से पहले"), points: [L$o("Verbal guidance on your floor plan", "फ्लोर प्लान पर मौखिक मार्गदर्शन"), L$o("WhatsApp summary", "WhatsApp सारांश")], cta: L$o("Book a call", "कॉल बुक करें") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$o("ASTRO-VASTU", "एस्ट्रो-वास्तु"), title: L$o("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट"), price: t("Quote by area", "क्षेत्रफल के अनुसार"), sub: L$o("Per sq.ft of built-up area · India + international", "निर्मित क्षेत्रफल के प्रति वर्ग फ़ुट · भारत + विदेश"), points: [L$o("PDF report: doshas, zone-wise markings", "PDF रिपोर्ट: दोष, ज़ोन-वार मार्किंग"), L$o("Matched with birth charts of up to 5 members", "5 सदस्यों तक कुंडली मिलान"), L$o("Remedies without demolition, priority list", "बिना तोड़-फोड़ उपाय, प्राथमिकता सूची"), L$o("Follow-up call", "फॉलो-अप कॉल")], cta: L$o("Upload your plan", "प्लान अपलोड करें") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$o("Site visit", "साइट विज़िट"), price: price(null, null), sub: L$o("Jaipur · Rajasthan · outstation", "जयपुर · राजस्थान · बाहर"), points: [L$o("On-site compass reading", "साइट पर कंपास रीडिंग"), L$o("Home, office, shop, factory", "घर, ऑफिस, दुकान, फैक्ट्री"), L$o("Report + follow-up", "रिपोर्ट + फॉलो-अप")], cta: L$o("Book a visit", "विज़िट बुक करें") })
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "64px" }, children: [
@@ -49633,17 +49634,17 @@ function Vastu() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "lead", style: { fontSize: 16, lineHeight: 1.8 }, children: t("The same home affects each family member differently. So Pandit ji studies the 16 zones of the home together with each member’s birth chart, and suggests remedies accordingly — drawing on 10+ years of Vedic and KP experience.", "एक ही घर अलग-अलग सदस्यों पर अलग असर करता है। इसलिए पंडित जी घर के 16 ज़ोन के साथ हर सदस्य की कुंडली देखते हैं, और उसी हिसाब से उपाय बताते हैं। यह 10+ साल के वैदिक और केपी अनुभव से आता है।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "row center reveal", style: { flex: "1.2 1 480px", "--gap": "16px", justifyContent: "center" }, children: [
-        [L$m("Floor plan", "फ्लोर प्लान"), L$m("16 zones", "16 ज़ोन"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        [L$o("Floor plan", "फ्लोर प्लान"), L$o("16 zones", "16 ज़ोन"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "8", y: "8", width: "44", height: "44" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 28 H30 V8 M30 28 V52 M30 38 H52" })
         ] })],
         "+",
-        [L$m("Birth charts", "कुंडली"), L$m("up to 5 members", "5 सदस्यों तक"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        [L$o("Birth charts", "कुंडली"), L$o("up to 5 members", "5 सदस्यों तक"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "8", y: "8", width: "44", height: "44" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 8 L52 52 M52 8 L8 52 M30 8 L52 30 L30 52 L8 30Z" })
         ] })],
         "=",
-        [L$m("Remedies per member", "सदस्य-वार उपाय"), L$m("without demolition first", "पहले बिना तोड़-फोड़"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        [L$o("Remedies per member", "सदस्य-वार उपाय"), L$o("without demolition first", "पहले बिना तोड़-फोड़"), /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "20", cy: "22", r: "7" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "40", cy: "22", r: "7" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 50 C8 38 32 38 32 50 M28 50 C28 38 52 38 52 50" })
@@ -49668,7 +49669,7 @@ function Vastu() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", style: { fontSize: 16 }, children: t("If Vastu is checked before buying a plot and while the plan is being drawn, no changes are needed later. If required, Pandit ji coordinates with your architect.", "प्लॉट लेने से पहले और नक्शा बनते समय ही वास्तु देख लिया जाए तो बाद में बदलाव नहीं करने पड़ते। ज़रूरत हो तो पंडित जी आपके आर्किटेक्ट के साथ तालमेल करते हैं।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack reveal", style: { flex: "1 1 340px", "--gap": "12px" }, children: [
-        [L$m("Plot selection — direction and shape", "प्लॉट चयन — दिशा और आकार"), L$m("Floor plan review — with your architect", "नक्शा (फ्लोर प्लान) समीक्षा — आर्किटेक्ट के साथ"), L$m("Placement of main door, kitchen, pooja room, bedroom", "मुख्य द्वार, रसोई, पूजा कक्ष, शयनकक्ष की जगह"), L$m("Site visits during construction", "निर्माण के दौरान साइट विज़िट")].map((x) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tick", style: { fontSize: 16 }, children: t(x) }, x.en)),
+        [L$o("Plot selection — direction and shape", "प्लॉट चयन — दिशा और आकार"), L$o("Floor plan review — with your architect", "नक्शा (फ्लोर प्लान) समीक्षा — आर्किटेक्ट के साथ"), L$o("Placement of main door, kitchen, pooja room, bedroom", "मुख्य द्वार, रसोई, पूजा कक्ष, शयनकक्ष की जगह"), L$o("Site visits during construction", "निर्माण के दौरान साइट विज़िट")].map((x) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tick", style: { fontSize: 16 }, children: t(x) }, x.en)),
         /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#form", className: "btn", style: { alignSelf: "flex-start", marginTop: 10 }, children: t("Contact us for planning", "प्लानिंग के लिए संपर्क करें") })
       ] })
     ] }) }),
@@ -49687,21 +49688,21 @@ function Vastu() {
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         BookingForm,
         {
-          title: L$m("Send your floor plan", "अपना फ्लोर प्लान भेजें"),
-          submitLabel: L$m("See quote and pay", "कोटेशन देखें और भुगतान करें"),
+          title: L$o("Send your floor plan", "अपना फ्लोर प्लान भेजें"),
+          submitLabel: L$o("See quote and pay", "कोटेशन देखें और भुगतान करें"),
           services: [
-            { value: "vastu-online-report", label: L$m("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट") },
-            { value: "vastu-quick-call", label: L$m("Quick call (30 min)", "क्विक कॉल (30 मिनट)") },
-            { value: "vastu-site-visit", label: L$m("Site visit", "साइट विज़िट") }
+            { value: "vastu-online-report", label: L$o("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट") },
+            { value: "vastu-quick-call", label: L$o("Quick call (30 min)", "क्विक कॉल (30 मिनट)") },
+            { value: "vastu-site-visit", label: L$o("Site visit", "साइट विज़िट") }
           ],
           fields: [
-            { name: "name", label: L$m("Full name", "पूरा नाम"), required: true },
-            { name: "phone", label: L$m("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
-            { name: "propertyType", label: L$m("Property type", "प्रॉपर्टी का प्रकार"), type: "select", options: [{ value: "Home", label: L$m("Home", "घर") }, { value: "Flat / Apartment", label: L$m("Flat / Apartment", "फ्लैट / अपार्टमेंट") }, { value: "Plot", label: L$m("Plot", "प्लॉट") }, { value: "Office", label: L$m("Office", "ऑफिस") }, { value: "Shop", label: L$m("Shop", "दुकान") }, { value: "Factory", label: L$m("Factory", "फैक्ट्री") }] },
-            { name: "areaSqft", label: L$m("Area (sq.ft)", "क्षेत्रफल (वर्ग फ़ुट)"), type: "number", min: 1 },
-            { name: "floorPlan", label: L$m("Floor plan (PDF / photo — please mark North)", "फ्लोर प्लान (PDF / फोटो, उत्तर दिशा मार्क करें)"), type: "file", full: true },
-            { name: "membersText", label: L$m("Date, time and place of birth of family members (up to 5)", "सदस्यों की जन्म तिथि, समय, स्थान (5 तक)"), type: "textarea", full: true },
-            { name: "mainProblem", label: L$m("Main concern", "मुख्य समस्या"), type: "textarea", full: true, rows: 3 }
+            { name: "name", label: L$o("Full name", "पूरा नाम"), required: true },
+            { name: "phone", label: L$o("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
+            { name: "propertyType", label: L$o("Property type", "प्रॉपर्टी का प्रकार"), type: "select", options: [{ value: "Home", label: L$o("Home", "घर") }, { value: "Flat / Apartment", label: L$o("Flat / Apartment", "फ्लैट / अपार्टमेंट") }, { value: "Plot", label: L$o("Plot", "प्लॉट") }, { value: "Office", label: L$o("Office", "ऑफिस") }, { value: "Shop", label: L$o("Shop", "दुकान") }, { value: "Factory", label: L$o("Factory", "फैक्ट्री") }] },
+            { name: "areaSqft", label: L$o("Area (sq.ft)", "क्षेत्रफल (वर्ग फ़ुट)"), type: "number", min: 1 },
+            { name: "floorPlan", label: L$o("Floor plan (PDF / photo — please mark North)", "फ्लोर प्लान (PDF / फोटो, उत्तर दिशा मार्क करें)"), type: "file", full: true },
+            { name: "membersText", label: L$o("Date, time and place of birth of family members (up to 5)", "सदस्यों की जन्म तिथि, समय, स्थान (5 तक)"), type: "textarea", full: true },
+            { name: "mainProblem", label: L$o("Main concern", "मुख्य समस्या"), type: "textarea", full: true, rows: 3 }
           ]
         }
       ),
@@ -49726,13 +49727,13 @@ function Vastu() {
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { height: "var(--sp-section)" } }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$m("Vastu FAQ", "वास्तु — प्रश्न-उत्तर"), items: [
-      [L$m("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$m("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
-      [L$m("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$m("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
-      [L$m("Is a south-facing home bad?", "क्या दक्षिणमुखी घर बुरा होता है?"), L$m("No. A south-facing home is not bad by itself. What matters is the pada (segment) of the south wall where the entrance sits, the layout inside, and the birth charts of the family. Many south-facing homes do very well; where there is a dosha, it can usually be corrected without demolition.", "नहीं। दक्षिणमुखी घर अपने-आप में बुरा नहीं होता। असली बात यह है कि मुख्य द्वार दक्षिण दीवार के किस पद में है, अंदर का नक्शा कैसा है, और परिवार की कुंडलियाँ क्या कहती हैं। बहुत से दक्षिणमुखी घर बहुत अच्छे रहते हैं; जहाँ दोष हो, वहाँ आमतौर पर बिना तोड़-फोड़ ठीक किया जा सकता है।")],
-      [L$m("Do you do site visits outside Jaipur?", "क्या जयपुर से बाहर साइट विज़िट करते हैं?"), L$m("Yes, across Rajasthan and outstation on request; travel is charged separately. For a home or flat far away, the online Astro-Vastu report is often the simpler choice.", "हाँ, अनुरोध पर पूरे राजस्थान और बाहर भी; यात्रा का ख़र्च अलग होता है। दूर के घर या फ्लैट के लिए ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट अक्सर आसान विकल्प है।")],
-      [L$m("Should I check Vastu before buying a flat?", "क्या फ्लैट ख़रीदने से पहले वास्तु देखना चाहिए?"), L$m("Yes — it is the cheapest time. A quick call with the builder’s floor plan shows the entrance pada, kitchen and toilet positions and whether the flat suits your family’s charts.", "हाँ — यही सबसे सस्ता समय है। बिल्डर के फ्लोर प्लान के साथ क्विक कॉल से मुख्य द्वार का पद, रसोई और शौचालय की जगह, और फ्लैट आपके परिवार की कुंडलियों के अनुकूल है या नहीं, पता चल जाता है।")],
-      [L$m("Does Vastu work for offices and factories?", "क्या ऑफिस और फैक्ट्री के लिए वास्तु काम करता है?"), L$m("Yes. In a workplace the owner’s seat, cash and accounts, the entrance, machinery, raw material and finished goods each have their own zone. A site visit is recommended for factories.", "हाँ। कार्यस्थल में मालिक की सीट, कैश और अकाउंट, प्रवेश द्वार, मशीनें, कच्चा माल और तैयार माल — हर एक का अपना ज़ोन होता है। फैक्ट्री के लिए साइट विज़िट की सलाह दी जाती है।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$o("Vastu FAQ", "वास्तु — प्रश्न-उत्तर"), items: [
+      [L$o("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$o("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
+      [L$o("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$o("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
+      [L$o("Is a south-facing home bad?", "क्या दक्षिणमुखी घर बुरा होता है?"), L$o("No. A south-facing home is not bad by itself. What matters is the pada (segment) of the south wall where the entrance sits, the layout inside, and the birth charts of the family. Many south-facing homes do very well; where there is a dosha, it can usually be corrected without demolition.", "नहीं। दक्षिणमुखी घर अपने-आप में बुरा नहीं होता। असली बात यह है कि मुख्य द्वार दक्षिण दीवार के किस पद में है, अंदर का नक्शा कैसा है, और परिवार की कुंडलियाँ क्या कहती हैं। बहुत से दक्षिणमुखी घर बहुत अच्छे रहते हैं; जहाँ दोष हो, वहाँ आमतौर पर बिना तोड़-फोड़ ठीक किया जा सकता है।")],
+      [L$o("Do you do site visits outside Jaipur?", "क्या जयपुर से बाहर साइट विज़िट करते हैं?"), L$o("Yes, across Rajasthan and outstation on request; travel is charged separately. For a home or flat far away, the online Astro-Vastu report is often the simpler choice.", "हाँ, अनुरोध पर पूरे राजस्थान और बाहर भी; यात्रा का ख़र्च अलग होता है। दूर के घर या फ्लैट के लिए ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट अक्सर आसान विकल्प है।")],
+      [L$o("Should I check Vastu before buying a flat?", "क्या फ्लैट ख़रीदने से पहले वास्तु देखना चाहिए?"), L$o("Yes — it is the cheapest time. A quick call with the builder’s floor plan shows the entrance pada, kitchen and toilet positions and whether the flat suits your family’s charts.", "हाँ — यही सबसे सस्ता समय है। बिल्डर के फ्लोर प्लान के साथ क्विक कॉल से मुख्य द्वार का पद, रसोई और शौचालय की जगह, और फ्लैट आपके परिवार की कुंडलियों के अनुकूल है या नहीं, पता चल जाता है।")],
+      [L$o("Does Vastu work for offices and factories?", "क्या ऑफिस और फैक्ट्री के लिए वास्तु काम करता है?"), L$o("Yes. In a workplace the owner’s seat, cash and accounts, the entrance, machinery, raw material and finished goods each have their own zone. A site visit is recommended for factories.", "हाँ। कार्यस्थल में मालिक की सीट, कैश और अकाउंट, प्रवेश द्वार, मशीनें, कच्चा माल और तैयार माल — हर एक का अपना ज़ोन होता है। फैक्ट्री के लिए साइट विज़िट की सलाह दी जाती है।")]
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -49744,7 +49745,7 @@ function Vastu() {
     ] })
   ] });
 }
-const L$l = (en, hi) => ({ en, hi });
+const L$n = (en, hi) => ({ en, hi });
 function YantraShop() {
   const t = useT();
   const [params, setParams] = useSearchParams();
@@ -49771,9 +49772,9 @@ function YantraShop() {
     return list;
   }, [all, active, sort]);
   const pick = (c) => setParams(c === "Sabhi" ? {} : { category: c }, { replace: true });
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$l("Energized Yantra Shop — Pran-Pratishtha by Pt. Rajneesh Sharma", "प्राण-प्रतिष्ठित यंत्र शॉप — पं. रजनीश शर्मा द्वारा प्राण-प्रतिष्ठा"), description: L$l("15 energized yantras with size, metal, installation guide and video. Shipping across India and worldwide.", "15 प्राण-प्रतिष्ठित यंत्र — साइज़, धातु, स्थापना विधि और वीडियो के साथ। भारत और दुनिया भर में शिपिंग।"), disclaimer: DISCLAIMER.yantra, seed: 53, mobileCta: { to: "/cart", label: L$l("Cart · Checkout", "कार्ट · चेकआउट") }, revealKey: `${active}-${items.length}`, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$n("Energized Yantra Shop — Pran-Pratishtha by Pt. Rajneesh Sharma", "प्राण-प्रतिष्ठित यंत्र शॉप — पं. रजनीश शर्मा द्वारा प्राण-प्रतिष्ठा"), description: L$n("15 energized yantras with size, metal, installation guide and video. Shipping across India and worldwide.", "15 प्राण-प्रतिष्ठित यंत्र — साइज़, धातु, स्थापना विधि और वीडियो के साथ। भारत और दुनिया भर में शिपिंग।"), disclaimer: DISCLAIMER.yantra, seed: 53, mobileCta: { to: "/cart", label: L$n("Cart · Checkout", "कार्ट · चेकआउट") }, revealKey: `${active}-${items.length}`, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", style: { paddingBottom: 72 }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "30px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$l("Yantra Shop", "यंत्र शॉप") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$n("Yantra Shop", "यंत्र शॉप") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "row between center", style: { "--gap": "40px", alignItems: "center" }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack rise", style: { flex: "1 1 560px", "--gap": "22px" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1", children: [
@@ -49785,7 +49786,7 @@ function YantraShop() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { flex: "0 1 260px", width: 260, maxWidth: "60%" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(YantraArt, { variant: "A" }) })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hairline", style: { "--min": "230px" }, children: [L$l("Genuine metal, or your money back", "असली धातु, नहीं तो पैसा वापस"), L$l("Video proof of pran-pratishtha", "प्राण-प्रतिष्ठा का वीडियो प्रमाण"), L$l("Free replacement if it arrives broken", "टूटा पहुँचे तो मुफ़्त रिप्लेसमेंट"), L$l("30 days of WhatsApp support", "30 दिन WhatsApp सपोर्ट")].map((x) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { background: "var(--bg-2)", padding: "20px 22px", flexDirection: "row", alignItems: "center", fontSize: 14 }, className: "tick", children: t(x) }, x.en)) })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hairline", style: { "--min": "230px" }, children: [L$n("Genuine metal, or your money back", "असली धातु, नहीं तो पैसा वापस"), L$n("Video proof of pran-pratishtha", "प्राण-प्रतिष्ठा का वीडियो प्रमाण"), L$n("Free replacement if it arrives broken", "टूटा पहुँचे तो मुफ़्त रिप्लेसमेंट"), L$n("30 days of WhatsApp support", "30 दिन WhatsApp सपोर्ट")].map((x) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { background: "var(--bg-2)", padding: "20px 22px", flexDirection: "row", alignItems: "center", fontSize: 14 }, className: "tick", children: t(x) }, x.en)) })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "yantras", className: "section-tight", style: { paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide row", style: { "--gap": "36px", alignItems: "flex-start" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "stack", style: { flex: "1 1 220px", maxWidth: "100%", "--gap": "28px" }, children: [
@@ -49834,13 +49835,13 @@ function YantraShop() {
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "h3 reveal", style: { fontSize: 30 }, children: t("Which yantra for which purpose?", "किस काम के लिए कौन-सा यंत्र?") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "190px", "--gap": "14px" }, children: [
-        ["Dhan", L$l("Wealth & prosperity", "धन और समृद्धि"), L$l("Shree Yantra, Kuber and Mahalaxmi yantra — kept in the north or in the locker, for steady income and savings.", "श्री यंत्र, कुबेर और महालक्ष्मी यंत्र — उत्तर दिशा या तिजोरी में, स्थिर आय और बचत के लिए।")],
-        ["Vyapar", L$l("Business & success", "व्यापार और सफलता"), L$l("Vyapar Vriddhi and Sarva Karya Siddhi yantra — at the shop, office or cash counter.", "व्यापार वृद्धि और सर्व कार्य सिद्धि यंत्र — दुकान, ऑफिस या कैश काउंटर पर।")],
-        ["Grah shanti", L$l("Planetary peace", "ग्रह शांति"), L$l("Navgrah, Shani and Kaal Sarp yantra — when a planet or dosha is troubling your chart, ideally after a consultation.", "नवग्रह, शनि और काल सर्प यंत्र — जब कोई ग्रह या दोष कुंडली में परेशान कर रहा हो, बेहतर है परामर्श के बाद।")],
-        ["Raksha", L$l("Protection & health", "रक्षा और स्वास्थ्य"), L$l("Mahamrityunjay, Hanuman and Baglamukhi yantra — for protection, courage and victory over obstacles.", "महामृत्युंजय, हनुमान और बगलामुखी यंत्र — रक्षा, साहस और बाधाओं पर विजय के लिए।")],
-        ["Vastu", L$l("Vastu dosh", "वास्तु दोष"), L$l("Vastu Dosh Nivaran yantra — for a dosha that cannot be corrected without demolition.", "वास्तु दोष निवारण यंत्र — ऐसे दोष के लिए जो बिना तोड़-फोड़ ठीक न हो सके।")],
-        ["Shiksha", L$l("Education", "शिक्षा"), L$l("Saraswati yantra — in the study room, in the north-east or east, for focus and learning.", "सरस्वती यंत्र — पढ़ाई के कमरे में, उत्तर-पूर्व या पूर्व में, एकाग्रता और विद्या के लिए।")],
-        ["Vivah", L$l("Marriage", "विवाह"), L$l("Mangal yantra — for Manglik dosha and delays in marriage, as advised after kundli matching.", "मंगल यंत्र — मांगलिक दोष और विवाह में देरी के लिए, कुंडली मिलान के बाद सलाह अनुसार।")]
+        ["Dhan", L$n("Wealth & prosperity", "धन और समृद्धि"), L$n("Shree Yantra, Kuber and Mahalaxmi yantra — kept in the north or in the locker, for steady income and savings.", "श्री यंत्र, कुबेर और महालक्ष्मी यंत्र — उत्तर दिशा या तिजोरी में, स्थिर आय और बचत के लिए।")],
+        ["Vyapar", L$n("Business & success", "व्यापार और सफलता"), L$n("Vyapar Vriddhi and Sarva Karya Siddhi yantra — at the shop, office or cash counter.", "व्यापार वृद्धि और सर्व कार्य सिद्धि यंत्र — दुकान, ऑफिस या कैश काउंटर पर।")],
+        ["Grah shanti", L$n("Planetary peace", "ग्रह शांति"), L$n("Navgrah, Shani and Kaal Sarp yantra — when a planet or dosha is troubling your chart, ideally after a consultation.", "नवग्रह, शनि और काल सर्प यंत्र — जब कोई ग्रह या दोष कुंडली में परेशान कर रहा हो, बेहतर है परामर्श के बाद।")],
+        ["Raksha", L$n("Protection & health", "रक्षा और स्वास्थ्य"), L$n("Mahamrityunjay, Hanuman and Baglamukhi yantra — for protection, courage and victory over obstacles.", "महामृत्युंजय, हनुमान और बगलामुखी यंत्र — रक्षा, साहस और बाधाओं पर विजय के लिए।")],
+        ["Vastu", L$n("Vastu dosh", "वास्तु दोष"), L$n("Vastu Dosh Nivaran yantra — for a dosha that cannot be corrected without demolition.", "वास्तु दोष निवारण यंत्र — ऐसे दोष के लिए जो बिना तोड़-फोड़ ठीक न हो सके।")],
+        ["Shiksha", L$n("Education", "शिक्षा"), L$n("Saraswati yantra — in the study room, in the north-east or east, for focus and learning.", "सरस्वती यंत्र — पढ़ाई के कमरे में, उत्तर-पूर्व या पूर्व में, एकाग्रता और विद्या के लिए।")],
+        ["Vivah", L$n("Marriage", "विवाह"), L$n("Mangal yantra — for Manglik dosha and delays in marriage, as advised after kundli matching.", "मंगल यंत्र — मांगलिक दोष और विवाह में देरी के लिए, कुंडली मिलान के बाद सलाह अनुसार।")]
       ].map(([c, h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { type: "button", onClick: () => {
         var _a;
         pick(c);
@@ -49850,18 +49851,18 @@ function YantraShop() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "body", children: t(d) })
       ] }, c)) })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap grid", style: { paddingBlock: "var(--sp-band)", "--min": "260px", "--gap": "40px" }, children: [[L$l("Shipping", "शिपिंग"), L$l(`Across India by courier and worldwide by international courier; customs duty abroad is paid by the buyer. The delivery time to your city is confirmed on WhatsApp before dispatch.${""}`, `पूरे भारत में कूरियर से और विदेश में इंटरनेशनल कूरियर से; विदेश में कस्टम ड्यूटी खरीदार देता है। आपके शहर तक डिलीवरी का समय डिस्पैच से पहले WhatsApp पर बताया जाता है।${""}`)], [L$l("Payment", "भुगतान"), L$l("India: Razorpay (UPI, card, netbanking) · International: PayPal.", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग) · विदेश: PayPal।")], [L$l("Personal sankalp", "व्यक्तिगत संकल्प"), L$l("Pran-pratishtha in your name and gotra, with video (premium).", "आपके नाम और गोत्र से प्राण-प्रतिष्ठा, वीडियो के साथ (प्रीमियम)।")]].map(([head, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack reveal", style: { "--gap": "12px" }, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap grid", style: { paddingBlock: "var(--sp-band)", "--min": "260px", "--gap": "40px" }, children: [[L$n("Shipping", "शिपिंग"), L$n(`Across India by courier and worldwide by international courier; customs duty abroad is paid by the buyer. The delivery time to your city is confirmed on WhatsApp before dispatch.${""}`, `पूरे भारत में कूरियर से और विदेश में इंटरनेशनल कूरियर से; विदेश में कस्टम ड्यूटी खरीदार देता है। आपके शहर तक डिलीवरी का समय डिस्पैच से पहले WhatsApp पर बताया जाता है।${""}`)], [L$n("Payment", "भुगतान"), L$n("India: Razorpay (UPI, card, netbanking) · International: PayPal.", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग) · विदेश: PayPal।")], [L$n("Personal sankalp", "व्यक्तिगत संकल्प"), L$n("Pran-pratishtha in your name and gotra, with video (premium).", "आपके नाम और गोत्र से प्राण-प्रतिष्ठा, वीडियो के साथ (प्रीमियम)।")]].map(([head, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack reveal", style: { "--gap": "12px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "serif", style: { fontSize: 28 }, children: t(head) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "body", children: t(d) })
     ] }, head.en)) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$l("Yantra FAQ", "यंत्र — प्रश्न-उत्तर"), items: [
-      [L$l("What is pran-pratishtha of a yantra?", "यंत्र की प्राण-प्रतिष्ठा क्या है?"), L$l("It is the Vedic ritual of invoking the deity into the yantra with mantras on an auspicious muhurta. Every yantra here is energized this way, and you receive a video of the ritual.", "यह शुभ मुहूर्त में मंत्रों द्वारा यंत्र में देवता का आवाहन करने का वैदिक अनुष्ठान है। यहाँ का हर यंत्र इसी तरह प्राण-प्रतिष्ठित है, और आपको अनुष्ठान का वीडियो मिलता है।")],
-      [L$l("How do I choose the right yantra?", "सही यंत्र कैसे चुनें?"), L$l("Choose by purpose — wealth, business, planetary peace, protection, Vastu, education or marriage. For a dosha in your chart, it is best to ask first: there is free 10-minute advice on WhatsApp.", "उद्देश्य से चुनें — धन, व्यापार, ग्रह शांति, रक्षा, वास्तु, शिक्षा या विवाह। कुंडली के किसी दोष के लिए पहले पूछ लेना अच्छा है: WhatsApp पर 10 मिनट की मुफ़्त सलाह मिलती है।")],
-      [L$l("Where and how should a yantra be installed?", "यंत्र कहाँ और कैसे स्थापित करें?"), L$l("Each yantra comes with its own guide. Generally it is placed in a clean spot in the pooja room or the zone it belongs to (for example, wealth yantras in the north), on an auspicious day, facing east or north, after a short pooja.", "हर यंत्र के साथ उसकी अपनी गाइड आती है। सामान्यतः इसे पूजा कक्ष या उससे जुड़े ज़ोन (जैसे धन यंत्र उत्तर में) में साफ़ जगह पर, शुभ दिन, पूर्व या उत्तर की ओर मुख करके, छोटी पूजा के बाद रखा जाता है।")],
-      [L$l("Do I need to worship the yantra every day?", "क्या रोज़ यंत्र की पूजा करनी होगी?"), L$l("A few minutes daily — lighting a diya or incense and reciting its mantra — is ideal. If you miss days, the yantra does not become harmful; simply continue.", "रोज़ कुछ मिनट — दीया या अगरबत्ती जलाना और उसका मंत्र जपना — सबसे अच्छा है। कुछ दिन छूट जाएँ तो यंत्र हानिकारक नहीं होता; बस फिर से जारी रखें।")],
-      [L$l("How do I clean a yantra?", "यंत्र को कैसे साफ़ करें?"), L$l("Wipe it gently with a soft dry cloth. Copper and brass darken naturally over time; they can be cleaned with a little lemon water or tamarind and dried well.", "मुलायम सूखे कपड़े से हल्के से पोंछें। ताँबा और पीतल समय के साथ स्वाभाविक रूप से काले पड़ते हैं; इन्हें थोड़े नींबू पानी या इमली से साफ़ करके अच्छी तरह सुखा लें।")],
-      [L$l("Can women install a yantra?", "क्या महिलाएँ यंत्र स्थापित कर सकती हैं?"), L$l("Yes. Women can install a yantra and do its daily pooja. Some families pause pooja on certain days by their own custom — you can follow your family’s tradition.", "हाँ। महिलाएँ यंत्र की स्थापना और रोज़ की पूजा कर सकती हैं। कुछ परिवार अपनी परंपरा से कुछ दिनों पूजा रोकते हैं — आप अपने परिवार की परंपरा मान सकते हैं।")],
-      [L$l("Do you ship yantras outside India?", "क्या विदेश में यंत्र भेजते हैं?"), L$l("Yes, yantras ship worldwide from Jaipur by international courier. Any customs duty or import tax in your country is paid by the buyer.", "हाँ, यंत्र जयपुर से इंटरनेशनल कूरियर द्वारा दुनिया भर में भेजे जाते हैं। आपके देश की कस्टम ड्यूटी या इम्पोर्ट टैक्स खरीदार देता है।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$n("Yantra FAQ", "यंत्र — प्रश्न-उत्तर"), items: [
+      [L$n("What is pran-pratishtha of a yantra?", "यंत्र की प्राण-प्रतिष्ठा क्या है?"), L$n("It is the Vedic ritual of invoking the deity into the yantra with mantras on an auspicious muhurta. Every yantra here is energized this way, and you receive a video of the ritual.", "यह शुभ मुहूर्त में मंत्रों द्वारा यंत्र में देवता का आवाहन करने का वैदिक अनुष्ठान है। यहाँ का हर यंत्र इसी तरह प्राण-प्रतिष्ठित है, और आपको अनुष्ठान का वीडियो मिलता है।")],
+      [L$n("How do I choose the right yantra?", "सही यंत्र कैसे चुनें?"), L$n("Choose by purpose — wealth, business, planetary peace, protection, Vastu, education or marriage. For a dosha in your chart, it is best to ask first: there is free 10-minute advice on WhatsApp.", "उद्देश्य से चुनें — धन, व्यापार, ग्रह शांति, रक्षा, वास्तु, शिक्षा या विवाह। कुंडली के किसी दोष के लिए पहले पूछ लेना अच्छा है: WhatsApp पर 10 मिनट की मुफ़्त सलाह मिलती है।")],
+      [L$n("Where and how should a yantra be installed?", "यंत्र कहाँ और कैसे स्थापित करें?"), L$n("Each yantra comes with its own guide. Generally it is placed in a clean spot in the pooja room or the zone it belongs to (for example, wealth yantras in the north), on an auspicious day, facing east or north, after a short pooja.", "हर यंत्र के साथ उसकी अपनी गाइड आती है। सामान्यतः इसे पूजा कक्ष या उससे जुड़े ज़ोन (जैसे धन यंत्र उत्तर में) में साफ़ जगह पर, शुभ दिन, पूर्व या उत्तर की ओर मुख करके, छोटी पूजा के बाद रखा जाता है।")],
+      [L$n("Do I need to worship the yantra every day?", "क्या रोज़ यंत्र की पूजा करनी होगी?"), L$n("A few minutes daily — lighting a diya or incense and reciting its mantra — is ideal. If you miss days, the yantra does not become harmful; simply continue.", "रोज़ कुछ मिनट — दीया या अगरबत्ती जलाना और उसका मंत्र जपना — सबसे अच्छा है। कुछ दिन छूट जाएँ तो यंत्र हानिकारक नहीं होता; बस फिर से जारी रखें।")],
+      [L$n("How do I clean a yantra?", "यंत्र को कैसे साफ़ करें?"), L$n("Wipe it gently with a soft dry cloth. Copper and brass darken naturally over time; they can be cleaned with a little lemon water or tamarind and dried well.", "मुलायम सूखे कपड़े से हल्के से पोंछें। ताँबा और पीतल समय के साथ स्वाभाविक रूप से काले पड़ते हैं; इन्हें थोड़े नींबू पानी या इमली से साफ़ करके अच्छी तरह सुखा लें।")],
+      [L$n("Can women install a yantra?", "क्या महिलाएँ यंत्र स्थापित कर सकती हैं?"), L$n("Yes. Women can install a yantra and do its daily pooja. Some families pause pooja on certain days by their own custom — you can follow your family’s tradition.", "हाँ। महिलाएँ यंत्र की स्थापना और रोज़ की पूजा कर सकती हैं। कुछ परिवार अपनी परंपरा से कुछ दिनों पूजा रोकते हैं — आप अपने परिवार की परंपरा मान सकते हैं।")],
+      [L$n("Do you ship yantras outside India?", "क्या विदेश में यंत्र भेजते हैं?"), L$n("Yes, yantras ship worldwide from Jaipur by international courier. Any customs duty or import tax in your country is paid by the buyer.", "हाँ, यंत्र जयपुर से इंटरनेशनल कूरियर द्वारा दुनिया भर में भेजे जाते हैं। आपके देश की कस्टम ड्यूटी या इम्पोर्ट टैक्स खरीदार देता है।")]
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -49873,10 +49874,10 @@ function YantraShop() {
     ] })
   ] });
 }
-const L$k = (en, hi) => ({ en, hi });
+const L$m = (en, hi) => ({ en, hi });
 const clip160 = (x) => x.length > 160 ? `${x.slice(0, 159).replace(/\s+\S*$/, "")}…` : x;
-const VIEWS = [L$k("Front", "सामने"), L$k("Back", "पीछे"), L$k("Size in hand", "हाथ में साइज़"), L$k("Packaging", "पैकिंग"), L$k("Video", "वीडियो")];
-const DEFAULT_BOX = L$k("Yantra, installation guide (PDF), mantra card, certificate", "यंत्र, स्थापना विधि PDF, मंत्र कार्ड, सर्टिफ़िकेट");
+const VIEWS = [L$m("Front", "सामने"), L$m("Back", "पीछे"), L$m("Size in hand", "हाथ में साइज़"), L$m("Packaging", "पैकिंग"), L$m("Video", "वीडियो")];
+const DEFAULT_BOX = L$m("Yantra, installation guide (PDF), mantra card, certificate", "यंत्र, स्थापना विधि PDF, मंत्र कार्ड, सर्टिफ़िकेट");
 function YantraDetail() {
   var _a, _b, _c, _d, _e, _f;
   const t = useT();
@@ -49933,9 +49934,9 @@ function YantraDetail() {
   } : null;
   if (missing) return /* @__PURE__ */ jsxRuntimeExports.jsx(NotFound, {});
   const add = () => y && addToCart({ slug: y.slug, name: y.name, nameHi: yName(y).hi, size: sizes[size], sankalp, priceINR: y.priceINR, priceUSD: y.priceUSD, sankalpPriceINR: y.sankalpPriceINR, sankalpPriceUSD: y.sankalpPriceUSD });
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: y ? `${name}, ${energized}` : L$k("Yantra", "यंत्र"), description: y ? (descText ? { en: clip160(descText), hi: clip160(descText) } : void 0) || t(`${y.name} — energized by Pt. Rajneesh Sharma. Size, metal, installation guide and video. Shipping in India and worldwide.`, `${name} — पं. रजनीश शर्मा द्वारा प्राण-प्रतिष्ठित। साइज़, धातु, स्थापना विधि और वीडियो। भारत और विदेश में शिपिंग।`) : void 0, schema, disclaimer: DISCLAIMER.yantra, seed: 61, mobileCta: { to: "/cart", label: L$k("Cart · Checkout", "कार्ट · चेकआउट") }, revealKey: y == null ? void 0 : y.slug, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: y ? `${name}, ${energized}` : L$m("Yantra", "यंत्र"), description: y ? (descText ? { en: clip160(descText), hi: clip160(descText) } : void 0) || t(`${y.name} — energized by Pt. Rajneesh Sharma. Size, metal, installation guide and video. Shipping in India and worldwide.`, `${name} — पं. रजनीश शर्मा द्वारा प्राण-प्रतिष्ठित। साइज़, धातु, स्थापना विधि और वीडियो। भारत और विदेश में शिपिंग।`) : void 0, schema, disclaimer: DISCLAIMER.yantra, seed: 61, mobileCta: { to: "/cart", label: L$m("Cart · Checkout", "कार्ट · चेकआउट") }, revealKey: y == null ? void 0 : y.slug, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", style: { paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "32px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$k("Yantra Shop", "यंत्र शॉप"), to: "/yantra-shop" }, { label: y ? catLabel(y.category) : "…", to: y ? `/yantra-shop?category=${encodeURIComponent(y.category)}` : void 0 }, { label: name }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$m("Yantra Shop", "यंत्र शॉप"), to: "/yantra-shop" }, { label: y ? catLabel(y.category) : "…", to: y ? `/yantra-shop?category=${encodeURIComponent(y.category)}` : void 0 }, { label: name }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "row", style: { "--gap": "56px", alignItems: "flex-start" }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack", style: { flex: "1.1 1 480px", minWidth: 0, "--gap": "14px" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { position: "relative", aspectRatio: "1 / 1", border: "1px solid var(--line-2)", borderRadius: 4, background: "var(--bg-2)", overflow: "hidden" }, children: [
@@ -50043,7 +50044,7 @@ function YantraDetail() {
             v
           ] })
         ] }, k)) }),
-        (y == null ? void 0 : y.videoUrl) && /* @__PURE__ */ jsxRuntimeExports.jsx(PlayBox, { label: L$k("Installation video (Pandit ji)", "स्थापना विधि वीडियो (पंडित जी)"), src: y.videoUrl })
+        (y == null ? void 0 : y.videoUrl) && /* @__PURE__ */ jsxRuntimeExports.jsx(PlayBox, { label: L$m("Installation video (Pandit ji)", "स्थापना विधि वीडियो (पंडित जी)"), src: y.videoUrl })
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row", style: { "--gap": "56px" }, children: [
@@ -50076,16 +50077,16 @@ function YantraDetail() {
     ] }) })
   ] });
 }
-const L$j = (en, hi) => ({ en, hi });
+const L$l = (en, hi) => ({ en, hi });
 const KIND = {
-  "Pandit ji": L$j("Pandit ji", "पंडित जी"),
-  Client: L$j("Client testimonial", "क्लाइंट का अनुभव"),
-  Yantra: L$j("Yantra", "यंत्र"),
-  Vastu: L$j("Vastu", "वास्तु")
+  "Pandit ji": L$l("Pandit ji", "पंडित जी"),
+  Client: L$l("Client testimonial", "क्लाइंट का अनुभव"),
+  Yantra: L$l("Yantra", "यंत्र"),
+  Vastu: L$l("Vastu", "वास्तु")
 };
-const YT = L$j("YouTube", "YouTube");
+const YT = L$l("YouTube", "YouTube");
 const VIDEOS = YT_VIDEOS.map((v, id) => ({ id, src: "", sub: YT, len: "", kind: KIND[v.cat], ...v }));
-const TABS = [["all", L$j("All", "सभी")], ["Client", L$j("Client testimonials", "क्लाइंट के अनुभव")], ["Pandit ji", L$j("Pandit ji’s videos", "पंडित जी के वीडियो")], ["Yantra", L$j("Yantra videos", "यंत्र वीडियो")], ["Vastu", L$j("Vastu", "वास्तु")]].filter(([k]) => k === "all" || VIDEOS.some((v) => v.cat === k));
+const TABS = [["all", L$l("All", "सभी")], ["Client", L$l("Client testimonials", "क्लाइंट के अनुभव")], ["Pandit ji", L$l("Pandit ji’s videos", "पंडित जी के वीडियो")], ["Yantra", L$l("Yantra videos", "यंत्र वीडियो")], ["Vastu", L$l("Vastu", "वास्तु")]].filter(([k]) => k === "all" || VIDEOS.some((v) => v.cat === k));
 function Videos() {
   const t = useT();
   const [tab, setTab] = reactExports.useState("all");
@@ -50157,12 +50158,12 @@ function Videos() {
     ] })
   ] });
 }
-const L$i = (en, hi) => ({ en, hi });
+const L$k = (en, hi) => ({ en, hi });
 const WORK = [
-  ["/vedic-astrology", "I · Vedic", L$i("Birth chart consultation", "कुंडली परामर्श"), L$i("Career, marriage, business and dasha analysis. Kundli matching too.", "करियर, शादी, व्यापार और दशा का विश्लेषण। कुंडली मिलान भी।")],
-  ["/kp-prashna", "II · KP", L$i("KP Prashna", "केपी प्रश्न"), L$i("One question, answered with timing. No birth time needed.", "एक प्रश्न, समय के साथ उत्तर। जन्म समय की ज़रूरत नहीं।")],
-  ["/vastu-consultant-jaipur", "III · Vastu", L$i("Astro-Vastu", "एस्ट्रो-वास्तु"), L$i("Your floor plan + your family’s birth charts. Remedies without demolition come first.", "घर का प्लान + परिवार की कुंडली। पहले बिना तोड़-फोड़ के उपाय।")],
-  ["/nadi-astrology", "IV · Nadi", L$i("Nadi reading", "नाड़ी रीडिंग"), L$i("Nadi readers of the Vaitheeswaran Koil tradition read the leaf; Pandit ji adds Vedic/KP analysis and remedies.", "वैथीश्वरन कोइल परंपरा के नाड़ी रीडर पट्टा पढ़ते हैं; पंडित जी वैदिक/केपी विश्लेषण और उपाय बताते हैं।")]
+  ["/vedic-astrology", "I · Vedic", L$k("Birth chart consultation", "कुंडली परामर्श"), L$k("Career, marriage, business and dasha analysis. Kundli matching too.", "करियर, शादी, व्यापार और दशा का विश्लेषण। कुंडली मिलान भी।")],
+  ["/kp-prashna", "II · KP", L$k("KP Prashna", "केपी प्रश्न"), L$k("One question, answered with timing. No birth time needed.", "एक प्रश्न, समय के साथ उत्तर। जन्म समय की ज़रूरत नहीं।")],
+  ["/vastu-consultant-jaipur", "III · Vastu", L$k("Astro-Vastu", "एस्ट्रो-वास्तु"), L$k("Your floor plan + your family’s birth charts. Remedies without demolition come first.", "घर का प्लान + परिवार की कुंडली। पहले बिना तोड़-फोड़ के उपाय।")],
+  ["/nadi-astrology", "IV · Nadi", L$k("Nadi reading", "नाड़ी रीडिंग"), L$k("Nadi readers of the Vaitheeswaran Koil tradition read the leaf; Pandit ji adds Vedic/KP analysis and remedies.", "वैथीश्वरन कोइल परंपरा के नाड़ी रीडर पट्टा पढ़ते हैं; पंडित जी वैदिक/केपी विश्लेषण और उपाय बताते हैं।")]
 ];
 const ORIGIN = (typeof window !== "undefined" ? window.location.origin : "").replace(/\/$/, "");
 const PROFILE_SCHEMA = {
@@ -50172,12 +50173,12 @@ const PROFILE_SCHEMA = {
   mainEntity: { "@id": `${ORIGIN}/#person` }
 };
 const PRINCIPLES = [
-  [L$i("The chart comes first", "पहले कुंडली"), L$i("Every answer is based on your birth chart, dasha and transits — not on your sun sign or a general prediction.", "हर उत्तर आपकी कुंडली, दशा और गोचर पर आधारित होता है — राशिफल या सामान्य भविष्यवाणी पर नहीं।")],
-  [L$i("No fear", "डर नहीं"), L$i("Doshas such as Manglik, Kaal Sarp or Sade Sati are explained calmly, with what they really mean in your chart.", "मांगलिक, कालसर्प या साढ़ेसाती जैसे दोष शांति से समझाए जाते हैं — आपकी कुंडली में उनका असली अर्थ क्या है।")],
-  [L$i("Simple remedies first", "पहले सरल उपाय"), L$i("Mantra, daan and small changes come before costly gemstones or poojas; in Vastu, remedies without demolition come first.", "महँगे रत्न या पूजा से पहले मंत्र, दान और छोटे बदलाव; वास्तु में पहले बिना तोड़-फोड़ के उपाय।")],
-  [L$i("Astrology and Vastu together", "ज्योतिष और वास्तु साथ"), L$i("Your home is read with the birth charts of the family (Astro-Vastu), so the advice fits the people living there.", "घर को परिवार की कुंडलियों के साथ पढ़ा जाता है (एस्ट्रो-वास्तु), ताकि सलाह वहाँ रहने वालों के अनुकूल हो।")],
-  [L$i("Recording and summary", "रिकॉर्डिंग और सारांश"), L$i("You receive the call recording and a written summary of the remedies on WhatsApp, so nothing is forgotten.", "आपको कॉल की रिकॉर्डिंग और उपायों का लिखित सारांश WhatsApp पर मिलता है, ताकि कुछ भूले नहीं।")],
-  [L$i("English or Hindi", "हिंदी या अंग्रेज़ी"), L$i("Consultations in English or Hindi; Nadi readings are translated from Tamil.", "परामर्श हिंदी या अंग्रेज़ी में; नाड़ी रीडिंग तमिल से अनुवाद के साथ।")]
+  [L$k("The chart comes first", "पहले कुंडली"), L$k("Every answer is based on your birth chart, dasha and transits — not on your sun sign or a general prediction.", "हर उत्तर आपकी कुंडली, दशा और गोचर पर आधारित होता है — राशिफल या सामान्य भविष्यवाणी पर नहीं।")],
+  [L$k("No fear", "डर नहीं"), L$k("Doshas such as Manglik, Kaal Sarp or Sade Sati are explained calmly, with what they really mean in your chart.", "मांगलिक, कालसर्प या साढ़ेसाती जैसे दोष शांति से समझाए जाते हैं — आपकी कुंडली में उनका असली अर्थ क्या है।")],
+  [L$k("Simple remedies first", "पहले सरल उपाय"), L$k("Mantra, daan and small changes come before costly gemstones or poojas; in Vastu, remedies without demolition come first.", "महँगे रत्न या पूजा से पहले मंत्र, दान और छोटे बदलाव; वास्तु में पहले बिना तोड़-फोड़ के उपाय।")],
+  [L$k("Astrology and Vastu together", "ज्योतिष और वास्तु साथ"), L$k("Your home is read with the birth charts of the family (Astro-Vastu), so the advice fits the people living there.", "घर को परिवार की कुंडलियों के साथ पढ़ा जाता है (एस्ट्रो-वास्तु), ताकि सलाह वहाँ रहने वालों के अनुकूल हो।")],
+  [L$k("Recording and summary", "रिकॉर्डिंग और सारांश"), L$k("You receive the call recording and a written summary of the remedies on WhatsApp, so nothing is forgotten.", "आपको कॉल की रिकॉर्डिंग और उपायों का लिखित सारांश WhatsApp पर मिलता है, ताकि कुछ भूले नहीं।")],
+  [L$k("English or Hindi", "हिंदी या अंग्रेज़ी"), L$k("Consultations in English or Hindi; Nadi readings are translated from Tamil.", "परामर्श हिंदी या अंग्रेज़ी में; नाड़ी रीडिंग तमिल से अनुवाद के साथ।")]
 ];
 function About() {
   const t = useT();
@@ -50214,7 +50215,7 @@ function About() {
         ] })
       ] })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", style: { paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Stats, { items: [["12+", L$i("years of experience", "साल का अनुभव")], ["4000+", L$i("office-visit clients", "ऑफिस विज़िट क्लाइंट")], ["60+", L$i("international office visits", "विदेशी क्लाइंट ऑफिस आए")], ["10+", L$i("years of Vedic & KP practice", "साल वैदिक और केपी अभ्यास")]] }) }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", style: { paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Stats, { items: [["12+", L$k("years of experience", "साल का अनुभव")], ["4000+", L$k("office-visit clients", "ऑफिस विज़िट क्लाइंट")], ["60+", L$k("international office visits", "विदेशी क्लाइंट ऑफिस आए")], ["10+", L$k("years of Vedic & KP practice", "साल वैदिक और केपी अभ्यास")]] }) }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "40px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("Pandit ji’s work", "पंडित जी का काम") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "260px" }, children: WORK.map(([to, k, title, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to, className: "card", children: [
@@ -50278,16 +50279,16 @@ function About() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("iframe", { title: t("Office map", "ऑफिस का नक्शा"), src: SITE.mapEmbedUrl, loading: "lazy", style: { flex: "1 1 420px", minHeight: 320, border: 0, borderRadius: 4 } })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { height: 40 } }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$i("About Pt. Rajneesh Sharma — FAQ", "पं. रजनीश शर्मा — प्रश्न-उत्तर"), items: [
-      [L$i("Who is Pt. Rajneesh Sharma?", "पं. रजनीश शर्मा कौन हैं?"), L$i("A Vedic and KP astrologer and Astro-Vastu consultant based in Jaipur, consulting for 12 years. More than 4000 clients have visited his office, and he also consults online worldwide.", "जयपुर के वैदिक और केपी ज्योतिषी तथा एस्ट्रो-वास्तु सलाहकार, जो 12 साल से परामर्श दे रहे हैं। 4000 से ज़्यादा क्लाइंट उनके ऑफिस आ चुके हैं, और वे दुनिया भर में ऑनलाइन परामर्श भी देते हैं।")],
-      [L$i("Where is the office in Jaipur?", "जयपुर में ऑफिस कहाँ है?"), L$i("Near Shyam Nagar metro station, opposite pillar no. 118, New Sanganer Road, Sodala, Jaipur 302019. Open Monday to Saturday, 10 am to 7 pm.", "श्याम नगर मेट्रो स्टेशन के पास, पिलर नंबर 118 के सामने, न्यू सांगानेर रोड, सोडाला, जयपुर 302019। सोमवार से शनिवार, सुबह 10 से शाम 7 बजे तक।")],
-      [L$i("Can I consult Pandit ji online?", "क्या पंडित जी से ऑनलाइन परामर्श ले सकते हैं?"), L$i("Yes. Every service is available by Zoom or WhatsApp video call, with slots shown in your own time zone. International clients pay in USD via PayPal.", "हाँ। हर सेवा Zoom या WhatsApp वीडियो कॉल पर उपलब्ध है, और स्लॉट आपके टाइम ज़ोन में दिखते हैं। विदेशी क्लाइंट PayPal से USD में भुगतान करते हैं।")],
-      [L$i("Which services does Pandit ji offer?", "पंडित जी कौन-सी सेवाएँ देते हैं?"), L$i("Vedic birth chart consultation, kundli matching, KP Prashna, Nadi palm leaf reading (with traditional Nadi readers), Vastu consultation for homes, offices and factories, and energized yantras.", "वैदिक कुंडली परामर्श, कुंडली मिलान, केपी प्रश्न, नाड़ी ताड़-पत्र रीडिंग (पारंपरिक नाड़ी रीडर्स के साथ), घर, ऑफिस और फैक्ट्री के लिए वास्तु परामर्श, और प्राण-प्रतिष्ठित यंत्र।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$k("About Pt. Rajneesh Sharma — FAQ", "पं. रजनीश शर्मा — प्रश्न-उत्तर"), items: [
+      [L$k("Who is Pt. Rajneesh Sharma?", "पं. रजनीश शर्मा कौन हैं?"), L$k("A Vedic and KP astrologer and Astro-Vastu consultant based in Jaipur, consulting for 12 years. More than 4000 clients have visited his office, and he also consults online worldwide.", "जयपुर के वैदिक और केपी ज्योतिषी तथा एस्ट्रो-वास्तु सलाहकार, जो 12 साल से परामर्श दे रहे हैं। 4000 से ज़्यादा क्लाइंट उनके ऑफिस आ चुके हैं, और वे दुनिया भर में ऑनलाइन परामर्श भी देते हैं।")],
+      [L$k("Where is the office in Jaipur?", "जयपुर में ऑफिस कहाँ है?"), L$k("Near Shyam Nagar metro station, opposite pillar no. 118, New Sanganer Road, Sodala, Jaipur 302019. Open Monday to Saturday, 10 am to 7 pm.", "श्याम नगर मेट्रो स्टेशन के पास, पिलर नंबर 118 के सामने, न्यू सांगानेर रोड, सोडाला, जयपुर 302019। सोमवार से शनिवार, सुबह 10 से शाम 7 बजे तक।")],
+      [L$k("Can I consult Pandit ji online?", "क्या पंडित जी से ऑनलाइन परामर्श ले सकते हैं?"), L$k("Yes. Every service is available by Zoom or WhatsApp video call, with slots shown in your own time zone. International clients pay in USD via PayPal.", "हाँ। हर सेवा Zoom या WhatsApp वीडियो कॉल पर उपलब्ध है, और स्लॉट आपके टाइम ज़ोन में दिखते हैं। विदेशी क्लाइंट PayPal से USD में भुगतान करते हैं।")],
+      [L$k("Which services does Pandit ji offer?", "पंडित जी कौन-सी सेवाएँ देते हैं?"), L$k("Vedic birth chart consultation, kundli matching, KP Prashna, Nadi palm leaf reading (with traditional Nadi readers), Vastu consultation for homes, offices and factories, and energized yantras.", "वैदिक कुंडली परामर्श, कुंडली मिलान, केपी प्रश्न, नाड़ी ताड़-पत्र रीडिंग (पारंपरिक नाड़ी रीडर्स के साथ), घर, ऑफिस और फैक्ट्री के लिए वास्तु परामर्श, और प्राण-प्रतिष्ठित यंत्र।")]
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { height: 60 } })
   ] });
 }
-const L$h = (en, hi) => ({ en, hi });
+const L$j = (en, hi) => ({ en, hi });
 function Cart() {
   const { cart, updateQty, removeFromCart, clearCart, currency } = useApp();
   const price = usePrice();
@@ -50323,8 +50324,8 @@ function Cart() {
       setState({ status: "err", msg: err.message });
     }
   }
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$h("Cart", "कार्ट"), disclaimer: DISCLAIMER.yantra, seed: 67, mobileCta: { to: "/yantra-shop", label: L$h("Browse more yantras", "और यंत्र देखें") }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "32px" }, children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$h("Yantra Shop", "यंत्र शॉप"), to: "/yantra-shop" }, { label: L$h("Cart", "कार्ट") }] }),
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$j("Cart", "कार्ट"), disclaimer: DISCLAIMER.yantra, seed: 67, mobileCta: { to: "/yantra-shop", label: L$j("Browse more yantras", "और यंत्र देखें") }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "32px" }, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$j("Yantra Shop", "यंत्र शॉप"), to: "/yantra-shop" }, { label: L$j("Cart", "कार्ट") }] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1", children: [
       t("Your", "आपका"),
       " ",
@@ -50414,34 +50415,34 @@ function Cart() {
     ] })
   ] }) }) });
 }
-const L$g = (en, hi) => ({ en, hi });
+const L$i = (en, hi) => ({ en, hi });
 const GROUP_LABEL = {
-  Vedic: L$g("Vedic", "वैदिक"),
-  KP: L$g("KP", "केपी"),
-  Nadi: L$g("Nadi", "नाड़ी"),
-  Vastu: L$g("Vastu", "वास्तु")
+  Vedic: L$i("Vedic", "वैदिक"),
+  KP: L$i("KP", "केपी"),
+  Nadi: L$i("Nadi", "नाड़ी"),
+  Vastu: L$i("Vastu", "वास्तु")
 };
 const SERVICES = [
-  { value: "vedic-30", group: "Vedic", label: L$g("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट"), kind: "vedic", duration: L$g("30 min", "30 मिनट"), modes: ["video", "office"], forWhom: L$g("Career, marriage, business, life direction", "करियर, शादी, व्यापार, जीवन की दिशा"), gets: L$g("Chart analysis, dasha periods, remedies, recording", "कुंडली विश्लेषण, दशा, उपाय, रिकॉर्डिंग"), page: "/vedic-astrology", priceINR: null, priceUSD: null },
-  { value: "vedic-60", group: "Vedic", label: L$g("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट"), kind: "vedic", duration: L$g("60 min", "60 मिनट"), modes: ["video", "office"], forWhom: L$g("Career, marriage, business, life direction", "करियर, शादी, व्यापार, जीवन की दिशा"), gets: L$g("Chart analysis, dasha periods, remedies, recording", "कुंडली विश्लेषण, दशा, उपाय, रिकॉर्डिंग"), page: "/vedic-astrology", priceINR: null, priceUSD: null },
-  { value: "kundli-milan", group: "Vedic", label: L$g("Kundli Matching", "कुंडली मिलान"), kind: "milan", duration: L$g("Report + 20 min call", "रिपोर्ट + 20 मिनट कॉल"), modes: ["video", "office"], forWhom: L$g("Before marriage", "शादी से पहले"), gets: L$g("Guna milan, Manglik check, guidance", "गुण मिलान, मांगलिक जाँच, मार्गदर्शन"), page: "/kundli-milan", priceINR: null, priceUSD: null },
-  { value: "kp-prashna", group: "KP", label: L$g("KP Prashna", "केपी प्रश्न"), kind: "kp", duration: L$g("20–30 min call", "20–30 मिनट कॉल"), modes: ["video"], forWhom: L$g("One specific question: “When will it happen? Will it happen?”", "एक विशेष प्रश्न: “कब होगा, होगा या नहीं”"), gets: L$g("Horary chart from a number 1–249, answer with timing", "1–249 नंबर से प्रश्न कुंडली, समय के साथ उत्तर"), page: "/kp-prashna", priceINR: null, priceUSD: null },
-  { value: "nadi-general", group: "Nadi", label: L$g("Nadi — General (Kandam 1)", "नाड़ी — सामान्य (कांडम 1)"), kind: "nadi", duration: L$g("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$g("In-depth past, present and future reading", "भूत, वर्तमान और भविष्य की गहरी रीडिंग"), gets: L$g("Leaf search + general reading, recording", "पट्टा खोज + सामान्य रीडिंग, रिकॉर्डिंग"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
-  { value: "nadi-general-2-kandam", group: "Nadi", label: L$g("Nadi — General + 2 Kandams + Analysis", "नाड़ी — सामान्य + 2 कांडम + विश्लेषण"), kind: "nadi", duration: L$g("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$g("In-depth past, present and future reading", "भूत, वर्तमान और भविष्य की गहरी रीडिंग"), gets: L$g("Leaf reading (Nadi reader) + Pandit ji’s Vedic/KP interpretation + remedies", "पट्टा रीडिंग (नाड़ी रीडर) + पंडित जी का वैदिक/केपी विश्लेषण + उपाय"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
-  { value: "nadi-shanti", group: "Nadi", label: L$g("Nadi — Shanti Kandam (remedies)", "नाड़ी — शांति कांडम (उपाय)"), kind: "nadi", duration: L$g("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$g("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), gets: L$g("Shanti kandam, yantra advice", "शांति कांडम, यंत्र सलाह"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
-  { value: "vastu-quick-call", group: "Vastu", label: L$g("Vastu — Quick Call", "वास्तु — क्विक कॉल"), kind: "vastu", duration: L$g("30 min call + WhatsApp summary", "30 मिनट कॉल + WhatsApp सारांश"), modes: ["video"], forWhom: L$g("Before buying a home or flat, or for a small issue", "घर/फ्लैट लेने से पहले या छोटी समस्या"), gets: L$g("Verbal guidance on your floor plan", "फ्लोर प्लान पर मौखिक मार्गदर्शन"), page: "/vastu-consultant-jaipur", priceINR: null, priceUSD: null },
-  { value: "vastu-online-report", group: "Vastu", label: L$g("Vastu — Online Astro-Vastu Report", "वास्तु — ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट"), kind: "vastu", duration: L$g("PDF report + follow-up call", "PDF रिपोर्ट + फॉलो-अप कॉल"), modes: ["report"], forWhom: L$g("Home, office, shop", "घर, ऑफिस, दुकान"), gets: L$g("PDF report: doshas, remedies without demolition, priority list", "PDF रिपोर्ट: दोष, बिना तोड़-फोड़ उपाय, प्राथमिकता सूची"), page: "/online-vastu-consultation", priceINR: null, priceUSD: null, perSqft: true },
-  { value: "vastu-site-visit", group: "Vastu", label: L$g("Vastu — Site Visit", "वास्तु — साइट विज़िट"), kind: "vastu", duration: L$g("Site visit + report + follow-up call", "साइट विज़िट + रिपोर्ट + फॉलो-अप कॉल"), modes: ["site-visit"], forWhom: L$g("Factory, office, new construction", "फैक्ट्री, ऑफिस, नया निर्माण"), gets: L$g("On-site inspection, compass reading, report, follow-up call", "साइट पर जाँच, कंपास रीडिंग, रिपोर्ट, फॉलो-अप कॉल"), page: "/vastu-consultant-jaipur", priceINR: null, priceUSD: null, inrOnly: true }
+  { value: "vedic-30", group: "Vedic", label: L$i("Vedic Birth Chart — 30 min", "वैदिक कुंडली — 30 मिनट"), kind: "vedic", duration: L$i("30 min", "30 मिनट"), modes: ["video", "office"], forWhom: L$i("Career, marriage, business, life direction", "करियर, शादी, व्यापार, जीवन की दिशा"), gets: L$i("Chart analysis, dasha periods, remedies, recording", "कुंडली विश्लेषण, दशा, उपाय, रिकॉर्डिंग"), page: "/vedic-astrology", priceINR: null, priceUSD: null },
+  { value: "vedic-60", group: "Vedic", label: L$i("Vedic Birth Chart — 60 min", "वैदिक कुंडली — 60 मिनट"), kind: "vedic", duration: L$i("60 min", "60 मिनट"), modes: ["video", "office"], forWhom: L$i("Career, marriage, business, life direction", "करियर, शादी, व्यापार, जीवन की दिशा"), gets: L$i("Chart analysis, dasha periods, remedies, recording", "कुंडली विश्लेषण, दशा, उपाय, रिकॉर्डिंग"), page: "/vedic-astrology", priceINR: null, priceUSD: null },
+  { value: "kundli-milan", group: "Vedic", label: L$i("Kundli Matching", "कुंडली मिलान"), kind: "milan", duration: L$i("Report + 20 min call", "रिपोर्ट + 20 मिनट कॉल"), modes: ["video", "office"], forWhom: L$i("Before marriage", "शादी से पहले"), gets: L$i("Guna milan, Manglik check, guidance", "गुण मिलान, मांगलिक जाँच, मार्गदर्शन"), page: "/kundli-milan", priceINR: null, priceUSD: null },
+  { value: "kp-prashna", group: "KP", label: L$i("KP Prashna", "केपी प्रश्न"), kind: "kp", duration: L$i("20–30 min call", "20–30 मिनट कॉल"), modes: ["video"], forWhom: L$i("One specific question: “When will it happen? Will it happen?”", "एक विशेष प्रश्न: “कब होगा, होगा या नहीं”"), gets: L$i("Horary chart from a number 1–249, answer with timing", "1–249 नंबर से प्रश्न कुंडली, समय के साथ उत्तर"), page: "/kp-prashna", priceINR: null, priceUSD: null },
+  { value: "nadi-general", group: "Nadi", label: L$i("Nadi — General (Kandam 1)", "नाड़ी — सामान्य (कांडम 1)"), kind: "nadi", duration: L$i("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$i("In-depth past, present and future reading", "भूत, वर्तमान और भविष्य की गहरी रीडिंग"), gets: L$i("Leaf search + general reading, recording", "पट्टा खोज + सामान्य रीडिंग, रिकॉर्डिंग"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
+  { value: "nadi-general-2-kandam", group: "Nadi", label: L$i("Nadi — General + 2 Kandams + Analysis", "नाड़ी — सामान्य + 2 कांडम + विश्लेषण"), kind: "nadi", duration: L$i("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$i("In-depth past, present and future reading", "भूत, वर्तमान और भविष्य की गहरी रीडिंग"), gets: L$i("Leaf reading (Nadi reader) + Pandit ji’s Vedic/KP interpretation + remedies", "पट्टा रीडिंग (नाड़ी रीडर) + पंडित जी का वैदिक/केपी विश्लेषण + उपाय"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
+  { value: "nadi-shanti", group: "Nadi", label: L$i("Nadi — Shanti Kandam (remedies)", "नाड़ी — शांति कांडम (उपाय)"), kind: "nadi", duration: L$i("Leaf search → video call", "पट्टा खोज → वीडियो कॉल"), modes: ["video", "office"], forWhom: L$i("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), gets: L$i("Shanti kandam, yantra advice", "शांति कांडम, यंत्र सलाह"), page: "/nadi-astrology", priceINR: null, priceUSD: null },
+  { value: "vastu-quick-call", group: "Vastu", label: L$i("Vastu — Quick Call", "वास्तु — क्विक कॉल"), kind: "vastu", duration: L$i("30 min call + WhatsApp summary", "30 मिनट कॉल + WhatsApp सारांश"), modes: ["video"], forWhom: L$i("Before buying a home or flat, or for a small issue", "घर/फ्लैट लेने से पहले या छोटी समस्या"), gets: L$i("Verbal guidance on your floor plan", "फ्लोर प्लान पर मौखिक मार्गदर्शन"), page: "/vastu-consultant-jaipur", priceINR: null, priceUSD: null },
+  { value: "vastu-online-report", group: "Vastu", label: L$i("Vastu — Online Astro-Vastu Report", "वास्तु — ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट"), kind: "vastu", duration: L$i("PDF report + follow-up call", "PDF रिपोर्ट + फॉलो-अप कॉल"), modes: ["report"], forWhom: L$i("Home, office, shop", "घर, ऑफिस, दुकान"), gets: L$i("PDF report: doshas, remedies without demolition, priority list", "PDF रिपोर्ट: दोष, बिना तोड़-फोड़ उपाय, प्राथमिकता सूची"), page: "/online-vastu-consultation", priceINR: null, priceUSD: null, perSqft: true },
+  { value: "vastu-site-visit", group: "Vastu", label: L$i("Vastu — Site Visit", "वास्तु — साइट विज़िट"), kind: "vastu", duration: L$i("Site visit + report + follow-up call", "साइट विज़िट + रिपोर्ट + फॉलो-अप कॉल"), modes: ["site-visit"], forWhom: L$i("Factory, office, new construction", "फैक्ट्री, ऑफिस, नया निर्माण"), gets: L$i("On-site inspection, compass reading, report, follow-up call", "साइट पर जाँच, कंपास रीडिंग, रिपोर्ट, फॉलो-अप कॉल"), page: "/vastu-consultant-jaipur", priceINR: null, priceUSD: null, inrOnly: true }
 ];
 const MODE_LABEL = {
-  video: L$g("Video call (Zoom / WhatsApp)", "वीडियो कॉल (Zoom / WhatsApp)"),
-  office: L$g("Office visit — Jaipur", "ऑफिस विज़िट — जयपुर"),
-  report: L$g("Online report (from floor plan)", "ऑनलाइन रिपोर्ट (फ्लोर प्लान से)"),
-  "site-visit": L$g("Site visit", "साइट विज़िट")
+  video: L$i("Video call (Zoom / WhatsApp)", "वीडियो कॉल (Zoom / WhatsApp)"),
+  office: L$i("Office visit — Jaipur", "ऑफिस विज़िट — जयपुर"),
+  report: L$i("Online report (from floor plan)", "ऑनलाइन रिपोर्ट (फ्लोर प्लान से)"),
+  "site-visit": L$i("Site visit", "साइट विज़िट")
 };
 const SLOTS_IST = ["10:00", "11:00", "12:00", "13:00", "15:00", "16:00", "17:00", "18:00"];
-const L$f = (en, hi) => ({ en, hi });
-const STEPS = [L$f("Service", "सेवा"), L$f("Slot", "स्लॉट"), L$f("Details", "जानकारी"), L$f("Payment", "भुगतान")];
+const L$h = (en, hi) => ({ en, hi });
+const STEPS = [L$h("Service", "सेवा"), L$h("Slot", "स्लॉट"), L$h("Details", "जानकारी"), L$h("Payment", "भुगतान")];
 const userTz = (() => {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
@@ -50519,8 +50520,8 @@ function Book() {
     }
   }
   const priceText = service ? `${price(service.priceINR, service.priceUSD)}${service.perSqft && (currency === "USD" ? service.priceUSD : service.priceINR) != null ? " / sq.ft" : ""}${service.inrOnly && service.priceINR != null ? t(" + travel", " + यात्रा") : ""}` : "";
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$f("Book Consultation", "परामर्श बुक करें"), description: L$f("Book a Vedic, KP, Nadi or Vastu consultation — choose a service, pick a slot in your time zone, add your details and pay.", "वैदिक, केपी, नाड़ी या वास्तु परामर्श बुक करें — सेवा चुनें, अपने टाइम ज़ोन में स्लॉट, जानकारी और भुगतान।"), cta: { to: "/book", label: L$f("Book Consultation", "परामर्श बुक करें") }, mobileCta: { to: "/contact", label: L$f("Questions? Contact us", "प्रश्न है? संपर्क करें") }, seed: 101, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "32px" }, children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$f("Book Consultation", "परामर्श बुक करें") }] }),
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$h("Book Consultation", "परामर्श बुक करें"), description: L$h("Book a Vedic, KP, Nadi or Vastu consultation — choose a service, pick a slot in your time zone, add your details and pay.", "वैदिक, केपी, नाड़ी या वास्तु परामर्श बुक करें — सेवा चुनें, अपने टाइम ज़ोन में स्लॉट, जानकारी और भुगतान।"), cta: { to: "/book", label: L$h("Book Consultation", "परामर्श बुक करें") }, mobileCta: { to: "/contact", label: L$h("Questions? Contact us", "प्रश्न है? संपर्क करें") }, seed: 101, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "32px" }, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$h("Book Consultation", "परामर्श बुक करें") }] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
       t("Book a", "परामर्श"),
       " ",
@@ -50736,13 +50737,13 @@ function DetailFields({ kind }) {
     ] })
   ] });
 }
-const L$e = (en, hi) => ({ en, hi });
+const L$g = (en, hi) => ({ en, hi });
 function KundliMilan() {
   const t = useT();
   const price = usePrice();
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$e("Kundli Matching — Guna Milan & Manglik Check Before Marriage", "कुंडली मिलान — शादी से पहले गुण मिलान और मांगलिक जाँच"), description: L$e("Kundli matching by Pt. Rajneesh Sharma, Jaipur: guna milan, Manglik check and guidance. Report + 20-minute call, at the office or by video.", "पं. रजनीश शर्मा, जयपुर द्वारा कुंडली मिलान: गुण मिलान, मांगलिक जाँच और मार्गदर्शन। रिपोर्ट + 20 मिनट कॉल, ऑफिस या वीडियो।"), cta: { to: "#form", label: L$e("Book Kundli Matching", "कुंडली मिलान बुक करें") }, disclaimer: DISCLAIMER.default, seed: 109, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$g("Kundli Matching — Guna Milan & Manglik Check Before Marriage", "कुंडली मिलान — शादी से पहले गुण मिलान और मांगलिक जाँच"), description: L$g("Kundli matching by Pt. Rajneesh Sharma, Jaipur: guna milan, Manglik check and guidance. Report + 20-minute call, at the office or by video.", "पं. रजनीश शर्मा, जयपुर द्वारा कुंडली मिलान: गुण मिलान, मांगलिक जाँच और मार्गदर्शन। रिपोर्ट + 20 मिनट कॉल, ऑफिस या वीडियो।"), cta: { to: "#form", label: L$g("Book Kundli Matching", "कुंडली मिलान बुक करें") }, disclaimer: DISCLAIMER.default, seed: 109, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$e("Vedic", "वैदिक"), to: "/vedic-astrology" }, { label: L$e("Kundli Matching", "कुंडली मिलान") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$g("Vedic", "वैदिक"), to: "/vedic-astrology" }, { label: L$g("Kundli Matching", "कुंडली मिलान") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -50819,14 +50820,14 @@ function KundliMilan() {
         ] }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("tbody", { children: [
           [
-            [L$e("Varna", "वर्ण"), 1, L$e("Spiritual and work temperament", "आध्यात्मिक और कार्य स्वभाव")],
-            [L$e("Vashya", "वश्य"), 2, L$e("Mutual attraction and influence", "आपसी आकर्षण और प्रभाव")],
-            [L$e("Tara", "तारा"), 3, L$e("Destiny, health and well-being", "भाग्य, स्वास्थ्य और कुशलता")],
-            [L$e("Yoni", "योनि"), 4, L$e("Physical and intimate compatibility", "शारीरिक और दांपत्य अनुकूलता")],
-            [L$e("Graha Maitri", "ग्रह मैत्री"), 5, L$e("Mental harmony and friendship", "मानसिक तालमेल और मित्रता")],
-            [L$e("Gana", "गण"), 6, L$e("Nature: Deva, Manushya or Rakshasa", "स्वभाव: देव, मनुष्य या राक्षस")],
-            [L$e("Bhakoot", "भकूट"), 7, L$e("Family welfare, finances, children", "परिवार का कल्याण, धन, संतान")],
-            [L$e("Nadi", "नाड़ी"), 8, L$e("Health and progeny", "स्वास्थ्य और संतान")]
+            [L$g("Varna", "वर्ण"), 1, L$g("Spiritual and work temperament", "आध्यात्मिक और कार्य स्वभाव")],
+            [L$g("Vashya", "वश्य"), 2, L$g("Mutual attraction and influence", "आपसी आकर्षण और प्रभाव")],
+            [L$g("Tara", "तारा"), 3, L$g("Destiny, health and well-being", "भाग्य, स्वास्थ्य और कुशलता")],
+            [L$g("Yoni", "योनि"), 4, L$g("Physical and intimate compatibility", "शारीरिक और दांपत्य अनुकूलता")],
+            [L$g("Graha Maitri", "ग्रह मैत्री"), 5, L$g("Mental harmony and friendship", "मानसिक तालमेल और मित्रता")],
+            [L$g("Gana", "गण"), 6, L$g("Nature: Deva, Manushya or Rakshasa", "स्वभाव: देव, मनुष्य या राक्षस")],
+            [L$g("Bhakoot", "भकूट"), 7, L$g("Family welfare, finances, children", "परिवार का कल्याण, धन, संतान")],
+            [L$g("Nadi", "नाड़ी"), 8, L$g("Health and progeny", "स्वास्थ्य और संतान")]
           ].map(([k, n, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { padding: "12px 22px" }, children: t(k) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { padding: "12px 22px" }, children: n }),
@@ -50843,40 +50844,40 @@ function KundliMilan() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "44px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t("How it works", "कैसे काम करता है") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { min: 260, items: [
-        [L$e("Birth details of both", "दोनों के जन्म विवरण"), L$e("Send the date, time and place of birth of the groom and the bride.", "लड़के और लड़की की जन्म तिथि, समय, स्थान भेजें।")],
-        [L$e("Report prepared", "रिपोर्ट तैयार"), L$e("A report on guna milan and the Manglik check.", "गुण मिलान और मांगलिक जाँच की रिपोर्ट।")],
-        [L$e("20-minute call", "20 मिनट कॉल"), L$e("Discuss the report with Pandit ji, ask questions and get guidance.", "पंडित जी के साथ रिपोर्ट पर बात, प्रश्न और मार्गदर्शन।")]
+        [L$g("Birth details of both", "दोनों के जन्म विवरण"), L$g("Send the date, time and place of birth of the groom and the bride.", "लड़के और लड़की की जन्म तिथि, समय, स्थान भेजें।")],
+        [L$g("Report prepared", "रिपोर्ट तैयार"), L$g("A report on guna milan and the Manglik check.", "गुण मिलान और मांगलिक जाँच की रिपोर्ट।")],
+        [L$g("20-minute call", "20 मिनट कॉल"), L$g("Discuss the report with Pandit ji, ask questions and get guidance.", "पंडित जी के साथ रिपोर्ट पर बात, प्रश्न और मार्गदर्शन।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "form", className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section row", style: { "--gap": "48px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         BookingForm,
         {
-          title: L$e("Send the birth details of both", "दोनों के जन्म विवरण भेजें"),
-          submitLabel: L$e("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
-          services: [{ value: "kundli-milan", label: L$e("Kundli Matching", "कुंडली मिलान") }],
+          title: L$g("Send the birth details of both", "दोनों के जन्म विवरण भेजें"),
+          submitLabel: L$g("Choose a slot and pay", "स्लॉट चुनें और भुगतान करें"),
+          services: [{ value: "kundli-milan", label: L$g("Kundli Matching", "कुंडली मिलान") }],
           fields: [
-            { name: "name", label: L$e("Your name", "आपका नाम"), required: true },
-            { name: "phone", label: L$e("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
-            { name: "dob", label: L$e("Groom’s date of birth", "लड़के की जन्म तिथि"), type: "date" },
-            { name: "tob", label: L$e("Groom’s time of birth", "लड़के का जन्म समय"), type: "time" },
-            { name: "pob", label: L$e("Groom’s place of birth", "लड़के का जन्म स्थान") },
-            { name: "mode", label: L$e("How would you like to meet?", "कैसे मिलना है"), type: "select", options: [{ value: "video", label: L$e("Video call", "वीडियो कॉल") }, { value: "office", label: L$e("Office visit (Jaipur)", "ऑफिस विज़िट (जयपुर)") }] },
-            { name: "membersText", label: L$e("Bride’s date, time and place of birth", "लड़की की जन्म तिथि, समय, स्थान"), type: "textarea", full: true, rows: 2 },
-            { name: "question", label: L$e("Any specific question", "कोई खास प्रश्न"), type: "textarea", full: true, rows: 3 }
+            { name: "name", label: L$g("Your name", "आपका नाम"), required: true },
+            { name: "phone", label: L$g("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
+            { name: "dob", label: L$g("Groom’s date of birth", "लड़के की जन्म तिथि"), type: "date" },
+            { name: "tob", label: L$g("Groom’s time of birth", "लड़के का जन्म समय"), type: "time" },
+            { name: "pob", label: L$g("Groom’s place of birth", "लड़के का जन्म स्थान") },
+            { name: "mode", label: L$g("How would you like to meet?", "कैसे मिलना है"), type: "select", options: [{ value: "video", label: L$g("Video call", "वीडियो कॉल") }, { value: "office", label: L$g("Office visit (Jaipur)", "ऑफिस विज़िट (जयपुर)") }] },
+            { name: "membersText", label: L$g("Bride’s date, time and place of birth", "लड़की की जन्म तिथि, समय, स्थान"), type: "textarea", full: true, rows: 2 },
+            { name: "question", label: L$g("Any specific question", "कोई खास प्रश्न"), type: "textarea", full: true, rows: 3 }
           ]
         }
       ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$e("Kundli Matching client testimonial", "कुंडली मिलान क्लाइंट का अनुभव"), city: L$e("[Name], [City]", "[नाम], [शहर]") })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(ClientQuote, { label: L$g("Kundli Matching client testimonial", "कुंडली मिलान क्लाइंट का अनुभव"), city: L$g("[Name], [City]", "[नाम], [शहर]") })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$e("Kundli Matching FAQ", "कुंडली मिलान — प्रश्न-उत्तर"), items: [
-      [L$e("How long does it take?", "कितना समय लगता है?"), L$e("Report + 20-minute call. The date of the call is fixed when you book.", "रिपोर्ट + 20 मिनट कॉल। कॉल की तारीख़ बुकिंग के समय तय होती है।")],
-      [L$e("What if a birth time is unknown?", "जन्म समय पता न हो तो?"), L$e("Speak with Pandit ji — he can advise on alternatives such as KP Prashna.", "पंडित जी से बात करें — केपी प्रश्न जैसे विकल्प पर सलाह मिल सकती है।")],
-      [L$e("Can it be done online?", "क्या ऑनलाइन हो सकता है?"), L$e("Yes, by video call. International clients can pay in USD via PayPal.", "हाँ, वीडियो कॉल पर। विदेश के क्लाइंट PayPal से USD में भुगतान कर सकते हैं।")],
-      [L$e("How many gunas should match for marriage?", "शादी के लिए कितने गुण मिलने चाहिए?"), L$e("Out of 36, 18 or more is traditionally acceptable, 24+ is good and 28+ very good. But the final advice also depends on Manglik dosha, Nadi and Bhakoot dosha and the 7th house — not on the score alone.", "36 में से 18 या अधिक परंपरा से स्वीकार्य, 24+ अच्छे और 28+ बहुत अच्छे माने जाते हैं। लेकिन अंतिम सलाह मांगलिक दोष, नाड़ी व भकूट दोष और सप्तम भाव पर भी निर्भर करती है — सिर्फ़ गुणों पर नहीं।")],
-      [L$e("What is Manglik dosha, and can a Manglik marry a non-Manglik?", "मांगलिक दोष क्या है, और क्या मांगलिक की शादी गैर-मांगलिक से हो सकती है?"), L$e("Manglik dosha is formed when Mars sits in certain houses (1, 2, 4, 7, 8 or 12) of the chart. In many charts it is cancelled by other factors. Where it is not, matching with another Manglik or specific remedies are considered — it should never be a reason for fear.", "मांगलिक दोष तब बनता है जब मंगल कुंडली के कुछ भावों (1, 2, 4, 7, 8 या 12) में हो। कई कुंडलियों में दूसरे कारणों से इसका परिहार हो जाता है। जहाँ नहीं होता, वहाँ दूसरे मांगलिक से मिलान या ख़ास उपाय देखे जाते हैं — यह कभी डर का कारण नहीं होना चाहिए।")],
-      [L$e("What is Nadi dosha in kundli matching?", "कुंडली मिलान में नाड़ी दोष क्या है?"), L$e("When both partners have the same Nadi (Aadi, Madhya or Antya), the Nadi koota scores 0 of 8 — this is Nadi dosha. There are recognised exceptions, for example when the nakshatras or Moon signs differ in certain ways.", "जब दोनों की नाड़ी (आदि, मध्य या अंत्य) एक हो, तो नाड़ी कूट में 8 में से 0 गुण मिलते हैं — यही नाड़ी दोष है। इसके मान्य अपवाद भी हैं, जैसे जब नक्षत्र या चंद्र राशि एक ख़ास तरह से अलग हों।")],
-      [L$e("Is kundli matching useful for love marriage?", "क्या लव मैरिज में कुंडली मिलान उपयोगी है?"), L$e("Yes. In a love marriage the question is rarely “yes or no” — the matching shows the areas that need care and the right time for the wedding, with remedies where needed.", "हाँ। लव मैरिज में सवाल अक्सर “हाँ या ना” का नहीं होता — मिलान से पता चलता है कि किन बातों का ध्यान रखना है और शादी का सही समय क्या है, ज़रूरत हो तो उपायों के साथ।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$g("Kundli Matching FAQ", "कुंडली मिलान — प्रश्न-उत्तर"), items: [
+      [L$g("How long does it take?", "कितना समय लगता है?"), L$g("Report + 20-minute call. The date of the call is fixed when you book.", "रिपोर्ट + 20 मिनट कॉल। कॉल की तारीख़ बुकिंग के समय तय होती है।")],
+      [L$g("What if a birth time is unknown?", "जन्म समय पता न हो तो?"), L$g("Speak with Pandit ji — he can advise on alternatives such as KP Prashna.", "पंडित जी से बात करें — केपी प्रश्न जैसे विकल्प पर सलाह मिल सकती है।")],
+      [L$g("Can it be done online?", "क्या ऑनलाइन हो सकता है?"), L$g("Yes, by video call. International clients can pay in USD via PayPal.", "हाँ, वीडियो कॉल पर। विदेश के क्लाइंट PayPal से USD में भुगतान कर सकते हैं।")],
+      [L$g("How many gunas should match for marriage?", "शादी के लिए कितने गुण मिलने चाहिए?"), L$g("Out of 36, 18 or more is traditionally acceptable, 24+ is good and 28+ very good. But the final advice also depends on Manglik dosha, Nadi and Bhakoot dosha and the 7th house — not on the score alone.", "36 में से 18 या अधिक परंपरा से स्वीकार्य, 24+ अच्छे और 28+ बहुत अच्छे माने जाते हैं। लेकिन अंतिम सलाह मांगलिक दोष, नाड़ी व भकूट दोष और सप्तम भाव पर भी निर्भर करती है — सिर्फ़ गुणों पर नहीं।")],
+      [L$g("What is Manglik dosha, and can a Manglik marry a non-Manglik?", "मांगलिक दोष क्या है, और क्या मांगलिक की शादी गैर-मांगलिक से हो सकती है?"), L$g("Manglik dosha is formed when Mars sits in certain houses (1, 2, 4, 7, 8 or 12) of the chart. In many charts it is cancelled by other factors. Where it is not, matching with another Manglik or specific remedies are considered — it should never be a reason for fear.", "मांगलिक दोष तब बनता है जब मंगल कुंडली के कुछ भावों (1, 2, 4, 7, 8 या 12) में हो। कई कुंडलियों में दूसरे कारणों से इसका परिहार हो जाता है। जहाँ नहीं होता, वहाँ दूसरे मांगलिक से मिलान या ख़ास उपाय देखे जाते हैं — यह कभी डर का कारण नहीं होना चाहिए।")],
+      [L$g("What is Nadi dosha in kundli matching?", "कुंडली मिलान में नाड़ी दोष क्या है?"), L$g("When both partners have the same Nadi (Aadi, Madhya or Antya), the Nadi koota scores 0 of 8 — this is Nadi dosha. There are recognised exceptions, for example when the nakshatras or Moon signs differ in certain ways.", "जब दोनों की नाड़ी (आदि, मध्य या अंत्य) एक हो, तो नाड़ी कूट में 8 में से 0 गुण मिलते हैं — यही नाड़ी दोष है। इसके मान्य अपवाद भी हैं, जैसे जब नक्षत्र या चंद्र राशि एक ख़ास तरह से अलग हों।")],
+      [L$g("Is kundli matching useful for love marriage?", "क्या लव मैरिज में कुंडली मिलान उपयोगी है?"), L$g("Yes. In a love marriage the question is rarely “yes or no” — the matching shows the areas that need care and the right time for the wedding, with remedies where needed.", "हाँ। लव मैरिज में सवाल अक्सर “हाँ या ना” का नहीं होता — मिलान से पता चलता है कि किन बातों का ध्यान रखना है और शादी का सही समय क्या है, ज़रूरत हो तो उपायों के साथ।")]
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -50889,13 +50890,13 @@ function KundliMilan() {
     ] })
   ] });
 }
-const L$d = (en, hi) => ({ en, hi });
+const L$f = (en, hi) => ({ en, hi });
 function OnlineVastu() {
   const t = useT();
   const { currency } = useApp();
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$d("Online Vastu Consultation — Astro-Vastu Report from Your Floor Plan", "ऑनलाइन वास्तु परामर्श — फ्लोर प्लान से एस्ट्रो-वास्तु रिपोर्ट"), description: L$d("Online Vastu consultation: a PDF Astro-Vastu report from your floor plan, true North and family birth details, with remedies without demolition. For India and abroad.", "ऑनलाइन वास्तु परामर्श: फ्लोर प्लान, उत्तर दिशा और परिवार के जन्म विवरण से PDF एस्ट्रो-वास्तु रिपोर्ट, बिना तोड़-फोड़ उपाय। भारत और विदेश।"), cta: { to: "#form", label: L$d("Send floor plan", "फ्लोर प्लान भेजें") }, disclaimer: DISCLAIMER.vastu, seed: 113, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$f("Online Vastu Consultation — Astro-Vastu Report from Your Floor Plan", "ऑनलाइन वास्तु परामर्श — फ्लोर प्लान से एस्ट्रो-वास्तु रिपोर्ट"), description: L$f("Online Vastu consultation: a PDF Astro-Vastu report from your floor plan, true North and family birth details, with remedies without demolition. For India and abroad.", "ऑनलाइन वास्तु परामर्श: फ्लोर प्लान, उत्तर दिशा और परिवार के जन्म विवरण से PDF एस्ट्रो-वास्तु रिपोर्ट, बिना तोड़-फोड़ उपाय। भारत और विदेश।"), cta: { to: "#form", label: L$f("Send floor plan", "फ्लोर प्लान भेजें") }, disclaimer: DISCLAIMER.vastu, seed: 113, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$d("Vastu", "वास्तु"), to: "/vastu-consultant-jaipur" }, { label: L$d("Online Vastu Consultation", "ऑनलाइन वास्तु परामर्श") }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$f("Vastu", "वास्तु"), to: "/vastu-consultant-jaipur" }, { label: L$f("Online Vastu Consultation", "ऑनलाइन वास्तु परामर्श") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -50942,10 +50943,10 @@ function OnlineVastu() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("An online Vastu consultation works because everything Vastu needs can be measured from a correct floor plan and true North. That is why it suits flats and apartments, rented homes, homes abroad, and anyone who wants a Vastu check before buying a property — without waiting for a site visit.", "ऑनलाइन वास्तु परामर्श इसलिए काम करता है क्योंकि वास्तु के लिए ज़रूरी हर चीज़ सही फ्लोर प्लान और असली उत्तर दिशा से नापी जा सकती है। इसीलिए यह फ्लैट और अपार्टमेंट, किराए के घर, विदेश में घर, और प्रॉपर्टी ख़रीदने से पहले वास्तु जाँच चाहने वालों के लिए उपयुक्त है — बिना साइट विज़िट का इंतज़ार किए।") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "190px", "--gap": "16px" }, children: [
-        [L$d("Home & flat", "घर और फ्लैट"), L$d("Entrance, kitchen, bedrooms, pooja room and toilets — with remedies for health, harmony and finances.", "मुख्य द्वार, रसोई, शयनकक्ष, पूजा कक्ष और शौचालय — स्वास्थ्य, सामंजस्य और धन के लिए उपाय।")],
-        [L$d("Office & shop", "ऑफिस और दुकान"), L$d("Owner’s seat, cash counter, entrance and the flow of customers and staff.", "मालिक की सीट, कैश काउंटर, प्रवेश द्वार और ग्राहकों व स्टाफ़ का आना-जाना।")],
-        [L$d("Plot & new construction", "प्लॉट और नया निर्माण"), L$d("Plot shape, road direction and the layout before the walls go up — the cheapest time to get Vastu right.", "प्लॉट का आकार, सड़क की दिशा और दीवारें उठने से पहले का नक्शा — वास्तु ठीक करने का सबसे सस्ता समय।")],
-        [L$d("Homes abroad", "विदेश में घर"), L$d("Houses and apartments in the USA, UK, Canada, Australia and the Gulf — using the same 16-zone method.", "अमेरिका, UK, कनाडा, ऑस्ट्रेलिया और खाड़ी देशों में घर और अपार्टमेंट — उसी 16-ज़ोन पद्धति से।")]
+        [L$f("Home & flat", "घर और फ्लैट"), L$f("Entrance, kitchen, bedrooms, pooja room and toilets — with remedies for health, harmony and finances.", "मुख्य द्वार, रसोई, शयनकक्ष, पूजा कक्ष और शौचालय — स्वास्थ्य, सामंजस्य और धन के लिए उपाय।")],
+        [L$f("Office & shop", "ऑफिस और दुकान"), L$f("Owner’s seat, cash counter, entrance and the flow of customers and staff.", "मालिक की सीट, कैश काउंटर, प्रवेश द्वार और ग्राहकों व स्टाफ़ का आना-जाना।")],
+        [L$f("Plot & new construction", "प्लॉट और नया निर्माण"), L$f("Plot shape, road direction and the layout before the walls go up — the cheapest time to get Vastu right.", "प्लॉट का आकार, सड़क की दिशा और दीवारें उठने से पहले का नक्शा — वास्तु ठीक करने का सबसे सस्ता समय।")],
+        [L$f("Homes abroad", "विदेश में घर"), L$f("Houses and apartments in the USA, UK, Canada, Australia and the Gulf — using the same 16-zone method.", "अमेरिका, UK, कनाडा, ऑस्ट्रेलिया और खाड़ी देशों में घर और अपार्टमेंट — उसी 16-ज़ोन पद्धति से।")]
       ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 24, gap: 8 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -50967,10 +50968,10 @@ function OnlineVastu() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("works", "कैसे होता है") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { items: [
-        [L$d("Upload your plan", "प्लान अपलोड"), L$d("Mark North on your floor plan (PDF/photo).", "फ्लोर प्लान (PDF/फोटो) पर उत्तर दिशा मार्क करें।")],
-        [L$d("Family details", "घर वालों की जानकारी"), L$d("Date, time and place of birth for up to 5 members.", "5 सदस्यों तक की जन्म तिथि, समय, स्थान।")],
-        [L$d("PDF report", "PDF रिपोर्ट"), L$d("Doshas, zone-wise markings, remedies without demolition, priority list.", "दोष, ज़ोन-वार मार्किंग, बिना तोड़-फोड़ उपाय, प्राथमिकता सूची।")],
-        [L$d("Follow-up call", "फॉलो-अप कॉल"), L$d("Discuss the report with Pandit ji and ask your questions.", "रिपोर्ट पर पंडित जी से बात और प्रश्न।")]
+        [L$f("Upload your plan", "प्लान अपलोड"), L$f("Mark North on your floor plan (PDF/photo).", "फ्लोर प्लान (PDF/फोटो) पर उत्तर दिशा मार्क करें।")],
+        [L$f("Family details", "घर वालों की जानकारी"), L$f("Date, time and place of birth for up to 5 members.", "5 सदस्यों तक की जन्म तिथि, समय, स्थान।")],
+        [L$f("PDF report", "PDF रिपोर्ट"), L$f("Doshas, zone-wise markings, remedies without demolition, priority list.", "दोष, ज़ोन-वार मार्किंग, बिना तोड़-फोड़ उपाय, प्राथमिकता सूची।")],
+        [L$f("Follow-up call", "फॉलो-अप कॉल"), L$f("Discuss the report with Pandit ji and ask your questions.", "रिपोर्ट पर पंडित जी से बात और प्रश्न।")]
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row", style: { "--gap": "48px" }, children: [
@@ -50994,30 +50995,30 @@ function OnlineVastu() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "form", className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap section row", style: { "--gap": "48px" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
       BookingForm,
       {
-        title: L$d("Send your floor plan", "अपना फ्लोर प्लान भेजें"),
-        submitLabel: L$d("See quote and pay", "कोटेशन देखें और भुगतान करें"),
-        services: [{ value: "vastu-online-report", label: L$d("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट") }],
+        title: L$f("Send your floor plan", "अपना फ्लोर प्लान भेजें"),
+        submitLabel: L$f("See quote and pay", "कोटेशन देखें और भुगतान करें"),
+        services: [{ value: "vastu-online-report", label: L$f("Online Astro-Vastu report", "ऑनलाइन एस्ट्रो-वास्तु रिपोर्ट") }],
         fields: [
-          { name: "name", label: L$d("Full name", "पूरा नाम"), required: true },
-          { name: "phone", label: L$d("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
-          { name: "country", label: L$d("Country", "देश") },
-          { name: "propertyType", label: L$d("Property type", "प्रॉपर्टी का प्रकार"), type: "select", options: [{ value: "Home", label: L$d("Home", "घर") }, { value: "Flat / Apartment", label: L$d("Flat / Apartment", "फ्लैट / अपार्टमेंट") }, { value: "Plot", label: L$d("Plot", "प्लॉट") }, { value: "Office", label: L$d("Office", "ऑफिस") }, { value: "Shop", label: L$d("Shop", "दुकान") }, { value: "Factory", label: L$d("Factory", "फैक्ट्री") }] },
-          { name: "areaSqft", label: L$d("Area (sq.ft)", "क्षेत्रफल (वर्ग फ़ुट)"), type: "number", min: 1 },
-          { name: "floorPlan", label: L$d("Floor plan (PDF / photo — please mark North)", "फ्लोर प्लान (PDF / फोटो, उत्तर दिशा मार्क करें)"), type: "file", full: true },
-          { name: "membersText", label: L$d("Date, time and place of birth of family members (up to 5)", "घर वालों की जन्म तिथि, समय, स्थान (5 तक)"), type: "textarea", full: true },
-          { name: "mainProblem", label: L$d("Main concern", "मुख्य समस्या"), type: "textarea", full: true, rows: 3 }
+          { name: "name", label: L$f("Full name", "पूरा नाम"), required: true },
+          { name: "phone", label: L$f("Phone / WhatsApp", "फ़ोन / WhatsApp"), type: "tel", required: true },
+          { name: "country", label: L$f("Country", "देश") },
+          { name: "propertyType", label: L$f("Property type", "प्रॉपर्टी का प्रकार"), type: "select", options: [{ value: "Home", label: L$f("Home", "घर") }, { value: "Flat / Apartment", label: L$f("Flat / Apartment", "फ्लैट / अपार्टमेंट") }, { value: "Plot", label: L$f("Plot", "प्लॉट") }, { value: "Office", label: L$f("Office", "ऑफिस") }, { value: "Shop", label: L$f("Shop", "दुकान") }, { value: "Factory", label: L$f("Factory", "फैक्ट्री") }] },
+          { name: "areaSqft", label: L$f("Area (sq.ft)", "क्षेत्रफल (वर्ग फ़ुट)"), type: "number", min: 1 },
+          { name: "floorPlan", label: L$f("Floor plan (PDF / photo — please mark North)", "फ्लोर प्लान (PDF / फोटो, उत्तर दिशा मार्क करें)"), type: "file", full: true },
+          { name: "membersText", label: L$f("Date, time and place of birth of family members (up to 5)", "घर वालों की जन्म तिथि, समय, स्थान (5 तक)"), type: "textarea", full: true },
+          { name: "mainProblem", label: L$f("Main concern", "मुख्य समस्या"), type: "textarea", full: true, rows: 3 }
         ]
       }
     ) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$d("Online Vastu FAQ", "ऑनलाइन वास्तु — प्रश्न-उत्तर"), items: [
-      [L$d("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$d("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
-      [L$d("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$d("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
-      [L$d("How many days does the report take?", "रिपोर्ट कितने दिन में मिलेगी?"), L$d("The delivery date of the report is confirmed when you send your floor plan.", "फ्लोर प्लान भेजने पर रिपोर्ट मिलने की तारीख़ बता दी जाती है।")],
-      [L$d("Is online Vastu as accurate as a site visit?", "क्या ऑनलाइन वास्तु साइट विज़िट जितना सही होता है?"), L$d("For most homes and flats, yes — provided the floor plan is to scale and North is measured correctly. A site visit is better for factories, large plots and new construction, where the surroundings matter more.", "ज़्यादातर घरों और फ्लैट के लिए हाँ — बशर्ते फ्लोर प्लान सही नाप का हो और उत्तर दिशा ठीक से नापी गई हो। फैक्ट्री, बड़े प्लॉट और नए निर्माण के लिए साइट विज़िट बेहतर है, जहाँ आसपास का माहौल ज़्यादा मायने रखता है।")],
-      [L$d("I don’t have a floor plan. What can I send?", "मेरे पास फ्लोर प्लान नहीं है। क्या भेजूँ?"), L$d("A neat hand-drawn sketch with the room sizes, door and window positions and the North arrow is enough. Photos or a video walk-through of each room help as well.", "कमरों के नाप, दरवाज़े-खिड़की की जगह और उत्तर के तीर के साथ साफ़ हाथ से बना स्केच काफ़ी है। हर कमरे की फोटो या वीडियो भी मदद करते हैं।")],
-      [L$d("Can Vastu be done for a rented house or flat?", "क्या किराए के घर या फ्लैट का वास्तु हो सकता है?"), L$d("Yes. In a rented home the remedies focus on how rooms are used, furniture placement, colours and yantras — nothing that needs the owner’s permission.", "हाँ। किराए के घर में उपाय कमरों के उपयोग, फर्नीचर की जगह, रंग और यंत्रों पर केंद्रित होते हैं — ऐसा कुछ नहीं जिसके लिए मालिक की अनुमति चाहिए।")],
-      [L$d("Why are birth details of family members needed?", "घर वालों के जन्म विवरण क्यों चाहिए?"), L$d("In Astro-Vastu, the zones of the house are read together with the charts of the people living there, so the remedies suit your family — for example, which zone supports the earning member or a child’s studies.", "एस्ट्रो-वास्तु में घर के ज़ोन को वहाँ रहने वालों की कुंडलियों के साथ पढ़ा जाता है, ताकि उपाय आपके परिवार के अनुकूल हों — जैसे कौन-सा ज़ोन कमाने वाले सदस्य या बच्चे की पढ़ाई में सहायक है।")],
-      [L$d("Do you check a property before I buy it?", "क्या ख़रीदने से पहले प्रॉपर्टी की जाँच करते हैं?"), L$d("Yes. Send the builder’s plan or brochure layout and the direction of the main road; you get a clear view of the strengths and doshas before you commit.", "हाँ। बिल्डर का प्लान या ब्रोशर का नक्शा और मुख्य सड़क की दिशा भेजें; पैसा लगाने से पहले आपको उसकी अच्छाइयाँ और दोष साफ़ पता चल जाते हैं।")]
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { style: { paddingTop: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$f("Online Vastu FAQ", "ऑनलाइन वास्तु — प्रश्न-उत्तर"), items: [
+      [L$f("How does online Vastu work?", "ऑनलाइन वास्तु कैसे होता है?"), L$f("A report is prepared from your floor plan, North direction and family details, followed by a call.", "फ्लोर प्लान, उत्तर दिशा और सदस्यों की जानकारी से रिपोर्ट बनती है, फिर कॉल।")],
+      [L$f("Will I need to demolish anything?", "क्या तोड़-फोड़ करनी पड़ेगी?"), L$f("Remedies without demolition come first; structural changes only if truly needed.", "पहले बिना तोड़-फोड़ के उपाय दिए जाते हैं; बदलाव सिर्फ़ ज़रूरत पर।")],
+      [L$f("How many days does the report take?", "रिपोर्ट कितने दिन में मिलेगी?"), L$f("The delivery date of the report is confirmed when you send your floor plan.", "फ्लोर प्लान भेजने पर रिपोर्ट मिलने की तारीख़ बता दी जाती है।")],
+      [L$f("Is online Vastu as accurate as a site visit?", "क्या ऑनलाइन वास्तु साइट विज़िट जितना सही होता है?"), L$f("For most homes and flats, yes — provided the floor plan is to scale and North is measured correctly. A site visit is better for factories, large plots and new construction, where the surroundings matter more.", "ज़्यादातर घरों और फ्लैट के लिए हाँ — बशर्ते फ्लोर प्लान सही नाप का हो और उत्तर दिशा ठीक से नापी गई हो। फैक्ट्री, बड़े प्लॉट और नए निर्माण के लिए साइट विज़िट बेहतर है, जहाँ आसपास का माहौल ज़्यादा मायने रखता है।")],
+      [L$f("I don’t have a floor plan. What can I send?", "मेरे पास फ्लोर प्लान नहीं है। क्या भेजूँ?"), L$f("A neat hand-drawn sketch with the room sizes, door and window positions and the North arrow is enough. Photos or a video walk-through of each room help as well.", "कमरों के नाप, दरवाज़े-खिड़की की जगह और उत्तर के तीर के साथ साफ़ हाथ से बना स्केच काफ़ी है। हर कमरे की फोटो या वीडियो भी मदद करते हैं।")],
+      [L$f("Can Vastu be done for a rented house or flat?", "क्या किराए के घर या फ्लैट का वास्तु हो सकता है?"), L$f("Yes. In a rented home the remedies focus on how rooms are used, furniture placement, colours and yantras — nothing that needs the owner’s permission.", "हाँ। किराए के घर में उपाय कमरों के उपयोग, फर्नीचर की जगह, रंग और यंत्रों पर केंद्रित होते हैं — ऐसा कुछ नहीं जिसके लिए मालिक की अनुमति चाहिए।")],
+      [L$f("Why are birth details of family members needed?", "घर वालों के जन्म विवरण क्यों चाहिए?"), L$f("In Astro-Vastu, the zones of the house are read together with the charts of the people living there, so the remedies suit your family — for example, which zone supports the earning member or a child’s studies.", "एस्ट्रो-वास्तु में घर के ज़ोन को वहाँ रहने वालों की कुंडलियों के साथ पढ़ा जाता है, ताकि उपाय आपके परिवार के अनुकूल हों — जैसे कौन-सा ज़ोन कमाने वाले सदस्य या बच्चे की पढ़ाई में सहायक है।")],
+      [L$f("Do you check a property before I buy it?", "क्या ख़रीदने से पहले प्रॉपर्टी की जाँच करते हैं?"), L$f("Yes. Send the builder’s plan or brochure layout and the direction of the main road; you get a clear view of the strengths and doshas before you commit.", "हाँ। बिल्डर का प्लान या ब्रोशर का नक्शा और मुख्य सड़क की दिशा भेजें; पैसा लगाने से पहले आपको उसकी अच्छाइयाँ और दोष साफ़ पता चल जाते हैं।")]
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row z", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)", paddingBottom: "var(--sp-section)", maxWidth: 860 }, children: [
       t("Related:", "संबंधित:"),
@@ -51029,7 +51030,7 @@ function OnlineVastu() {
     ] })
   ] });
 }
-const L$c = (en, hi) => ({ en, hi });
+const L$e = (en, hi) => ({ en, hi });
 function Contact() {
   const t = useT();
   const [state, setState] = reactExports.useState({ status: "idle", msg: "" });
@@ -51126,10 +51127,10 @@ function Contact() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("the office", "कैसे पहुँचें") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "240px", "--gap": "16px" }, children: [
-        [L$c("By metro", "मेट्रो से"), L$c("Get off at Shyam Nagar station on the Jaipur Metro Pink Line. The office is opposite pillar no. 118 on New Sanganer Road.", "जयपुर मेट्रो पिंक लाइन के श्याम नगर स्टेशन पर उतरें। ऑफिस न्यू सांगानेर रोड पर पिलर नंबर 118 के सामने है।")],
-        [L$c("By road", "सड़क से"), L$c("On New Sanganer Road in Sodala, between Sodala and Shyam Nagar — use the Directions button for Google Maps.", "सोडाला में न्यू सांगानेर रोड पर, सोडाला और श्याम नगर के बीच — Google Maps के लिए “रास्ता देखें” बटन दबाएँ।")],
-        [L$c("From outside Jaipur", "जयपुर के बाहर से"), L$c("Jaipur Junction railway station and Jaipur Airport are both a short drive away. Book your slot before you travel.", "जयपुर जंक्शन रेलवे स्टेशन और जयपुर एयरपोर्ट दोनों थोड़ी दूरी पर हैं। यात्रा से पहले अपना स्लॉट बुक करें।")],
-        [L$c("Online", "ऑनलाइन"), L$c("Every service is also available on Zoom or WhatsApp video, with slots in your own time zone.", "हर सेवा Zoom या WhatsApp वीडियो पर भी उपलब्ध है, स्लॉट आपके टाइम ज़ोन में।")]
+        [L$e("By metro", "मेट्रो से"), L$e("Get off at Shyam Nagar station on the Jaipur Metro Pink Line. The office is opposite pillar no. 118 on New Sanganer Road.", "जयपुर मेट्रो पिंक लाइन के श्याम नगर स्टेशन पर उतरें। ऑफिस न्यू सांगानेर रोड पर पिलर नंबर 118 के सामने है।")],
+        [L$e("By road", "सड़क से"), L$e("On New Sanganer Road in Sodala, between Sodala and Shyam Nagar — use the Directions button for Google Maps.", "सोडाला में न्यू सांगानेर रोड पर, सोडाला और श्याम नगर के बीच — Google Maps के लिए “रास्ता देखें” बटन दबाएँ।")],
+        [L$e("From outside Jaipur", "जयपुर के बाहर से"), L$e("Jaipur Junction railway station and Jaipur Airport are both a short drive away. Book your slot before you travel.", "जयपुर जंक्शन रेलवे स्टेशन और जयपुर एयरपोर्ट दोनों थोड़ी दूरी पर हैं। यात्रा से पहले अपना स्लॉट बुक करें।")],
+        [L$e("Online", "ऑनलाइन"), L$e("Every service is also available on Zoom or WhatsApp video, with slots in your own time zone.", "हर सेवा Zoom या WhatsApp वीडियो पर भी उपलब्ध है, स्लॉट आपके टाइम ज़ोन में।")]
       ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 24, gap: 8 }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t(h) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -51167,57 +51168,57 @@ function FaqPage() {
     ] })
   ] }) }) });
 }
-const L$b = (en, hi) => ({ en, hi });
+const L$d = (en, hi) => ({ en, hi });
 const LEGAL = {
   "privacy-policy": {
-    title: L$b("Privacy Policy", "गोपनीयता नीति"),
-    description: L$b("How Pt. Rajneesh Sharma’s website collects, uses and protects your details, thumb impressions and floor plans, and how to view or delete them.", "पं. रजनीश शर्मा की वेबसाइट आपकी जानकारी, अंगूठे के निशान और फ्लोर प्लान कैसे लेती, उपयोग और सुरक्षित रखती है, और उन्हें देखने या हटाने का तरीका।"),
+    title: L$d("Privacy Policy", "गोपनीयता नीति"),
+    description: L$d("How Pt. Rajneesh Sharma’s website collects, uses and protects your details, thumb impressions and floor plans, and how to view or delete them.", "पं. रजनीश शर्मा की वेबसाइट आपकी जानकारी, अंगूठे के निशान और फ्लोर प्लान कैसे लेती, उपयोग और सुरक्षित रखती है, और उन्हें देखने या हटाने का तरीका।"),
     sections: [
-      [L$b("Who we are", "हम कौन हैं"), L$b("This website belongs to Pt. Rajneesh Sharma (Vedic, KP, Nadi & Vastu consultant, Jaipur). Address: Shyam Nagar Metro Station, opp. Pillar No. 118, New Sanganer Road, Sodala, Jaipur 302019, India.", "यह वेबसाइट पं. रजनीश शर्मा (वैदिक, केपी, नाड़ी और वास्तु सलाहकार, जयपुर) की है। पता: श्याम नगर मेट्रो स्टेशन, पिलर नं. 118 के सामने, न्यू सांगानेर रोड, सोडाला, जयपुर 302019।")],
-      [L$b("What data we collect", "हम कौन-सी जानकारी लेते हैं"), L$b("Name, phone/WhatsApp, email and country; date, time and place of birth for consultations; thumb impression for Nadi readings; floor plan and family birth details for Vastu; delivery address for yantra orders.", "नाम, फ़ोन/WhatsApp, ईमेल, देश; परामर्श के लिए जन्म तिथि, समय और स्थान; नाड़ी रीडिंग के लिए अंगूठे का निशान; वास्तु के लिए फ्लोर प्लान और परिवार की जन्म जानकारी; यंत्र ऑर्डर के लिए डिलीवरी पता।")],
-      [L$b("Why we collect it", "क्यों लेते हैं"), L$b("Only to deliver your consultation, report or order, and to contact you about your booking or order. We never sell your data.", "सिर्फ़ आपका परामर्श, रिपोर्ट या ऑर्डर पूरा करने और बुकिंग/ऑर्डर के बारे में संपर्क करने के लिए। हम आपका डेटा कभी नहीं बेचते।")],
-      [L$b("How long we keep it", "कितने समय तक रखते हैं"), L$b("[Retention period — e.g. __ months after the consultation]. After that, the data is deleted.", "[अवधि — जैसे परामर्श के बाद __ महीने]। उसके बाद डेटा डिलीट कर दिया जाता है।")],
-      [L$b("Where and how it is stored", "कहाँ और कैसे रखते हैं"), L$b("Thumb impressions and floor plans are kept in secure storage with no public link. Only Pandit ji and the necessary team can access them.", "अंगूठे का निशान और फ्लोर प्लान सुरक्षित स्टोरेज में रखे जाते हैं; इनका कोई पब्लिक लिंक नहीं होता। सिर्फ़ पंडित जी और ज़रूरी टीम इन्हें देख सकती है।")],
-      [L$b("Who it is shared with", "किसके साथ साझा होता है"), L$b("For Nadi readings, the thumb impression is shared only with the Nadi readers to find your leaf. Payments are processed by Razorpay / PayPal; we do not store card details. Your address is shared with the courier partner for shipping.", "नाड़ी रीडिंग के लिए अंगूठे का निशान सिर्फ़ पट्टा खोजने के लिए नाड़ी रीडर्स के साथ। भुगतान Razorpay / PayPal से होता है; कार्ड की जानकारी हम नहीं रखते। शिपिंग के लिए पता कूरियर पार्टनर के साथ।")],
-      [L$b("Your rights", "आपके अधिकार"), L$b("You can write to us at any time to view, correct or delete your data. You may also withdraw your consent.", "आप कभी भी अपना डेटा देखने, सुधारने या डिलीट करवाने के लिए लिख सकते हैं। सहमति वापस लेना भी आपका अधिकार है।")],
-      [L$b("Grievance contact (DPDP Act)", "शिकायत संपर्क (DPDP एक्ट)"), L$b("Name: [Name] · Email: [EMAIL]. We will respond within [__] days.", "नाम: [नाम] · ईमेल: [EMAIL]। हम [__] दिन में जवाब देंगे।")],
-      [L$b("Cookies and analytics", "कुकीज़ और एनालिटिक्स"), L$b("We may use tools such as Google Analytics to improve the website.", "वेबसाइट को बेहतर बनाने के लिए Google Analytics जैसे टूल इस्तेमाल हो सकते हैं।")]
+      [L$d("Who we are", "हम कौन हैं"), L$d("This website belongs to Pt. Rajneesh Sharma (Vedic, KP, Nadi & Vastu consultant, Jaipur). Address: Shyam Nagar Metro Station, opp. Pillar No. 118, New Sanganer Road, Sodala, Jaipur 302019, India.", "यह वेबसाइट पं. रजनीश शर्मा (वैदिक, केपी, नाड़ी और वास्तु सलाहकार, जयपुर) की है। पता: श्याम नगर मेट्रो स्टेशन, पिलर नं. 118 के सामने, न्यू सांगानेर रोड, सोडाला, जयपुर 302019।")],
+      [L$d("What data we collect", "हम कौन-सी जानकारी लेते हैं"), L$d("Name, phone/WhatsApp, email and country; date, time and place of birth for consultations; thumb impression for Nadi readings; floor plan and family birth details for Vastu; delivery address for yantra orders.", "नाम, फ़ोन/WhatsApp, ईमेल, देश; परामर्श के लिए जन्म तिथि, समय और स्थान; नाड़ी रीडिंग के लिए अंगूठे का निशान; वास्तु के लिए फ्लोर प्लान और परिवार की जन्म जानकारी; यंत्र ऑर्डर के लिए डिलीवरी पता।")],
+      [L$d("Why we collect it", "क्यों लेते हैं"), L$d("Only to deliver your consultation, report or order, and to contact you about your booking or order. We never sell your data.", "सिर्फ़ आपका परामर्श, रिपोर्ट या ऑर्डर पूरा करने और बुकिंग/ऑर्डर के बारे में संपर्क करने के लिए। हम आपका डेटा कभी नहीं बेचते।")],
+      [L$d("How long we keep it", "कितने समय तक रखते हैं"), L$d("[Retention period — e.g. __ months after the consultation]. After that, the data is deleted.", "[अवधि — जैसे परामर्श के बाद __ महीने]। उसके बाद डेटा डिलीट कर दिया जाता है।")],
+      [L$d("Where and how it is stored", "कहाँ और कैसे रखते हैं"), L$d("Thumb impressions and floor plans are kept in secure storage with no public link. Only Pandit ji and the necessary team can access them.", "अंगूठे का निशान और फ्लोर प्लान सुरक्षित स्टोरेज में रखे जाते हैं; इनका कोई पब्लिक लिंक नहीं होता। सिर्फ़ पंडित जी और ज़रूरी टीम इन्हें देख सकती है।")],
+      [L$d("Who it is shared with", "किसके साथ साझा होता है"), L$d("For Nadi readings, the thumb impression is shared only with the Nadi readers to find your leaf. Payments are processed by Razorpay / PayPal; we do not store card details. Your address is shared with the courier partner for shipping.", "नाड़ी रीडिंग के लिए अंगूठे का निशान सिर्फ़ पट्टा खोजने के लिए नाड़ी रीडर्स के साथ। भुगतान Razorpay / PayPal से होता है; कार्ड की जानकारी हम नहीं रखते। शिपिंग के लिए पता कूरियर पार्टनर के साथ।")],
+      [L$d("Your rights", "आपके अधिकार"), L$d("You can write to us at any time to view, correct or delete your data. You may also withdraw your consent.", "आप कभी भी अपना डेटा देखने, सुधारने या डिलीट करवाने के लिए लिख सकते हैं। सहमति वापस लेना भी आपका अधिकार है।")],
+      [L$d("Grievance contact (DPDP Act)", "शिकायत संपर्क (DPDP एक्ट)"), L$d("Name: [Name] · Email: [EMAIL]. We will respond within [__] days.", "नाम: [नाम] · ईमेल: [EMAIL]। हम [__] दिन में जवाब देंगे।")],
+      [L$d("Cookies and analytics", "कुकीज़ और एनालिटिक्स"), L$d("We may use tools such as Google Analytics to improve the website.", "वेबसाइट को बेहतर बनाने के लिए Google Analytics जैसे टूल इस्तेमाल हो सकते हैं।")]
     ]
   },
   terms: {
-    title: L$b("Terms of Service", "नियम और शर्तें"),
-    description: L$b("Terms for astrology, Nadi and Vastu consultations and yantra orders with Pt. Rajneesh Sharma, Jaipur: nature of the service, booking, payment and testimonials.", "पं. रजनीश शर्मा, जयपुर के साथ ज्योतिष, नाड़ी और वास्तु परामर्श तथा यंत्र ऑर्डर की शर्तें: सेवा का स्वरूप, बुकिंग, भुगतान और प्रशंसापत्र।"),
+    title: L$d("Terms of Service", "नियम और शर्तें"),
+    description: L$d("Terms for astrology, Nadi and Vastu consultations and yantra orders with Pt. Rajneesh Sharma, Jaipur: nature of the service, booking, payment and testimonials.", "पं. रजनीश शर्मा, जयपुर के साथ ज्योतिष, नाड़ी और वास्तु परामर्श तथा यंत्र ऑर्डर की शर्तें: सेवा का स्वरूप, बुकिंग, भुगतान और प्रशंसापत्र।"),
     sections: [
-      [L$b("Nature of the service", "सेवा का स्वरूप"), L$b("Astrology and Vastu are offered as guidance. They are not a substitute for medical, legal or financial advice. Outcomes depend on the individual and their circumstances.", "ज्योतिष और वास्तु मार्गदर्शन के लिए हैं। यह चिकित्सीय, कानूनी या वित्तीय सलाह का विकल्प नहीं हैं। परिणाम व्यक्ति और परिस्थिति पर निर्भर करते हैं।")],
-      [L$b("No guarantees", "कोई गारंटी नहीं"), L$b("We speak to our experience and our traditional process — we do not guarantee any outcome.", "हम अनुभव और शास्त्र-आधारित प्रक्रिया की बात करते हैं, किसी परिणाम की गारंटी नहीं।")],
-      [L$b("Nadi reading", "नाड़ी रीडिंग"), L$b("Traditional Nadi readers search for and read the leaf; Pt. Rajneesh Sharma interprets it alongside your birth chart (Vedic/KP) and suggests remedies. A leaf is not found for every person.", "पट्टा पारंपरिक नाड़ी रीडर खोजते और पढ़ते हैं; पं. रजनीश शर्मा कुंडली के साथ वैदिक/केपी विश्लेषण और उपाय बताते हैं। हर व्यक्ति का पट्टा मिलना ज़रूरी नहीं।")],
-      [L$b("Booking and payment", "बुकिंग और भुगतान"), L$b("India: Razorpay (UPI, card, netbanking). International: PayPal (USD). A booking is confirmed once payment is received.", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग)। विदेश: PayPal (USD)। भुगतान के बाद बुकिंग कन्फ़र्म होती है।")],
-      [L$b("Testimonials", "प्रशंसापत्र"), L$b("Client videos and names appear on the website only with their written permission (WhatsApp is fine).", "वेबसाइट पर क्लाइंट का वीडियो/नाम सिर्फ़ उनकी लिखित (WhatsApp भी चलेगा) अनुमति के बाद।")],
-      [L$b("Changes", "बदलाव"), L$b("These terms may be updated from time to time. [Last updated: date]", "ये शर्तें समय-समय पर अपडेट हो सकती हैं। [अंतिम अपडेट: तारीख]")]
+      [L$d("Nature of the service", "सेवा का स्वरूप"), L$d("Astrology and Vastu are offered as guidance. They are not a substitute for medical, legal or financial advice. Outcomes depend on the individual and their circumstances.", "ज्योतिष और वास्तु मार्गदर्शन के लिए हैं। यह चिकित्सीय, कानूनी या वित्तीय सलाह का विकल्प नहीं हैं। परिणाम व्यक्ति और परिस्थिति पर निर्भर करते हैं।")],
+      [L$d("No guarantees", "कोई गारंटी नहीं"), L$d("We speak to our experience and our traditional process — we do not guarantee any outcome.", "हम अनुभव और शास्त्र-आधारित प्रक्रिया की बात करते हैं, किसी परिणाम की गारंटी नहीं।")],
+      [L$d("Nadi reading", "नाड़ी रीडिंग"), L$d("Traditional Nadi readers search for and read the leaf; Pt. Rajneesh Sharma interprets it alongside your birth chart (Vedic/KP) and suggests remedies. A leaf is not found for every person.", "पट्टा पारंपरिक नाड़ी रीडर खोजते और पढ़ते हैं; पं. रजनीश शर्मा कुंडली के साथ वैदिक/केपी विश्लेषण और उपाय बताते हैं। हर व्यक्ति का पट्टा मिलना ज़रूरी नहीं।")],
+      [L$d("Booking and payment", "बुकिंग और भुगतान"), L$d("India: Razorpay (UPI, card, netbanking). International: PayPal (USD). A booking is confirmed once payment is received.", "भारत: Razorpay (UPI, कार्ड, नेटबैंकिंग)। विदेश: PayPal (USD)। भुगतान के बाद बुकिंग कन्फ़र्म होती है।")],
+      [L$d("Testimonials", "प्रशंसापत्र"), L$d("Client videos and names appear on the website only with their written permission (WhatsApp is fine).", "वेबसाइट पर क्लाइंट का वीडियो/नाम सिर्फ़ उनकी लिखित (WhatsApp भी चलेगा) अनुमति के बाद।")],
+      [L$d("Changes", "बदलाव"), L$d("These terms may be updated from time to time. [Last updated: date]", "ये शर्तें समय-समय पर अपडेट हो सकती हैं। [अंतिम अपडेट: तारीख]")]
     ]
   },
   "refund-policy": {
-    title: L$b("Refund & Cancellation Policy", "रिफंड और कैंसलेशन नीति"),
-    description: L$b("Refund and cancellation terms for consultations, Nadi readings, Vastu reports and yantra orders with Pt. Rajneesh Sharma.", "पं. रजनीश शर्मा के परामर्श, नाड़ी रीडिंग, वास्तु रिपोर्ट और यंत्र ऑर्डर के रिफंड और कैंसलेशन की शर्तें।"),
+    title: L$d("Refund & Cancellation Policy", "रिफंड और कैंसलेशन नीति"),
+    description: L$d("Refund and cancellation terms for consultations, Nadi readings, Vastu reports and yantra orders with Pt. Rajneesh Sharma.", "पं. रजनीश शर्मा के परामर्श, नाड़ी रीडिंग, वास्तु रिपोर्ट और यंत्र ऑर्डर के रिफंड और कैंसलेशन की शर्तें।"),
     sections: [
-      [L$b("Cancelling / rescheduling a consultation", "परामर्श कैंसल / री-शेड्यूल"), L$b("[How many hours in advance, how much refund, rescheduling terms]", "[कितने घंटे पहले कैंसल करने पर कितना रिफंड; री-शेड्यूल की शर्तें]")],
-      [L$b("Nadi — if the leaf is not found", "नाड़ी — पट्टा न मिले तो"), L$b("[Refund policy, agreed with the Nadi readers — e.g. “No leaf, no payment”]", "[रिफंड नीति, नाड़ी रीडर्स से तय करके — जैसे “पट्टा नहीं, भुगतान नहीं”]")],
-      [L$b("Yantra — genuine metal", "यंत्र — असली धातु"), L$b("Pure copper / ashtadhatu, exactly the size stated — or your money back in full.", "शुद्ध तांबा / अष्टधातु, साइज़ जैसा लिखा है वैसा — नहीं तो पूरा पैसा वापस।")],
-      [L$b("Yantra — broken or wrong item", "यंत्र — टूटा या गलत"), L$b("If a yantra arrives broken or wrong, we replace it free. Please send an unboxing video / photo within [__] days.", "टूटा या गलत यंत्र पहुँचे तो मुफ़्त रिप्लेसमेंट। अनबॉक्सिंग वीडियो / फोटो [__] दिन के अंदर भेजें।")],
-      [L$b("How refunds are paid", "रिफंड कैसे मिलेगा"), L$b("To the original payment method (Razorpay / PayPal) within [__] working days.", "उसी भुगतान माध्यम में (Razorpay / PayPal), [__] कार्य-दिवस में।")],
-      [L$b("Other returns", "अन्य रिटर्न"), L$b("[Other conditions]", "[बाकी शर्तें]")]
+      [L$d("Cancelling / rescheduling a consultation", "परामर्श कैंसल / री-शेड्यूल"), L$d("[How many hours in advance, how much refund, rescheduling terms]", "[कितने घंटे पहले कैंसल करने पर कितना रिफंड; री-शेड्यूल की शर्तें]")],
+      [L$d("Nadi — if the leaf is not found", "नाड़ी — पट्टा न मिले तो"), L$d("[Refund policy, agreed with the Nadi readers — e.g. “No leaf, no payment”]", "[रिफंड नीति, नाड़ी रीडर्स से तय करके — जैसे “पट्टा नहीं, भुगतान नहीं”]")],
+      [L$d("Yantra — genuine metal", "यंत्र — असली धातु"), L$d("Pure copper / ashtadhatu, exactly the size stated — or your money back in full.", "शुद्ध तांबा / अष्टधातु, साइज़ जैसा लिखा है वैसा — नहीं तो पूरा पैसा वापस।")],
+      [L$d("Yantra — broken or wrong item", "यंत्र — टूटा या गलत"), L$d("If a yantra arrives broken or wrong, we replace it free. Please send an unboxing video / photo within [__] days.", "टूटा या गलत यंत्र पहुँचे तो मुफ़्त रिप्लेसमेंट। अनबॉक्सिंग वीडियो / फोटो [__] दिन के अंदर भेजें।")],
+      [L$d("How refunds are paid", "रिफंड कैसे मिलेगा"), L$d("To the original payment method (Razorpay / PayPal) within [__] working days.", "उसी भुगतान माध्यम में (Razorpay / PayPal), [__] कार्य-दिवस में।")],
+      [L$d("Other returns", "अन्य रिटर्न"), L$d("[Other conditions]", "[बाकी शर्तें]")]
     ]
   },
   "shipping-policy": {
-    title: L$b("Shipping Policy", "शिपिंग नीति"),
-    description: L$b("How energized yantras are packed and shipped from Jaipur across India and worldwide, and who pays customs duty abroad.", "प्राण-प्रतिष्ठित यंत्र जयपुर से पूरे भारत और दुनिया भर में कैसे पैक और भेजे जाते हैं, और विदेश में कस्टम ड्यूटी कौन देता है।"),
+    title: L$d("Shipping Policy", "शिपिंग नीति"),
+    description: L$d("How energized yantras are packed and shipped from Jaipur across India and worldwide, and who pays customs duty abroad.", "प्राण-प्रतिष्ठित यंत्र जयपुर से पूरे भारत और दुनिया भर में कैसे पैक और भेजे जाते हैं, और विदेश में कस्टम ड्यूटी कौन देता है।"),
     sections: [
-      [L$b("Dispatch", "डिस्पैच"), L$b("Each yantra is dispatched within [__] days after its pran-pratishtha.", "प्राण-प्रतिष्ठा के बाद यंत्र [__] दिन में डिस्पैच होता है।")],
-      [L$b("India", "भारत"), L$b("Shipped via Shiprocket (multiple couriers). Delivery: [__] days. Cash on delivery: [yes/no].", "Shiprocket से कई कूरियर। डिलीवरी: [__] दिन। कैश ऑन डिलीवरी: [हाँ/नहीं]।")],
-      [L$b("International", "विदेश"), L$b("India Post / DHL / FedEx. Delivery: [__] days. Customs duty is paid by the buyer.", "India Post / DHL / FedEx। डिलीवरी: [__] दिन। कस्टम ड्यूटी खरीदार देगा।")],
-      [L$b("Free shipping", "फ़्री शिपिंग"), L$b("Free shipping in India on orders above [₹___].", "[₹___] से ऊपर के ऑर्डर पर भारत में फ़्री शिपिंग।")],
-      [L$b("Tracking", "ट्रैकिंग"), L$b("You receive a tracking link on WhatsApp and email as soon as your order is dispatched.", "डिस्पैच होते ही ट्रैकिंग लिंक WhatsApp और ईमेल पर।")],
-      [L$b("In the box", "बॉक्स में"), L$b("Yantra, installation guide (PDF), mantra card, certificate.", "यंत्र, स्थापना विधि PDF, मंत्र कार्ड, सर्टिफ़िकेट।")]
+      [L$d("Dispatch", "डिस्पैच"), L$d("Each yantra is dispatched within [__] days after its pran-pratishtha.", "प्राण-प्रतिष्ठा के बाद यंत्र [__] दिन में डिस्पैच होता है।")],
+      [L$d("India", "भारत"), L$d("Shipped via Shiprocket (multiple couriers). Delivery: [__] days. Cash on delivery: [yes/no].", "Shiprocket से कई कूरियर। डिलीवरी: [__] दिन। कैश ऑन डिलीवरी: [हाँ/नहीं]।")],
+      [L$d("International", "विदेश"), L$d("India Post / DHL / FedEx. Delivery: [__] days. Customs duty is paid by the buyer.", "India Post / DHL / FedEx। डिलीवरी: [__] दिन। कस्टम ड्यूटी खरीदार देगा।")],
+      [L$d("Free shipping", "फ़्री शिपिंग"), L$d("Free shipping in India on orders above [₹___].", "[₹___] से ऊपर के ऑर्डर पर भारत में फ़्री शिपिंग।")],
+      [L$d("Tracking", "ट्रैकिंग"), L$d("You receive a tracking link on WhatsApp and email as soon as your order is dispatched.", "डिस्पैच होते ही ट्रैकिंग लिंक WhatsApp और ईमेल पर।")],
+      [L$d("In the box", "बॉक्स में"), L$d("Yantra, installation guide (PDF), mantra card, certificate.", "यंत्र, स्थापना विधि PDF, मंत्र कार्ड, सर्टिफ़िकेट।")]
     ]
   }
 };
@@ -51272,75 +51273,75 @@ function Gallery() {
     }
   );
 }
-const L$a = (en, hi) => ({ en, hi });
+const L$c = (en, hi) => ({ en, hi });
 const COUNTRY_GUIDES = {
   usa: {
-    when: L$a("On the West Coast the first slots fall around 8:30–11:30 pm, which suits a Friday or Saturday evening. On the East Coast the last slots of the Indian day fall at about 6:30–7:30 am, before work.", "वेस्ट कोस्ट पर पहले स्लॉट रात लगभग 8:30–11:30 बजे पड़ते हैं — शुक्रवार या शनिवार की शाम ठीक रहती है। ईस्ट कोस्ट पर भारत के दिन के आख़िरी स्लॉट सुबह लगभग 6:30–7:30 बजे, काम से पहले पड़ते हैं।"),
-    prep: L$a("Ink pads are sold at any pharmacy or office store. Keep your parents’ and spouse’s names handy, because the reader confirms the leaf with them, and invite family in India to join the same video call.", "इंक पैड किसी भी फ़ार्मेसी या ऑफिस स्टोर पर मिल जाता है। माता-पिता और जीवनसाथी के नाम पास रखें, क्योंकि रीडर इन्हीं से पट्टे की पुष्टि करते हैं, और भारत में परिवार को उसी वीडियो कॉल में जोड़ लें।"),
-    remedies: L$a("Most remedies — mantra, fasting, charity — can be done at home. Temple visits suggested in the Shanti kandam can usually be done at a Hindu temple in your city; a pooja in India can be arranged when you visit.", "ज़्यादातर उपाय — मंत्र, व्रत, दान — घर पर हो जाते हैं। शांति कांडम में बताए मंदिर दर्शन आमतौर पर आपके शहर के किसी हिंदू मंदिर में हो सकते हैं; भारत आने पर पूजा करवाई जा सकती है।")
+    when: L$c("On the West Coast the first slots fall around 8:30–11:30 pm, which suits a Friday or Saturday evening. On the East Coast the last slots of the Indian day fall at about 6:30–7:30 am, before work.", "वेस्ट कोस्ट पर पहले स्लॉट रात लगभग 8:30–11:30 बजे पड़ते हैं — शुक्रवार या शनिवार की शाम ठीक रहती है। ईस्ट कोस्ट पर भारत के दिन के आख़िरी स्लॉट सुबह लगभग 6:30–7:30 बजे, काम से पहले पड़ते हैं।"),
+    prep: L$c("Ink pads are sold at any pharmacy or office store. Keep your parents’ and spouse’s names handy, because the reader confirms the leaf with them, and invite family in India to join the same video call.", "इंक पैड किसी भी फ़ार्मेसी या ऑफिस स्टोर पर मिल जाता है। माता-पिता और जीवनसाथी के नाम पास रखें, क्योंकि रीडर इन्हीं से पट्टे की पुष्टि करते हैं, और भारत में परिवार को उसी वीडियो कॉल में जोड़ लें।"),
+    remedies: L$c("Most remedies — mantra, fasting, charity — can be done at home. Temple visits suggested in the Shanti kandam can usually be done at a Hindu temple in your city; a pooja in India can be arranged when you visit.", "ज़्यादातर उपाय — मंत्र, व्रत, दान — घर पर हो जाते हैं। शांति कांडम में बताए मंदिर दर्शन आमतौर पर आपके शहर के किसी हिंदू मंदिर में हो सकते हैं; भारत आने पर पूजा करवाई जा सकती है।")
   },
   uk: {
-    when: L$a("Slots run from early morning to lunchtime in the UK — roughly 4:30 am to 12:30 pm in winter and an hour later in summer. A Saturday morning slot is the easiest for most working clients.", "UK में स्लॉट सुबह से दोपहर तक पड़ते हैं — सर्दियों में लगभग सुबह 4:30 से दोपहर 12:30, गर्मियों में एक घंटा बाद। ज़्यादातर नौकरीपेशा क्लाइंट्स के लिए शनिवार सुबह का स्लॉट सबसे आसान है।"),
-    prep: L$a("Take the thumb print on plain white paper in daylight by a window; a phone photo is enough. If your parents live in India, they can join the call to help answer the reader’s questions.", "खिड़की के पास दिन की रोशनी में सादे सफ़ेद कागज़ पर अंगूठे का निशान लें; फ़ोन की फ़ोटो काफ़ी है। माता-पिता भारत में हों तो वे कॉल में जुड़कर रीडर के सवालों के जवाब में मदद कर सकते हैं।"),
-    remedies: L$a("The UK has many Hindu temples, including large ones in London, Leicester and Birmingham, so temple remedies from the leaf can usually be done close to home.", "UK में कई हिंदू मंदिर हैं, लंदन, लेस्टर और बर्मिंघम में बड़े मंदिरों सहित, इसलिए पट्टे में बताए मंदिर वाले उपाय आमतौर पर घर के पास हो जाते हैं।")
+    when: L$c("Slots run from early morning to lunchtime in the UK — roughly 4:30 am to 12:30 pm in winter and an hour later in summer. A Saturday morning slot is the easiest for most working clients.", "UK में स्लॉट सुबह से दोपहर तक पड़ते हैं — सर्दियों में लगभग सुबह 4:30 से दोपहर 12:30, गर्मियों में एक घंटा बाद। ज़्यादातर नौकरीपेशा क्लाइंट्स के लिए शनिवार सुबह का स्लॉट सबसे आसान है।"),
+    prep: L$c("Take the thumb print on plain white paper in daylight by a window; a phone photo is enough. If your parents live in India, they can join the call to help answer the reader’s questions.", "खिड़की के पास दिन की रोशनी में सादे सफ़ेद कागज़ पर अंगूठे का निशान लें; फ़ोन की फ़ोटो काफ़ी है। माता-पिता भारत में हों तो वे कॉल में जुड़कर रीडर के सवालों के जवाब में मदद कर सकते हैं।"),
+    remedies: L$c("The UK has many Hindu temples, including large ones in London, Leicester and Birmingham, so temple remedies from the leaf can usually be done close to home.", "UK में कई हिंदू मंदिर हैं, लंदन, लेस्टर और बर्मिंघम में बड़े मंदिरों सहित, इसलिए पट्टे में बताए मंदिर वाले उपाय आमतौर पर घर के पास हो जाते हैं।")
   },
   canada: {
-    when: L$a("From Toronto, the last slots of the Indian day fall at about 6:30–7:30 am Eastern time. From Vancouver, the first slots fall in the evening, around 8:30–11:30 pm Pacific time.", "टोरंटो से भारत के दिन के आख़िरी स्लॉट ईस्टर्न समय में सुबह लगभग 6:30–7:30 बजे पड़ते हैं। वैंकूवर से पहले स्लॉट शाम को, पैसिफ़िक समय में लगभग रात 8:30–11:30 बजे पड़ते हैं।"),
-    prep: L$a("Families in the Greater Toronto Area often prefer the reading in Tamil — mention it when you book. Keep the names of parents and siblings ready for the leaf search.", "ग्रेटर टोरंटो क्षेत्र के परिवार अक्सर तमिल में रीडिंग चाहते हैं — बुकिंग के समय बता दें। पट्टे की खोज के लिए माता-पिता और भाई-बहनों के नाम तैयार रखें।"),
-    remedies: L$a("Toronto, Brampton and Vancouver have well-established Hindu and Tamil temples, so remedies that involve a temple visit or abhishekam can usually be done locally.", "टोरंटो, ब्रैम्पटन और वैंकूवर में पुराने हिंदू और तमिल मंदिर हैं, इसलिए मंदिर दर्शन या अभिषेक वाले उपाय आमतौर पर वहीं हो जाते हैं।")
+    when: L$c("From Toronto, the last slots of the Indian day fall at about 6:30–7:30 am Eastern time. From Vancouver, the first slots fall in the evening, around 8:30–11:30 pm Pacific time.", "टोरंटो से भारत के दिन के आख़िरी स्लॉट ईस्टर्न समय में सुबह लगभग 6:30–7:30 बजे पड़ते हैं। वैंकूवर से पहले स्लॉट शाम को, पैसिफ़िक समय में लगभग रात 8:30–11:30 बजे पड़ते हैं।"),
+    prep: L$c("Families in the Greater Toronto Area often prefer the reading in Tamil — mention it when you book. Keep the names of parents and siblings ready for the leaf search.", "ग्रेटर टोरंटो क्षेत्र के परिवार अक्सर तमिल में रीडिंग चाहते हैं — बुकिंग के समय बता दें। पट्टे की खोज के लिए माता-पिता और भाई-बहनों के नाम तैयार रखें।"),
+    remedies: L$c("Toronto, Brampton and Vancouver have well-established Hindu and Tamil temples, so remedies that involve a temple visit or abhishekam can usually be done locally.", "टोरंटो, ब्रैम्पटन और वैंकूवर में पुराने हिंदू और तमिल मंदिर हैं, इसलिए मंदिर दर्शन या अभिषेक वाले उपाय आमतौर पर वहीं हो जाते हैं।")
   },
   australia: {
-    when: L$a("Australia is ahead of India, so our slots fall in your afternoon and evening — about 3:30–11:30 pm in Sydney and Melbourne during daylight saving, and 12:30–8:30 pm in Perth. After-work slots are easy to find.", "ऑस्ट्रेलिया भारत से आगे है, इसलिए हमारे स्लॉट आपकी दोपहर और शाम में पड़ते हैं — डेलाइट सेविंग में सिडनी और मेलबर्न में लगभग 3:30–11:30 बजे, और पर्थ में 12:30–8:30 बजे। काम के बाद के स्लॉट आसानी से मिल जाते हैं।"),
-    prep: L$a("Officeworks and Kmart sell ink pads. Upload the thumb photo a few days before your slot so the leaf search can begin in time.", "Officeworks और Kmart पर इंक पैड मिलते हैं। स्लॉट से कुछ दिन पहले अंगूठे की फ़ोटो अपलोड करें, ताकि पट्टे की खोज समय पर शुरू हो सके।"),
-    remedies: L$a("Sydney, Melbourne, Brisbane and Perth all have Hindu temples where remedies from the leaf can be done. Because of biosecurity rules, yantras are sent without flowers, seeds or other organic items.", "सिडनी, मेलबर्न, ब्रिस्बेन और पर्थ — सब जगह हिंदू मंदिर हैं जहाँ पट्टे के उपाय हो सकते हैं। बायोसिक्योरिटी नियमों के कारण यंत्र बिना फूल, बीज या दूसरी जैविक चीज़ों के भेजे जाते हैं।")
+    when: L$c("Australia is ahead of India, so our slots fall in your afternoon and evening — about 3:30–11:30 pm in Sydney and Melbourne during daylight saving, and 12:30–8:30 pm in Perth. After-work slots are easy to find.", "ऑस्ट्रेलिया भारत से आगे है, इसलिए हमारे स्लॉट आपकी दोपहर और शाम में पड़ते हैं — डेलाइट सेविंग में सिडनी और मेलबर्न में लगभग 3:30–11:30 बजे, और पर्थ में 12:30–8:30 बजे। काम के बाद के स्लॉट आसानी से मिल जाते हैं।"),
+    prep: L$c("Officeworks and Kmart sell ink pads. Upload the thumb photo a few days before your slot so the leaf search can begin in time.", "Officeworks और Kmart पर इंक पैड मिलते हैं। स्लॉट से कुछ दिन पहले अंगूठे की फ़ोटो अपलोड करें, ताकि पट्टे की खोज समय पर शुरू हो सके।"),
+    remedies: L$c("Sydney, Melbourne, Brisbane and Perth all have Hindu temples where remedies from the leaf can be done. Because of biosecurity rules, yantras are sent without flowers, seeds or other organic items.", "सिडनी, मेलबर्न, ब्रिस्बेन और पर्थ — सब जगह हिंदू मंदिर हैं जहाँ पट्टे के उपाय हो सकते हैं। बायोसिक्योरिटी नियमों के कारण यंत्र बिना फूल, बीज या दूसरी जैविक चीज़ों के भेजे जाते हैं।")
   },
   singapore: {
-    when: L$a("Singapore is 2½ hours ahead of India, so every slot falls between 12:30 and 8:30 pm — a lunch-hour or early-evening slot fits a working day.", "सिंगापुर भारत से 2½ घंटे आगे है, इसलिए हर स्लॉट दोपहर 12:30 से रात 8:30 के बीच पड़ता है — लंच या शाम का स्लॉट काम के दिन में आसानी से आ जाता है।"),
-    prep: L$a("Many Singapore families know Nadi jothidam well and prefer to hear the leaf in Tamil — say so when you book, and Pandit ji’s analysis follows in English or Hindi.", "सिंगापुर के कई परिवार नाड़ी ज्योतिष को अच्छी तरह जानते हैं और पट्टा तमिल में सुनना चाहते हैं — बुकिंग में बता दें; पंडित जी का विश्लेषण अंग्रेज़ी या हिंदी में होता है।"),
-    remedies: L$a("Temple remedies can be done at Singapore’s long-established Hindu temples, such as those around Serangoon Road in Little India.", "मंदिर वाले उपाय सिंगापुर के पुराने हिंदू मंदिरों में हो सकते हैं, जैसे लिटिल इंडिया में सेरंगून रोड के आसपास के मंदिर।")
+    when: L$c("Singapore is 2½ hours ahead of India, so every slot falls between 12:30 and 8:30 pm — a lunch-hour or early-evening slot fits a working day.", "सिंगापुर भारत से 2½ घंटे आगे है, इसलिए हर स्लॉट दोपहर 12:30 से रात 8:30 के बीच पड़ता है — लंच या शाम का स्लॉट काम के दिन में आसानी से आ जाता है।"),
+    prep: L$c("Many Singapore families know Nadi jothidam well and prefer to hear the leaf in Tamil — say so when you book, and Pandit ji’s analysis follows in English or Hindi.", "सिंगापुर के कई परिवार नाड़ी ज्योतिष को अच्छी तरह जानते हैं और पट्टा तमिल में सुनना चाहते हैं — बुकिंग में बता दें; पंडित जी का विश्लेषण अंग्रेज़ी या हिंदी में होता है।"),
+    remedies: L$c("Temple remedies can be done at Singapore’s long-established Hindu temples, such as those around Serangoon Road in Little India.", "मंदिर वाले उपाय सिंगापुर के पुराने हिंदू मंदिरों में हो सकते हैं, जैसे लिटिल इंडिया में सेरंगून रोड के आसपास के मंदिर।")
   },
   malaysia: {
-    when: L$a("Malaysia is 2½ hours ahead of India, so slots fall between 12:30 and 8:30 pm Malaysian time — easy to fit after office hours on a weekday.", "मलेशिया भारत से 2½ घंटे आगे है, इसलिए स्लॉट मलेशिया के समय से दोपहर 12:30 से रात 8:30 के बीच पड़ते हैं — काम के दिन ऑफिस के बाद आसानी से।"),
-    prep: L$a("Most Malaysian clients take the reading in Tamil. Keep the names of your parents and siblings ready; the reader confirms the leaf with them before reading the kandams.", "मलेशिया के ज़्यादातर क्लाइंट रीडिंग तमिल में लेते हैं। माता-पिता और भाई-बहनों के नाम तैयार रखें; कांडम पढ़ने से पहले रीडर इन्हीं से पट्टे की पुष्टि करते हैं।"),
-    remedies: L$a("With temples in every Indian neighbourhood — and Murugan worship at places like Batu Caves — temple remedies from the Shanti kandam are easy to carry out in Malaysia.", "हर भारतीय इलाक़े में मंदिर हैं — और बातू गुफ़ाओं जैसी जगहों पर मुरुगन पूजा — इसलिए शांति कांडम के मंदिर वाले उपाय मलेशिया में आसानी से हो जाते हैं।")
+    when: L$c("Malaysia is 2½ hours ahead of India, so slots fall between 12:30 and 8:30 pm Malaysian time — easy to fit after office hours on a weekday.", "मलेशिया भारत से 2½ घंटे आगे है, इसलिए स्लॉट मलेशिया के समय से दोपहर 12:30 से रात 8:30 के बीच पड़ते हैं — काम के दिन ऑफिस के बाद आसानी से।"),
+    prep: L$c("Most Malaysian clients take the reading in Tamil. Keep the names of your parents and siblings ready; the reader confirms the leaf with them before reading the kandams.", "मलेशिया के ज़्यादातर क्लाइंट रीडिंग तमिल में लेते हैं। माता-पिता और भाई-बहनों के नाम तैयार रखें; कांडम पढ़ने से पहले रीडर इन्हीं से पट्टे की पुष्टि करते हैं।"),
+    remedies: L$c("With temples in every Indian neighbourhood — and Murugan worship at places like Batu Caves — temple remedies from the Shanti kandam are easy to carry out in Malaysia.", "हर भारतीय इलाक़े में मंदिर हैं — और बातू गुफ़ाओं जैसी जगहों पर मुरुगन पूजा — इसलिए शांति कांडम के मंदिर वाले उपाय मलेशिया में आसानी से हो जाते हैं।")
   },
   uae: {
-    when: L$a("The UAE is 1½ hours behind India, so slots run from 8:30 am to 4:30 pm in Dubai and Abu Dhabi — a weekend morning slot is the most relaxed.", "UAE भारत से 1½ घंटे पीछे है, इसलिए दुबई और अबू धाबी में स्लॉट सुबह 8:30 से शाम 4:30 तक हैं — वीकेंड की सुबह का स्लॉट सबसे आराम का है।"),
-    prep: L$a("The call runs on Zoom, which works in the UAE. Many Gulf clients also book an office visit in Jaipur during their trip home — upload the thumb print before you travel.", "कॉल Zoom पर होती है, जो UAE में चलता है। खाड़ी के कई क्लाइंट घर आने पर जयपुर ऑफिस विज़िट भी बुक करते हैं — यात्रा से पहले अंगूठे का निशान अपलोड कर दें।"),
-    remedies: L$a("With Hindu temples now open in Dubai and Abu Dhabi, remedies that involve a temple visit can be done locally; mantra and charity remedies can be done anywhere.", "अब दुबई और अबू धाबी में हिंदू मंदिर खुल गए हैं, इसलिए मंदिर दर्शन वाले उपाय वहीं हो सकते हैं; मंत्र और दान वाले उपाय कहीं भी हो जाते हैं।")
+    when: L$c("The UAE is 1½ hours behind India, so slots run from 8:30 am to 4:30 pm in Dubai and Abu Dhabi — a weekend morning slot is the most relaxed.", "UAE भारत से 1½ घंटे पीछे है, इसलिए दुबई और अबू धाबी में स्लॉट सुबह 8:30 से शाम 4:30 तक हैं — वीकेंड की सुबह का स्लॉट सबसे आराम का है।"),
+    prep: L$c("The call runs on Zoom, which works in the UAE. Many Gulf clients also book an office visit in Jaipur during their trip home — upload the thumb print before you travel.", "कॉल Zoom पर होती है, जो UAE में चलता है। खाड़ी के कई क्लाइंट घर आने पर जयपुर ऑफिस विज़िट भी बुक करते हैं — यात्रा से पहले अंगूठे का निशान अपलोड कर दें।"),
+    remedies: L$c("With Hindu temples now open in Dubai and Abu Dhabi, remedies that involve a temple visit can be done locally; mantra and charity remedies can be done anywhere.", "अब दुबई और अबू धाबी में हिंदू मंदिर खुल गए हैं, इसलिए मंदिर दर्शन वाले उपाय वहीं हो सकते हैं; मंत्र और दान वाले उपाय कहीं भी हो जाते हैं।")
   },
   "new-zealand": {
-    when: L$a("New Zealand is far ahead of India: the first slots of the Indian morning fall around 5:30–7:30 pm in Auckland during summer time, so book an early slot for an evening call.", "न्यूज़ीलैंड भारत से काफ़ी आगे है: गर्मियों के समय में भारत की सुबह के पहले स्लॉट ऑकलैंड में शाम लगभग 5:30–7:30 बजे पड़ते हैं, इसलिए शाम की कॉल के लिए सुबह का स्लॉट बुक करें।"),
-    prep: L$a("Fiji Indian and South Indian families often have relatives in India or Fiji who can join the call — useful when the reader asks about parents and grandparents.", "फ़िजी-भारतीय और दक्षिण भारतीय परिवारों के रिश्तेदार अक्सर भारत या फ़िजी में होते हैं जो कॉल में जुड़ सकते हैं — यह तब काम आता है जब रीडर माता-पिता और दादा-दादी के बारे में पूछते हैं।"),
-    remedies: L$a("Auckland and Wellington have Hindu temples for temple remedies. New Zealand’s biosecurity rules are strict, so yantras are sent as metal and printed material only.", "ऑकलैंड और वेलिंगटन में मंदिर वाले उपायों के लिए हिंदू मंदिर हैं। न्यूज़ीलैंड के बायोसिक्योरिटी नियम सख़्त हैं, इसलिए यंत्र सिर्फ़ धातु और छपी सामग्री के रूप में भेजे जाते हैं।")
+    when: L$c("New Zealand is far ahead of India: the first slots of the Indian morning fall around 5:30–7:30 pm in Auckland during summer time, so book an early slot for an evening call.", "न्यूज़ीलैंड भारत से काफ़ी आगे है: गर्मियों के समय में भारत की सुबह के पहले स्लॉट ऑकलैंड में शाम लगभग 5:30–7:30 बजे पड़ते हैं, इसलिए शाम की कॉल के लिए सुबह का स्लॉट बुक करें।"),
+    prep: L$c("Fiji Indian and South Indian families often have relatives in India or Fiji who can join the call — useful when the reader asks about parents and grandparents.", "फ़िजी-भारतीय और दक्षिण भारतीय परिवारों के रिश्तेदार अक्सर भारत या फ़िजी में होते हैं जो कॉल में जुड़ सकते हैं — यह तब काम आता है जब रीडर माता-पिता और दादा-दादी के बारे में पूछते हैं।"),
+    remedies: L$c("Auckland and Wellington have Hindu temples for temple remedies. New Zealand’s biosecurity rules are strict, so yantras are sent as metal and printed material only.", "ऑकलैंड और वेलिंगटन में मंदिर वाले उपायों के लिए हिंदू मंदिर हैं। न्यूज़ीलैंड के बायोसिक्योरिटी नियम सख़्त हैं, इसलिए यंत्र सिर्फ़ धातु और छपी सामग्री के रूप में भेजे जाते हैं।")
   },
   qatar: {
-    when: L$a("Qatar is 2½ hours behind India, so slots run from 7:30 am to 3:30 pm in Doha. With the weekend on Friday and Saturday, a Friday or Saturday morning slot suits most families.", "क़तर भारत से 2½ घंटे पीछे है, इसलिए दोहा में स्लॉट सुबह 7:30 से दोपहर 3:30 तक हैं। वीकेंड शुक्रवार-शनिवार होने से ज़्यादातर परिवारों को शुक्रवार या शनिवार सुबह का स्लॉट ठीक रहता है।"),
-    prep: L$a("Use Zoom for the call. Many Doha clients are from Kerala and Tamil Nadu and prefer the leaf read in Tamil or with Malayalam-speaking family on the call — mention it when you book.", "कॉल के लिए Zoom इस्तेमाल करें। दोहा के कई क्लाइंट केरल और तमिलनाडु से हैं और पट्टा तमिल में सुनना या मलयालम बोलने वाले परिवार को कॉल में रखना पसंद करते हैं — बुकिंग में बता दें।"),
-    remedies: L$a("Remedies are chosen so they can be done privately at home in Qatar — mantra, fasting and charity — and any temple pooja can be done on your next visit to India.", "उपाय ऐसे चुने जाते हैं जो क़तर में घर पर निजी तौर पर हो सकें — मंत्र, व्रत और दान — और मंदिर की कोई पूजा अगली भारत यात्रा में करवाई जा सकती है।")
+    when: L$c("Qatar is 2½ hours behind India, so slots run from 7:30 am to 3:30 pm in Doha. With the weekend on Friday and Saturday, a Friday or Saturday morning slot suits most families.", "क़तर भारत से 2½ घंटे पीछे है, इसलिए दोहा में स्लॉट सुबह 7:30 से दोपहर 3:30 तक हैं। वीकेंड शुक्रवार-शनिवार होने से ज़्यादातर परिवारों को शुक्रवार या शनिवार सुबह का स्लॉट ठीक रहता है।"),
+    prep: L$c("Use Zoom for the call. Many Doha clients are from Kerala and Tamil Nadu and prefer the leaf read in Tamil or with Malayalam-speaking family on the call — mention it when you book.", "कॉल के लिए Zoom इस्तेमाल करें। दोहा के कई क्लाइंट केरल और तमिलनाडु से हैं और पट्टा तमिल में सुनना या मलयालम बोलने वाले परिवार को कॉल में रखना पसंद करते हैं — बुकिंग में बता दें।"),
+    remedies: L$c("Remedies are chosen so they can be done privately at home in Qatar — mantra, fasting and charity — and any temple pooja can be done on your next visit to India.", "उपाय ऐसे चुने जाते हैं जो क़तर में घर पर निजी तौर पर हो सकें — मंत्र, व्रत और दान — और मंदिर की कोई पूजा अगली भारत यात्रा में करवाई जा सकती है।")
   },
   kuwait: {
-    when: L$a("Kuwait is 2½ hours behind India, so slots run from 7:30 am to 3:30 pm. A Friday or Saturday morning slot fits the Kuwaiti weekend.", "कुवैत भारत से 2½ घंटे पीछे है, इसलिए स्लॉट सुबह 7:30 से दोपहर 3:30 तक हैं। कुवैत के वीकेंड में शुक्रवार या शनिवार सुबह का स्लॉट ठीक रहता है।"),
-    prep: L$a("Use Zoom for the call and a quiet room. Keep your passport-style details handy — full name, parents’ names and place of birth — as the reader matches them against the leaf.", "कॉल के लिए Zoom और एक शांत कमरा रखें। पूरा नाम, माता-पिता के नाम और जन्मस्थान जैसी जानकारी पास रखें, क्योंकि रीडर इन्हें पट्टे से मिलाते हैं।"),
-    remedies: L$a("Remedies are kept to what can be done at home in Kuwait — mantra, fasting, charity and a yantra in the prayer corner — with any temple pooja left for your trip to India.", "उपाय वही रखे जाते हैं जो कुवैत में घर पर हो सकें — मंत्र, व्रत, दान और पूजा के कोने में यंत्र — मंदिर की पूजा भारत यात्रा के लिए रखी जाती है।")
+    when: L$c("Kuwait is 2½ hours behind India, so slots run from 7:30 am to 3:30 pm. A Friday or Saturday morning slot fits the Kuwaiti weekend.", "कुवैत भारत से 2½ घंटे पीछे है, इसलिए स्लॉट सुबह 7:30 से दोपहर 3:30 तक हैं। कुवैत के वीकेंड में शुक्रवार या शनिवार सुबह का स्लॉट ठीक रहता है।"),
+    prep: L$c("Use Zoom for the call and a quiet room. Keep your passport-style details handy — full name, parents’ names and place of birth — as the reader matches them against the leaf.", "कॉल के लिए Zoom और एक शांत कमरा रखें। पूरा नाम, माता-पिता के नाम और जन्मस्थान जैसी जानकारी पास रखें, क्योंकि रीडर इन्हें पट्टे से मिलाते हैं।"),
+    remedies: L$c("Remedies are kept to what can be done at home in Kuwait — mantra, fasting, charity and a yantra in the prayer corner — with any temple pooja left for your trip to India.", "उपाय वही रखे जाते हैं जो कुवैत में घर पर हो सकें — मंत्र, व्रत, दान और पूजा के कोने में यंत्र — मंदिर की पूजा भारत यात्रा के लिए रखी जाती है।")
   },
   oman: {
-    when: L$a("Oman is just 1½ hours behind India, so slots run from 8:30 am to 4:30 pm in Muscat — a weekend morning or a weekday afternoon both work.", "ओमान भारत से सिर्फ़ 1½ घंटे पीछे है, इसलिए मस्कट में स्लॉट सुबह 8:30 से शाम 4:30 तक हैं — वीकेंड की सुबह या काम के दिन की दोपहर, दोनों ठीक हैं।"),
-    prep: L$a("Use Zoom for the call. If you are travelling home soon, book an office visit in Jaipur instead and upload the thumb print in advance.", "कॉल के लिए Zoom इस्तेमाल करें। जल्द घर आ रहे हों, तो जयपुर ऑफिस विज़िट बुक करें और अंगूठे का निशान पहले से अपलोड कर दें।"),
-    remedies: L$a("Muscat has long-standing Hindu temples serving the Indian community, so temple remedies can often be done locally, alongside mantra and charity at home.", "मस्कट में भारतीय समुदाय के लिए पुराने हिंदू मंदिर हैं, इसलिए मंदिर वाले उपाय अक्सर वहीं हो जाते हैं, साथ में घर पर मंत्र और दान।")
+    when: L$c("Oman is just 1½ hours behind India, so slots run from 8:30 am to 4:30 pm in Muscat — a weekend morning or a weekday afternoon both work.", "ओमान भारत से सिर्फ़ 1½ घंटे पीछे है, इसलिए मस्कट में स्लॉट सुबह 8:30 से शाम 4:30 तक हैं — वीकेंड की सुबह या काम के दिन की दोपहर, दोनों ठीक हैं।"),
+    prep: L$c("Use Zoom for the call. If you are travelling home soon, book an office visit in Jaipur instead and upload the thumb print in advance.", "कॉल के लिए Zoom इस्तेमाल करें। जल्द घर आ रहे हों, तो जयपुर ऑफिस विज़िट बुक करें और अंगूठे का निशान पहले से अपलोड कर दें।"),
+    remedies: L$c("Muscat has long-standing Hindu temples serving the Indian community, so temple remedies can often be done locally, alongside mantra and charity at home.", "मस्कट में भारतीय समुदाय के लिए पुराने हिंदू मंदिर हैं, इसलिए मंदिर वाले उपाय अक्सर वहीं हो जाते हैं, साथ में घर पर मंत्र और दान।")
   },
   germany: {
-    when: L$a("Germany is 3½–4½ hours behind India, so slots run from early morning to early afternoon. The 13:00–18:00 India-time slots — 8:30 am to 1:30 pm in winter — are the most comfortable.", "जर्मनी भारत से 3½–4½ घंटे पीछे है, इसलिए स्लॉट सुबह से दोपहर तक पड़ते हैं। भारत के समय से 13:00–18:00 के स्लॉट — सर्दियों में सुबह 8:30 से दोपहर 1:30 — सबसे आरामदायक हैं।"),
-    prep: L$a("A stamp pad from any stationery shop or drugstore works for the thumb print. The reading is translated into English or Hindi; Tamil-speaking families can hear it in Tamil.", "अंगूठे के निशान के लिए किसी भी स्टेशनरी या ड्रगस्टोर का स्टैम्प पैड चल जाता है। रीडिंग अंग्रेज़ी या हिंदी में अनुवाद होती है; तमिल बोलने वाले परिवार तमिल में सुन सकते हैं।"),
-    remedies: L$a("Germany has Tamil Hindu temples, including well-known ones in North Rhine-Westphalia, so temple remedies from the leaf can be done there. Yantras pay EU import VAT on arrival.", "जर्मनी में तमिल हिंदू मंदिर हैं, नॉर्थ राइन-वेस्टफ़ेलिया के जाने-माने मंदिरों सहित, इसलिए पट्टे के मंदिर वाले उपाय वहाँ हो सकते हैं। यंत्र पर पहुँचने पर EU इम्पोर्ट VAT लगता है।")
+    when: L$c("Germany is 3½–4½ hours behind India, so slots run from early morning to early afternoon. The 13:00–18:00 India-time slots — 8:30 am to 1:30 pm in winter — are the most comfortable.", "जर्मनी भारत से 3½–4½ घंटे पीछे है, इसलिए स्लॉट सुबह से दोपहर तक पड़ते हैं। भारत के समय से 13:00–18:00 के स्लॉट — सर्दियों में सुबह 8:30 से दोपहर 1:30 — सबसे आरामदायक हैं।"),
+    prep: L$c("A stamp pad from any stationery shop or drugstore works for the thumb print. The reading is translated into English or Hindi; Tamil-speaking families can hear it in Tamil.", "अंगूठे के निशान के लिए किसी भी स्टेशनरी या ड्रगस्टोर का स्टैम्प पैड चल जाता है। रीडिंग अंग्रेज़ी या हिंदी में अनुवाद होती है; तमिल बोलने वाले परिवार तमिल में सुन सकते हैं।"),
+    remedies: L$c("Germany has Tamil Hindu temples, including well-known ones in North Rhine-Westphalia, so temple remedies from the leaf can be done there. Yantras pay EU import VAT on arrival.", "जर्मनी में तमिल हिंदू मंदिर हैं, नॉर्थ राइन-वेस्टफ़ेलिया के जाने-माने मंदिरों सहित, इसलिए पट्टे के मंदिर वाले उपाय वहाँ हो सकते हैं। यंत्र पर पहुँचने पर EU इम्पोर्ट VAT लगता है।")
   },
   mauritius: {
-    when: L$a("Mauritius is 1½ hours behind India, so every slot falls between 8:30 am and 4:30 pm — easy to book on any day.", "मॉरीशस भारत से 1½ घंटे पीछे है, इसलिए हर स्लॉट सुबह 8:30 से शाम 4:30 के बीच पड़ता है — किसी भी दिन आसानी से बुक हो जाता है।"),
-    prep: L$a("Tamil families often prefer the leaf in Tamil, and Bhojpuri- and Hindi-speaking families can hear the translation in Hindi. Keep the names of parents and grandparents ready.", "तमिल परिवार अक्सर पट्टा तमिल में सुनना पसंद करते हैं, और भोजपुरी व हिंदी बोलने वाले परिवार अनुवाद हिंदी में सुन सकते हैं। माता-पिता और दादा-दादी के नाम तैयार रखें।"),
-    remedies: L$a("With temples and kovils across the island and pilgrimages such as Grand Bassin (Ganga Talao) for Mahashivratri, temple and Shiva remedies from the leaf fit naturally into life in Mauritius.", "पूरे द्वीप में मंदिर और कोविल हैं, और महाशिवरात्रि पर ग्रैंड बेसिन (गंगा तालाब) जैसी तीर्थयात्राएँ होती हैं — इसलिए पट्टे के मंदिर और शिव उपाय मॉरीशस के जीवन में स्वाभाविक रूप से हो जाते हैं।")
+    when: L$c("Mauritius is 1½ hours behind India, so every slot falls between 8:30 am and 4:30 pm — easy to book on any day.", "मॉरीशस भारत से 1½ घंटे पीछे है, इसलिए हर स्लॉट सुबह 8:30 से शाम 4:30 के बीच पड़ता है — किसी भी दिन आसानी से बुक हो जाता है।"),
+    prep: L$c("Tamil families often prefer the leaf in Tamil, and Bhojpuri- and Hindi-speaking families can hear the translation in Hindi. Keep the names of parents and grandparents ready.", "तमिल परिवार अक्सर पट्टा तमिल में सुनना पसंद करते हैं, और भोजपुरी व हिंदी बोलने वाले परिवार अनुवाद हिंदी में सुन सकते हैं। माता-पिता और दादा-दादी के नाम तैयार रखें।"),
+    remedies: L$c("With temples and kovils across the island and pilgrimages such as Grand Bassin (Ganga Talao) for Mahashivratri, temple and Shiva remedies from the leaf fit naturally into life in Mauritius.", "पूरे द्वीप में मंदिर और कोविल हैं, और महाशिवरात्रि पर ग्रैंड बेसिन (गंगा तालाब) जैसी तीर्थयात्राएँ होती हैं — इसलिए पट्टे के मंदिर और शिव उपाय मॉरीशस के जीवन में स्वाभाविक रूप से हो जाते हैं।")
   }
 };
-const L$9 = (en, hi) => ({ en, hi });
+const L$b = (en, hi) => ({ en, hi });
 const BOOK = "/book?service=nadi-general-2-kandam";
 function istToday() {
   return new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
@@ -51392,7 +51393,7 @@ function CountryPage() {
   }, [c == null ? void 0 : c.order]);
   if (data === null) return /* @__PURE__ */ jsxRuntimeExports.jsx(NotFound, {});
   if (data === void 0) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$9("Nadi Astrology", "नाड़ी ज्योतिष"), seed: 39, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", style: { minHeight: "60vh" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(PageShell, { title: L$b("Nadi Astrology", "नाड़ी ज्योतिष"), seed: 39, children: /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", style: { minHeight: "60vh" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
       "— ",
       t("NADI ASTROLOGY · WORLDWIDE", "नाड़ी ज्योतिष · दुनिया भर में")
     ] }) }) }) });
@@ -51408,12 +51409,12 @@ function CountryPage() {
     provider: { "@type": "Person", name: "Pt. Rajneesh Sharma", address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" } },
     availableChannel: { "@type": "ServiceChannel", serviceUrl: typeof window !== "undefined" ? window.location.href : void 0, availableLanguage: ["English", "Hindi", "Tamil"] }
   } : null;
-  const title = c ? L$9(c.seoTitle || `Nadi Astrology in ${c.inName || c.name} — Online Palm Leaf Reading`, `${c.nameHi || c.name} में नाड़ी ज्योतिष — ऑनलाइन ताड़-पत्र रीडिंग`) : L$9("Nadi Astrology", "नाड़ी ज्योतिष");
-  const description = c ? L$9(c.metaDescription || ((_b = (_a = c.intro) == null ? void 0 : _a.en) == null ? void 0 : _b.slice(0, 160)), ((_d = (_c = c.intro) == null ? void 0 : _c.hi) == null ? void 0 : _d.slice(0, 160)) || null) : void 0;
-  const cta = { to: BOOK, label: L$9("Book Nadi Reading", "नाड़ी रीडिंग बुक करें") };
+  const title = c ? L$b(c.seoTitle || `Nadi Astrology in ${c.inName || c.name} — Online Palm Leaf Reading`, `${c.nameHi || c.name} में नाड़ी ज्योतिष — ऑनलाइन ताड़-पत्र रीडिंग`) : L$b("Nadi Astrology", "नाड़ी ज्योतिष");
+  const description = c ? L$b(c.metaDescription || ((_b = (_a = c.intro) == null ? void 0 : _a.en) == null ? void 0 : _b.slice(0, 160)), ((_d = (_c = c.intro) == null ? void 0 : _c.hi) == null ? void 0 : _d.slice(0, 160)) || null) : void 0;
+  const cta = { to: BOOK, label: L$b("Book Nadi Reading", "नाड़ी रीडिंग बुक करें") };
   const generalFaq = [
-    [L$9("How do I send my thumb impression from abroad?", "विदेश से अंगूठे का निशान कैसे भेजें?"), L$9("Press your thumb on an ink pad (or use a little lipstick), press it on white paper, and upload a clear photo while booking. Men send the right thumb, women the left.", "अंगूठे को इंक पैड (या थोड़ी लिपस्टिक) पर लगाकर सफ़ेद कागज़ पर छापें, और बुकिंग के समय उसकी साफ़ फोटो अपलोड करें। पुरुष दायाँ अंगूठा, महिलाएँ बायाँ।")],
-    [L$9("What if my leaf is not found?", "अगर मेरा पट्टा न मिले तो?"), L$9("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")]
+    [L$b("How do I send my thumb impression from abroad?", "विदेश से अंगूठे का निशान कैसे भेजें?"), L$b("Press your thumb on an ink pad (or use a little lipstick), press it on white paper, and upload a clear photo while booking. Men send the right thumb, women the left.", "अंगूठे को इंक पैड (या थोड़ी लिपस्टिक) पर लगाकर सफ़ेद कागज़ पर छापें, और बुकिंग के समय उसकी साफ़ फोटो अपलोड करें। पुरुष दायाँ अंगूठा, महिलाएँ बायाँ।")],
+    [L$b("What if my leaf is not found?", "अगर मेरा पट्टा न मिले तो?"), L$b("Not everyone has a leaf. Please ask on WhatsApp about the refund terms before you book.", "हर व्यक्ति का पट्टा होना ज़रूरी नहीं। बुकिंग से पहले WhatsApp पर रिफंड की शर्तें पूछ लें।")]
   ];
   const faqs = c ? [...(c.faqs || []).map((f) => {
     var _a2, _b2, _c2, _d2;
@@ -51422,7 +51423,7 @@ function CountryPage() {
   const shipping = (c == null ? void 0 : c.shippingDays) ? t(`Delivery to ${c.name}: about ${c.shippingDays} working days after dispatch.`, `${c.nameHi || c.name} में डिलीवरी: डिस्पैच के बाद लगभग ${c.shippingDays} कार्य-दिवस।`) : t("Delivery time to your city is confirmed on WhatsApp before dispatch.", "आपके शहर तक डिलीवरी का समय डिस्पैच से पहले WhatsApp पर बताया जाता है।");
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title, description, cta, disclaimer: DISCLAIMER.jyotish, schema, seed: ((c == null ? void 0 : c.order) || 3) * 13, revealKey: c == null ? void 0 : c.slug, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$9("Nadi Astrology", "नाड़ी ज्योतिष"), to: "/nadi-astrology" }, { label: c ? L$9(c.name, c.nameHi || null) : "…" }] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$b("Nadi Astrology", "नाड़ी ज्योतिष"), to: "/nadi-astrology" }, { label: c ? L$b(c.name, c.nameHi || null) : "…" }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-text rise", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow-lg", children: [
@@ -51518,9 +51519,9 @@ function CountryPage() {
       COUNTRY_GUIDES[c.slug] && /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "28px" }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", style: { fontSize: "clamp(28px,3.2vw,42px)" }, children: t(`A practical guide for clients in ${c.inName || c.name}`, `${c.nameHi || c.name} के क्लाइंट्स के लिए ज़रूरी बातें`) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid reveal", style: { "--min": "260px", "--gap": "16px" }, children: [
-          [L$9("Best time to book", "बुक करने का सही समय"), COUNTRY_GUIDES[c.slug].when],
-          [L$9("Getting ready", "तैयारी"), COUNTRY_GUIDES[c.slug].prep],
-          [L$9("Remedies where you live", "वहीं रहते हुए उपाय"), COUNTRY_GUIDES[c.slug].remedies]
+          [L$b("Best time to book", "बुक करने का सही समय"), COUNTRY_GUIDES[c.slug].when],
+          [L$b("Getting ready", "तैयारी"), COUNTRY_GUIDES[c.slug].prep],
+          [L$b("Remedies where you live", "वहीं रहते हुए उपाय"), COUNTRY_GUIDES[c.slug].remedies]
         ].map(([h, d]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: 24, gap: 10 }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t(h) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", children: t(d) })
@@ -51529,10 +51530,10 @@ function CountryPage() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "44px" }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "h2 reveal", children: t(`How it works from ${c.name}`, `${c.nameHi || c.name} से कैसे होता है`) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Steps, { items: [
-          [L$9("Book and upload your thumb", "बुक करें और अंगूठा अपलोड करें"), L$9("Choose a package, pay in USD via PayPal and upload a photo of your thumb impression.", "पैकेज चुनें, PayPal से USD में भुगतान करें और अंगूठे के निशान की फोटो अपलोड करें।")],
-          [L$9("Your leaf is searched for", "पट्टा खोजा जाता है"), L$9("Nadi readers search the leaf bundles. On a short call you answer yes/no to confirm it is yours.", "नाड़ी रीडर पट्टों के गट्ठर में खोजते हैं। छोटी कॉल पर आप हाँ/ना में बताते हैं कि पट्टा आपका है।")],
-          [L$9("The reading, on video", "वीडियो पर रीडिंग"), L$9("The leaf is read with live translation at a time that suits your time zone. You receive the recording.", "आपके टाइम ज़ोन के हिसाब से समय पर, अनुवाद के साथ पट्टा पढ़ा जाता है। रिकॉर्डिंग मिलती है।")],
-          [L$9("Analysis and remedies", "विश्लेषण और उपाय"), L$9("Pt. Rajneesh Sharma studies the leaf with your birth chart (Vedic/KP) and sends a written summary of remedies.", "पं. रजनीश शर्मा पट्टे को कुंडली (वैदिक/केपी) के साथ देखते हैं और उपायों का लिखित सारांश भेजते हैं।")]
+          [L$b("Book and upload your thumb", "बुक करें और अंगूठा अपलोड करें"), L$b("Choose a package, pay in USD via PayPal and upload a photo of your thumb impression.", "पैकेज चुनें, PayPal से USD में भुगतान करें और अंगूठे के निशान की फोटो अपलोड करें।")],
+          [L$b("Your leaf is searched for", "पट्टा खोजा जाता है"), L$b("Nadi readers search the leaf bundles. On a short call you answer yes/no to confirm it is yours.", "नाड़ी रीडर पट्टों के गट्ठर में खोजते हैं। छोटी कॉल पर आप हाँ/ना में बताते हैं कि पट्टा आपका है।")],
+          [L$b("The reading, on video", "वीडियो पर रीडिंग"), L$b("The leaf is read with live translation at a time that suits your time zone. You receive the recording.", "आपके टाइम ज़ोन के हिसाब से समय पर, अनुवाद के साथ पट्टा पढ़ा जाता है। रिकॉर्डिंग मिलती है।")],
+          [L$b("Analysis and remedies", "विश्लेषण और उपाय"), L$b("Pt. Rajneesh Sharma studies the leaf with your birth chart (Vedic/KP) and sends a written summary of remedies.", "पं. रजनीश शर्मा पट्टे को कुंडली (वैदिक/केपी) के साथ देखते हैं और उपायों का लिखित सारांश भेजते हैं।")]
         ] })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "40px" }, children: [
@@ -51541,9 +51542,9 @@ function CountryPage() {
           currency === "USD" ? "" : ` (${t("switch to $ USD in the top bar", "ऊपर $ USD चुनें")})`
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid reveal", style: { "--min": "280px" }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$9("General (Kandam 1)", "सामान्य (कांडम 1)"), price: price(null, null), sub: L$9("International · PayPal", "विदेश · PayPal"), points: [L$9("Leaf search + general reading", "पट्टा खोज + सामान्य रीडिंग"), L$9("Recording", "रिकॉर्डिंग")], to: "/book?service=nadi-general" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$9("RECOMMENDED", "सुझाया गया"), title: L$9("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण"), price: price(null, null), sub: L$9("International · PayPal", "विदेश · PayPal"), points: [L$9("2 kandams of your choice", "आपकी पसंद के 2 कांडम"), L$9("Vedic/KP analysis by Pt. Rajneesh Sharma", "पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण"), L$9("Written summary of remedies", "उपायों का लिखित सारांश")], to: BOOK }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$9("Shanti Kandam (remedies)", "शांति कांडम (उपाय)"), price: price(null, null), sub: L$9("International · PayPal", "विदेश · PayPal"), points: [L$9("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), L$9("Yantra advice", "यंत्र सलाह")], to: "/book?service=nadi-shanti" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$b("General (Kandam 1)", "सामान्य (कांडम 1)"), price: price(null, null), sub: L$b("International · PayPal", "विदेश · PayPal"), points: [L$b("Leaf search + general reading", "पट्टा खोज + सामान्य रीडिंग"), L$b("Recording", "रिकॉर्डिंग")], to: "/book?service=nadi-general" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { featured: true, badge: L$b("RECOMMENDED", "सुझाया गया"), title: L$b("General + 2 Kandams + Analysis", "सामान्य + 2 कांडम + विश्लेषण"), price: price(null, null), sub: L$b("International · PayPal", "विदेश · PayPal"), points: [L$b("2 kandams of your choice", "आपकी पसंद के 2 कांडम"), L$b("Vedic/KP analysis by Pt. Rajneesh Sharma", "पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण"), L$b("Written summary of remedies", "उपायों का लिखित सारांश")], to: BOOK }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(PriceCard, { title: L$b("Shanti Kandam (remedies)", "शांति कांडम (उपाय)"), price: price(null, null), sub: L$b("International · PayPal", "विदेश · PayPal"), points: [L$b("Past karma and traditional remedies", "पूर्व कर्म और पारंपरिक उपाय"), L$b("Yantra advice", "यंत्र सलाह")], to: "/book?service=nadi-shanti" })
         ] })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section row", style: { "--gap": "48px", alignItems: "center" }, children: [
@@ -51579,7 +51580,7 @@ function CountryPage() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid", style: { "--min": "280px" }, children: posts.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsx(PostCard, { p }, p.slug)) })
       ] }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$9(`Nadi astrology in ${c.inName || c.name} — FAQ`, `${c.nameHi || c.name} में नाड़ी ज्योतिष — प्रश्न-उत्तर`), items: faqs }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$b(`Nadi astrology in ${c.inName || c.name} — FAQ`, `${c.nameHi || c.name} में नाड़ी ज्योतिष — प्रश्न-उत्तर`), items: faqs }),
       ((_g = data.others) == null ? void 0 : _g.length) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap z", style: { maxWidth: 860, paddingBottom: "var(--sp-section)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "row", style: { "--gap": "10px 20px", fontSize: 14, color: "var(--muted)" }, children: [
         t("Nadi readings for other countries:", "दूसरे देशों के लिए नाड़ी रीडिंग:"),
         data.others.map((o) => /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/nadi-astrology/${o.slug}`, children: t(o.name, o.nameHi || null) }, o.slug))
@@ -51740,15 +51741,15 @@ const fmtLen = (min, lang = "en") => {
   return lang === "hi" ? `${h} घंटे ${m} मिनट` : `${h} h ${m} min`;
 };
 const MONTH_NAMES = MONTHS$1;
-const L$8 = (en, hi) => ({ en, hi });
+const L$a = (en, hi) => ({ en, hi });
 const CLASSIC = [
-  [L$8("Sunday", "रविवार"), "4:30 – 6:00 PM"],
-  [L$8("Monday", "सोमवार"), "7:30 – 9:00 AM"],
-  [L$8("Tuesday", "मंगलवार"), "3:00 – 4:30 PM"],
-  [L$8("Wednesday", "बुधवार"), "12:00 – 1:30 PM"],
-  [L$8("Thursday", "गुरुवार"), "1:30 – 3:00 PM"],
-  [L$8("Friday", "शुक्रवार"), "10:30 AM – 12:00 PM"],
-  [L$8("Saturday", "शनिवार"), "9:00 – 10:30 AM"]
+  [L$a("Sunday", "रविवार"), "4:30 – 6:00 PM"],
+  [L$a("Monday", "सोमवार"), "7:30 – 9:00 AM"],
+  [L$a("Tuesday", "मंगलवार"), "3:00 – 4:30 PM"],
+  [L$a("Wednesday", "बुधवार"), "12:00 – 1:30 PM"],
+  [L$a("Thursday", "गुरुवार"), "1:30 – 3:00 PM"],
+  [L$a("Friday", "शुक्रवार"), "10:30 AM – 12:00 PM"],
+  [L$a("Saturday", "शनिवार"), "9:00 – 10:30 AM"]
 ];
 function RahuKaal() {
   const t = useT();
@@ -51828,13 +51829,13 @@ function RahuKaal() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     PageShell,
     {
-      title: isJaipur ? L$8("Rahu Kaal Today Jaipur: Rahu Kaal & Choghadiya Timings", "आज का राहु काल जयपुर — राहु काल और चौघड़िया समय") : L$8(`Rahu Kaal Today ${city.name}: Rahu Kaal & Choghadiya Timings`, `आज का राहु काल ${city.nameHi} — राहु काल और चौघड़िया समय`),
-      description: isJaipur ? L$8("Rahu Kaal today in Jaipur with Yamaganda, Gulika Kaal, sunrise, sunset and the day and night Choghadiya — also for Delhi, Mumbai and other cities. Updated daily.", "जयपुर में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त और दिन-रात का चौघड़िया — दिल्ली, मुंबई और दूसरे शहरों के लिए भी। रोज़ अपडेट।") : L$8(`Rahu Kaal today in ${city.name} with Yamaganda, Gulika Kaal, sunrise, sunset, the day and night Choghadiya and a 7-day table — worked out for ${city.name}'s own sunrise. Updated daily.`, `${city.nameHi} में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त, दिन-रात का चौघड़िया और 7 दिन की तालिका — ${city.nameHi} के अपने सूर्योदय से। रोज़ अपडेट।`),
+      title: isJaipur ? L$a("Rahu Kaal Today Jaipur: Rahu Kaal & Choghadiya Timings", "आज का राहु काल जयपुर — राहु काल और चौघड़िया समय") : L$a(`Rahu Kaal Today ${city.name}: Rahu Kaal & Choghadiya Timings`, `आज का राहु काल ${city.nameHi} — राहु काल और चौघड़िया समय`),
+      description: isJaipur ? L$a("Rahu Kaal today in Jaipur with Yamaganda, Gulika Kaal, sunrise, sunset and the day and night Choghadiya — also for Delhi, Mumbai and other cities. Updated daily.", "जयपुर में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त और दिन-रात का चौघड़िया — दिल्ली, मुंबई और दूसरे शहरों के लिए भी। रोज़ अपडेट।") : L$a(`Rahu Kaal today in ${city.name} with Yamaganda, Gulika Kaal, sunrise, sunset, the day and night Choghadiya and a 7-day table — worked out for ${city.name}'s own sunrise. Updated daily.`, `${city.nameHi} में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त, दिन-रात का चौघड़िया और 7 दिन की तालिका — ${city.nameHi} के अपने सूर्योदय से। रोज़ अपडेट।`),
       disclaimer: DISCLAIMER.jyotish,
       seed: 157,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "26px" }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: isJaipur ? [{ label: L$8("Rahu Kaal Today", "आज का राहु काल") }] : [{ label: L$8("Rahu Kaal Today", "आज का राहु काल"), to: "/rahu-kaal-jaipur" }, { label: L$8(city.name, city.nameHi) }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: isJaipur ? [{ label: L$a("Rahu Kaal Today", "आज का राहु काल") }] : [{ label: L$a("Rahu Kaal Today", "आज का राहु काल"), to: "/rahu-kaal-jaipur" }, { label: L$a(city.name, city.nameHi) }] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
             t("Rahu Kaal Today in", "आज का राहु काल —"),
             " ",
@@ -51994,12 +51995,12 @@ function RahuKaal() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "muted", style: { fontVariantNumeric: "tabular-nums" }, children: time })
           ] }, d.en)) })
         ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$8("Rahu Kaal — questions", "राहु काल — प्रश्न-उत्तर"), items: [
-          [L$8("Is Rahu Kaal at the same time every day?", "क्या राहु काल रोज़ एक ही समय पर होता है?"), L$8("No. It depends on the weekday and on that day’s sunrise and sunset in your city, so it shifts a little every day and differs between cities.", "नहीं। यह वार और आपके शहर में उस दिन के सूर्योदय-सूर्यास्त पर निर्भर करता है, इसलिए रोज़ थोड़ा बदलता है और शहरों में अलग होता है।")],
-          [L$8("Can I travel during Rahu Kaal?", "क्या राहु काल में यात्रा कर सकते हैं?"), L$8("Traditionally, starting a journey in Rahu Kaal is avoided. If the timing cannot be changed, many families leave a little before it begins or after it ends, or begin with a short prayer.", "परंपरा से राहु काल में यात्रा शुरू करना टाला जाता है। समय बदल न सके, तो कई परिवार इसके शुरू होने से पहले या ख़त्म होने के बाद निकलते हैं, या एक छोटी प्रार्थना से शुरुआत करते हैं।")],
-          [L$8("What if something important must start in Rahu Kaal?", "अगर कोई ज़रूरी काम राहु काल में ही शुरू करना हो तो?"), L$8("Rahu Kaal is a guide, not a ban. Work already in progress continues normally. For an important new start, a muhurat can be chosen from your own chart — or a KP Prashna can answer a specific “when” question.", "राहु काल मार्गदर्शन है, रोक नहीं। जो काम चल रहा है वह सामान्य रूप से जारी रहता है। किसी ज़रूरी नई शुरुआत के लिए आपकी कुंडली से मुहूर्त चुना जा सकता है — या केपी प्रश्न किसी ख़ास “कब” वाले सवाल का उत्तर दे सकता है।")],
-          [L$8("Which Choghadiya is best?", "कौन-सा चौघड़िया सबसे अच्छा है?"), L$8("Amrit is considered best for all work, Shubh for ceremonies and marriage, Labh for business and study, and Char for travel. Udveg, Kaal and Rog are avoided for new beginnings.", "अमृत हर काम के लिए सबसे अच्छा माना जाता है, शुभ संस्कार और विवाह के लिए, लाभ व्यापार और पढ़ाई के लिए, और चर यात्रा के लिए। उद्वेग, काल और रोग नई शुरुआत के लिए टाले जाते हैं।")],
-          [L$8("Why do other panchangs show a slightly different time?", "दूसरे पंचांग में समय थोड़ा अलग क्यों दिखता है?"), L$8("Panchangs define sunrise slightly differently (the top edge or the centre of the sun) and use exact or rounded city coordinates, so times can differ by a minute or two.", "पंचांग सूर्योदय को थोड़ा अलग तरह से मानते हैं (सूर्य का ऊपरी किनारा या केंद्र) और शहर के सटीक या गोल निर्देशांक लेते हैं, इसलिए समय में एक-दो मिनट का अंतर हो सकता है।")]
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$a("Rahu Kaal — questions", "राहु काल — प्रश्न-उत्तर"), items: [
+          [L$a("Is Rahu Kaal at the same time every day?", "क्या राहु काल रोज़ एक ही समय पर होता है?"), L$a("No. It depends on the weekday and on that day’s sunrise and sunset in your city, so it shifts a little every day and differs between cities.", "नहीं। यह वार और आपके शहर में उस दिन के सूर्योदय-सूर्यास्त पर निर्भर करता है, इसलिए रोज़ थोड़ा बदलता है और शहरों में अलग होता है।")],
+          [L$a("Can I travel during Rahu Kaal?", "क्या राहु काल में यात्रा कर सकते हैं?"), L$a("Traditionally, starting a journey in Rahu Kaal is avoided. If the timing cannot be changed, many families leave a little before it begins or after it ends, or begin with a short prayer.", "परंपरा से राहु काल में यात्रा शुरू करना टाला जाता है। समय बदल न सके, तो कई परिवार इसके शुरू होने से पहले या ख़त्म होने के बाद निकलते हैं, या एक छोटी प्रार्थना से शुरुआत करते हैं।")],
+          [L$a("What if something important must start in Rahu Kaal?", "अगर कोई ज़रूरी काम राहु काल में ही शुरू करना हो तो?"), L$a("Rahu Kaal is a guide, not a ban. Work already in progress continues normally. For an important new start, a muhurat can be chosen from your own chart — or a KP Prashna can answer a specific “when” question.", "राहु काल मार्गदर्शन है, रोक नहीं। जो काम चल रहा है वह सामान्य रूप से जारी रहता है। किसी ज़रूरी नई शुरुआत के लिए आपकी कुंडली से मुहूर्त चुना जा सकता है — या केपी प्रश्न किसी ख़ास “कब” वाले सवाल का उत्तर दे सकता है।")],
+          [L$a("Which Choghadiya is best?", "कौन-सा चौघड़िया सबसे अच्छा है?"), L$a("Amrit is considered best for all work, Shubh for ceremonies and marriage, Labh for business and study, and Char for travel. Udveg, Kaal and Rog are avoided for new beginnings.", "अमृत हर काम के लिए सबसे अच्छा माना जाता है, शुभ संस्कार और विवाह के लिए, लाभ व्यापार और पढ़ाई के लिए, और चर यात्रा के लिए। उद्वेग, काल और रोग नई शुरुआत के लिए टाले जाते हैं।")],
+          [L$a("Why do other panchangs show a slightly different time?", "दूसरे पंचांग में समय थोड़ा अलग क्यों दिखता है?"), L$a("Panchangs define sunrise slightly differently (the top edge or the centre of the sun) and use exact or rounded city coordinates, so times can differ by a minute or two.", "पंचांग सूर्योदय को थोड़ा अलग तरह से मानते हैं (सूर्य का ऊपरी किनारा या केंद्र) और शहर के सटीक या गोल निर्देशांक लेते हैं, इसलिए समय में एक-दो मिनट का अंतर हो सकता है।")]
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row center", style: { "--gap": "14px", justifyContent: "center" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/kp-prashna", className: "btn", children: t("Ask one question with KP Prashna", "केपी प्रश्न से एक सवाल पूछें") }),
@@ -52011,6 +52012,220 @@ function RahuKaal() {
     }
   );
 }
+const L$9 = (en, hi) => ({ en, hi });
+const NAK_SLUGS = [
+  "ashwini",
+  "bharani",
+  "krittika",
+  "rohini",
+  "mrigashira",
+  "ardra",
+  "punarvasu",
+  "pushya",
+  "ashlesha",
+  "magha",
+  "purva-phalguni",
+  "uttara-phalguni",
+  "hasta",
+  "chitra",
+  "swati",
+  "vishakha",
+  "anuradha",
+  "jyeshtha",
+  "mula",
+  "purva-ashadha",
+  "uttara-ashadha",
+  "shravana",
+  "dhanishta",
+  "shatabhisha",
+  "purva-bhadrapada",
+  "uttara-bhadrapada",
+  "revati"
+];
+const NATURE = {
+  laghu: L$9("Laghu / Kshipra (light, swift)", "लघु / क्षिप्र"),
+  ugra: L$9("Ugra (fierce)", "उग्र"),
+  mishra: L$9("Mishra (mixed)", "मिश्र"),
+  dhruva: L$9("Dhruva (fixed)", "ध्रुव (स्थिर)"),
+  mridu: L$9("Mridu (soft)", "मृदु"),
+  tikshna: L$9("Tikshna (sharp)", "तीक्ष्ण"),
+  chara: L$9("Chara (movable)", "चर")
+};
+const NATURE_USE = {
+  laghu: L$9("travel, starting studies, medicine, trade and quick tasks", "यात्रा, विद्यारंभ, औषधि, व्यापार और जल्दी पूरे होने वाले काम"),
+  ugra: L$9("bold or difficult undertakings; avoided for gentle ceremonies", "साहसिक या कठिन काम; सौम्य संस्कारों के लिए टाला जाता है"),
+  mishra: L$9("routine and mixed work", "नियमित और मिश्रित काम"),
+  dhruva: L$9("foundation laying, house-warming, permanent works", "नींव, गृह प्रवेश और स्थायी काम"),
+  mridu: L$9("marriage, new clothes, music, friendship and fine arts", "विवाह, नए वस्त्र, संगीत, मित्रता और ललित कलाएँ"),
+  tikshna: L$9("separations, tantra and forceful remedies; avoided for auspicious starts", "अलगाव, तंत्र और कड़े उपाय; शुभ आरंभ के लिए टाला जाता है"),
+  chara: L$9("travel, vehicles and anything that moves", "यात्रा, वाहन और चलने वाले काम")
+};
+const N = (deity, symbol, nature, traits) => ({ deity, symbol, nature, natureName: NATURE[nature], traits });
+const NAK_INFO = [
+  N(
+    L$9("Ashwini Kumaras, the divine physicians", "अश्विनी कुमार (देव वैद्य)"),
+    L$9("Horse’s head", "घोड़े का सिर"),
+    "laghu",
+    L$9("Ashwini natives are traditionally described as quick, energetic and pioneering — the first to start something. The link with the divine physicians gives a gift for healing and helping in emergencies. Patience and finishing what they begin are the lessons.", "अश्विनी जातक परंपरा से तेज़, ऊर्जावान और पहल करने वाले माने जाते हैं — कोई काम सबसे पहले शुरू करने वाले। देव वैद्यों से संबंध के कारण उपचार और संकट में मदद करने की क्षमता होती है। धैर्य और शुरू किया काम पूरा करना इनकी सीख है।")
+  ),
+  N(
+    L$9("Yama, lord of dharma and death", "यम (धर्मराज)"),
+    L$9("Yoni (womb)", "योनि"),
+    "ugra",
+    L$9("Bharani is the star of carrying and bearing. Natives are described as determined, responsible and able to bear heavy loads, with strong likes and dislikes. Yama’s rule gives a firm sense of right and wrong; restraint in desires is the lesson.", "भरणी धारण और वहन का नक्षत्र है। जातक दृढ़, ज़िम्मेदार और भारी बोझ उठाने में सक्षम माने जाते हैं, पसंद-नापसंद तीव्र होती है। यम के प्रभाव से सही-गलत की पक्की समझ मिलती है; इच्छाओं पर संयम इनकी सीख है।")
+  ),
+  N(
+    L$9("Agni, the fire god", "अग्नि देव"),
+    L$9("Razor or flame", "उस्तरा / ज्वाला"),
+    "mishra",
+    L$9("Krittika cuts and purifies like fire. Natives are described as sharp, honest, proud and protective, good at separating truth from falsehood. They can be blunt in speech; channelled well, the fire becomes leadership and discipline.", "कृत्तिका अग्नि की तरह काटती और शुद्ध करती है। जातक तीक्ष्ण, ईमानदार, स्वाभिमानी और रक्षक माने जाते हैं, सच और झूठ अलग करने में कुशल। वाणी कठोर हो सकती है; सही दिशा में यही अग्नि नेतृत्व और अनुशासन बनती है।")
+  ),
+  N(
+    L$9("Brahma (Prajapati), the creator", "ब्रह्मा (प्रजापति)"),
+    L$9("Chariot or ox-cart", "रथ / बैलगाड़ी"),
+    "dhruva",
+    L$9("Rohini, the Moon’s favourite star, is linked with growth, beauty and abundance. Natives are described as charming, artistic, fond of comfort and good at building wealth and family. Possessiveness and over-attachment are the traits to watch.", "रोहिणी, चंद्रमा का प्रिय नक्षत्र, वृद्धि, सौंदर्य और समृद्धि से जुड़ा है। जातक आकर्षक, कलाप्रिय, सुख-सुविधा पसंद और धन व परिवार बनाने में कुशल माने जाते हैं। अधिकार भाव और अधिक आसक्ति से बचना चाहिए।")
+  ),
+  N(
+    L$9("Soma, the Moon god", "सोम (चंद्र देव)"),
+    L$9("Deer’s head", "हिरण का सिर"),
+    "mridu",
+    L$9("Mrigashira is the searching star — the deer always looking for something. Natives are described as curious, gentle, fond of travel and learning, and good at research. Restlessness and doubt can follow; a clear goal settles them.", "मृगशिरा खोज का नक्षत्र है — हिरण जो हमेशा कुछ ढूँढता है। जातक जिज्ञासु, सौम्य, यात्रा और पढ़ाई के शौकीन तथा शोध में कुशल माने जाते हैं। बेचैनी और संदेह आ सकते हैं; स्पष्ट लक्ष्य से स्थिरता मिलती है।")
+  ),
+  N(
+    L$9("Rudra, the storm form of Shiva", "रुद्र"),
+    L$9("Teardrop or diamond", "आँसू की बूँद / हीरा"),
+    "tikshna",
+    L$9("Ardra is the storm that clears the air. Natives are described as intelligent, intense and analytical, often going through upheavals that later make them stronger. They do well in research, technology and crisis work; controlling anger is the lesson.", "आर्द्रा वह तूफ़ान है जो वातावरण साफ़ करता है। जातक बुद्धिमान, तीव्र और विश्लेषक माने जाते हैं, जीवन में उथल-पुथल आती है जो बाद में मज़बूत बनाती है। शोध, तकनीक और संकट के कामों में सफल; क्रोध पर नियंत्रण इनकी सीख है।")
+  ),
+  N(
+    L$9("Aditi, mother of the gods", "अदिति (देव माता)"),
+    L$9("Quiver of arrows", "बाणों का तरकश"),
+    "chara",
+    L$9("Punarvasu means “return of the light”. Natives are described as kind, optimistic, content with little and able to bounce back after setbacks. They love home and travel alike, and are often teachers or guides; indecision is the weak point.", "पुनर्वसु का अर्थ है “प्रकाश की वापसी”। जातक दयालु, आशावादी, थोड़े में संतुष्ट और असफलता के बाद फिर उठ खड़े होने वाले माने जाते हैं। घर और यात्रा दोनों प्रिय, अक्सर शिक्षक या मार्गदर्शक; अनिर्णय कमज़ोरी है।")
+  ),
+  N(
+    L$9("Brihaspati, guru of the gods", "बृहस्पति (देव गुरु)"),
+    L$9("Cow’s udder or lotus", "गाय का थन / कमल"),
+    "laghu",
+    L$9("Pushya, the nourisher, is considered the most auspicious nakshatra for beginnings — Pushya yoga is sought for buying gold and starting ventures. Natives are described as caring, dutiful, religious and dependable. Over-strictness with themselves is the trait to watch.", "पुष्य, पोषण करने वाला, आरंभ के लिए सबसे शुभ नक्षत्र माना जाता है — सोना खरीदने और काम शुरू करने के लिए पुष्य योग देखा जाता है। जातक देखभाल करने वाले, कर्तव्यनिष्ठ, धार्मिक और भरोसेमंद माने जाते हैं। स्वयं पर अधिक कठोरता से बचें।")
+  ),
+  N(
+    L$9("The Nagas (serpent deities)", "नाग देवता"),
+    L$9("Coiled serpent", "कुंडली मारे सर्प"),
+    "tikshna",
+    L$9("Ashlesha is the embracing serpent. Natives are described as perceptive, persuasive and deep, with strong intuition and a talent for strategy, medicine or occult study. Trust comes slowly to them; Ashlesha birth is one of the Gandmool stars for which a shanti puja is traditionally done.", "आश्लेषा लिपटने वाला सर्प है। जातक सूक्ष्मदर्शी, प्रभावशाली और गहरे, तीव्र अंतर्ज्ञान वाले और रणनीति, चिकित्सा या गूढ़ विद्या में कुशल माने जाते हैं। भरोसा धीरे करते हैं; आश्लेषा गंडमूल नक्षत्रों में है जिसके लिए परंपरा से शांति पूजा होती है।")
+  ),
+  N(
+    L$9("The Pitris (ancestors)", "पितृ"),
+    L$9("Royal throne", "राज सिंहासन"),
+    "ugra",
+    L$9("Magha is the star of lineage and authority. Natives are described as dignified, generous and proud of family and tradition, often reaching positions of status. Respect for ancestors is especially important for them. Magha is a Gandmool nakshatra.", "मघा वंश और अधिकार का नक्षत्र है। जातक गरिमामय, उदार और परिवार व परंपरा पर गर्व करने वाले माने जाते हैं, अक्सर ऊँचे पद तक पहुँचते हैं। पितरों का सम्मान इनके लिए विशेष महत्त्वपूर्ण है। मघा गंडमूल नक्षत्र है।")
+  ),
+  N(
+    L$9("Bhaga, god of fortune and pleasure", "भग देव"),
+    L$9("Front legs of a bed", "पलंग के अगले पाए"),
+    "ugra",
+    L$9("Purva Phalguni is the star of rest, romance and creativity. Natives are described as warm, sociable, artistic and generous, enjoying comfort and celebration. They shine in arts, media and hospitality; indulgence and laziness are the traps.", "पूर्वा फाल्गुनी विश्राम, प्रेम और रचनात्मकता का नक्षत्र है। जातक स्नेही, मिलनसार, कलात्मक और उदार माने जाते हैं, सुख और उत्सव पसंद करते हैं। कला, मीडिया और आतिथ्य में चमकते हैं; भोग-विलास और आलस्य से बचें।")
+  ),
+  N(
+    L$9("Aryaman, god of contracts and friendship", "अर्यमा"),
+    L$9("Back legs of a bed", "पलंग के पिछले पाए"),
+    "dhruva",
+    L$9("Uttara Phalguni is the star of commitment and patronage. Natives are described as reliable, helpful and steady in relationships, keeping their word and supporting others. They do well in management and public service; overwork is a risk.", "उत्तरा फाल्गुनी प्रतिबद्धता और संरक्षण का नक्षत्र है। जातक भरोसेमंद, मददगार और रिश्तों में स्थिर माने जाते हैं, वचन निभाते हैं और दूसरों को सहारा देते हैं। प्रबंधन और जन सेवा में सफल; अधिक काम से थकान का खतरा।")
+  ),
+  N(
+    L$9("Savitr, the Sun as the giver", "सविता (सूर्य)"),
+    L$9("Open hand", "हथेली"),
+    "laghu",
+    L$9("Hasta is the skilful hand. Natives are described as clever, practical, witty and good with their hands — crafts, healing, writing or trade. They are resourceful in difficulty; restlessness and over-planning are the weak points.", "हस्त कुशल हाथ का नक्षत्र है। जातक चतुर, व्यावहारिक, हाज़िरजवाब और हाथ के काम में कुशल माने जाते हैं — शिल्प, उपचार, लेखन या व्यापार। कठिनाई में उपाय निकाल लेते हैं; बेचैनी और अधिक योजना कमज़ोरी है।")
+  ),
+  N(
+    L$9("Vishwakarma (Tvashtr), the divine architect", "विश्वकर्मा (त्वष्टा)"),
+    L$9("Bright jewel or pearl", "चमकता रत्न / मोती"),
+    "mridu",
+    L$9("Chitra is the star of design and brilliance. Natives are described as stylish, creative and good at making beautiful things — architecture, design, jewellery, engineering. They like to be noticed; impatience in relationships is the lesson.", "चित्रा रचना और चमक का नक्षत्र है। जातक आकर्षक, रचनात्मक और सुंदर चीज़ें बनाने में कुशल माने जाते हैं — वास्तुकला, डिज़ाइन, आभूषण, इंजीनियरिंग। ध्यान आकर्षित करना पसंद है; रिश्तों में अधीरता इनकी सीख है।")
+  ),
+  N(
+    L$9("Vayu, the wind god", "वायु देव"),
+    L$9("Young sprout swaying in the wind", "हवा में झूलता अंकुर"),
+    "chara",
+    L$9("Swati is the independent wind. Natives are described as flexible, diplomatic, fair-minded and keen on freedom, with a talent for business and trade. They adapt to anything; making firm decisions is the lesson.", "स्वाति स्वतंत्र वायु है। जातक लचीले, कूटनीतिक, न्यायप्रिय और स्वतंत्रता पसंद, व्यापार में प्रतिभाशाली माने जाते हैं। हर परिस्थिति में ढल जाते हैं; पक्के निर्णय लेना इनकी सीख है।")
+  ),
+  N(
+    L$9("Indra and Agni together", "इंद्र-अग्नि"),
+    L$9("Triumphal arch or potter’s wheel", "तोरण द्वार / कुम्हार का चाक"),
+    "mishra",
+    L$9("Vishakha is the star of purpose. Natives are described as ambitious, focused and determined to reach a goal, often succeeding later in life after steady effort. Jealousy and impatience are the traps; a worthy goal brings out their best.", "विशाखा लक्ष्य का नक्षत्र है। जातक महत्वाकांक्षी, एकाग्र और लक्ष्य तक पहुँचने को दृढ़ माने जाते हैं, अक्सर निरंतर प्रयास से जीवन में बाद में सफलता मिलती है। ईर्ष्या और अधीरता से बचें; अच्छा लक्ष्य इनका सर्वश्रेष्ठ निकालता है।")
+  ),
+  N(
+    L$9("Mitra, god of friendship", "मित्र देव"),
+    L$9("Lotus", "कमल"),
+    "mridu",
+    L$9("Anuradha is the star of friendship and devotion. Natives are described as loyal, cooperative and good at keeping groups together, often succeeding away from their birthplace. They are devoted to their faith; hidden worries are the thing to share.", "अनुराधा मित्रता और भक्ति का नक्षत्र है। जातक वफ़ादार, सहयोगी और समूह को जोड़कर रखने में कुशल माने जाते हैं, अक्सर जन्मस्थान से दूर सफलता पाते हैं। आस्था में दृढ़; मन की चिंताएँ साझा करना सीखें।")
+  ),
+  N(
+    L$9("Indra, king of the gods", "इंद्र देव"),
+    L$9("Earring or umbrella", "कुंडल / छत्र"),
+    "tikshna",
+    L$9("Jyeshtha means “the eldest”. Natives are described as responsible, protective and capable of leadership, carrying the family’s burdens. They are sharp and private; pride and secrecy are the traits to watch. Jyeshtha is a Gandmool nakshatra.", "ज्येष्ठा का अर्थ है “सबसे बड़ा”। जातक ज़िम्मेदार, रक्षक और नेतृत्व में सक्षम माने जाते हैं, परिवार का भार उठाते हैं। तीक्ष्ण बुद्धि और निजी स्वभाव; अहंकार और गोपनीयता से बचें। ज्येष्ठा गंडमूल नक्षत्र है।")
+  ),
+  N(
+    L$9("Nirriti, goddess of dissolution", "निऋति"),
+    L$9("Bunch of roots", "जड़ों का गुच्छा"),
+    "tikshna",
+    L$9("Mula is the root — the star that goes to the bottom of things. Natives are described as investigative, philosophical and fearless, often drawn to research, medicine or spiritual study. Life may bring sudden changes. Mula is a Gandmool nakshatra.", "मूल जड़ है — हर बात की तह तक जाने वाला नक्षत्र। जातक खोजी, दार्शनिक और निडर माने जाते हैं, अक्सर शोध, चिकित्सा या अध्यात्म की ओर। जीवन में अचानक बदलाव आ सकते हैं। मूल गंडमूल नक्षत्र है।")
+  ),
+  N(
+    L$9("Apas, the waters", "अपः (जल देवता)"),
+    L$9("Winnowing fan or elephant tusk", "सूप / हाथी दाँत"),
+    "ugra",
+    L$9("Purva Ashadha is the “invincible” star. Natives are described as confident, persuasive and hard to defeat, with strong convictions and a love of water and travel. They inspire others; stubbornness is the weak point.", "पूर्वाषाढ़ा “अजेय” नक्षत्र है। जातक आत्मविश्वासी, प्रभावशाली और कठिनाई से हार मानने वाले, दृढ़ विश्वास वाले और जल व यात्रा प्रिय माने जाते हैं। दूसरों को प्रेरित करते हैं; हठ कमज़ोरी है।")
+  ),
+  N(
+    L$9("The Vishwadevas (universal gods)", "विश्वेदेव"),
+    L$9("Elephant tusk or planks of a bed", "हाथी दाँत / पलंग के तख्ते"),
+    "dhruva",
+    L$9("Uttara Ashadha is the star of final, lasting victory. Natives are described as principled, patient, responsible and respected, winning through steady effort rather than shortcuts. They are good leaders; rigidity is the trait to soften.", "उत्तराषाढ़ा अंतिम और स्थायी विजय का नक्षत्र है। जातक सिद्धांतवादी, धैर्यवान, ज़िम्मेदार और सम्मानित माने जाते हैं, शॉर्टकट नहीं, निरंतर प्रयास से जीतते हैं। अच्छे नेता; कठोरता कम करना सीख है।")
+  ),
+  N(
+    L$9("Vishnu, the preserver", "भगवान विष्णु"),
+    L$9("Ear or three footprints", "कान / तीन पदचिह्न"),
+    "chara",
+    L$9("Shravana is the star of listening and learning. Natives are described as attentive, wise, well-spoken and fond of knowledge and tradition, often teachers, counsellors or in media. They value reputation; sensitivity to criticism is the lesson.", "श्रवण सुनने और सीखने का नक्षत्र है। जातक ध्यान से सुनने वाले, बुद्धिमान, अच्छे वक्ता और ज्ञान व परंपरा के प्रेमी माने जाते हैं, अक्सर शिक्षक, सलाहकार या मीडिया में। प्रतिष्ठा को महत्त्व देते हैं; आलोचना से आहत होना सीख है।")
+  ),
+  N(
+    L$9("The eight Vasus", "अष्ट वसु"),
+    L$9("Drum (mridanga)", "मृदंग"),
+    "chara",
+    L$9("Dhanishta is the star of wealth and rhythm. Natives are described as ambitious, generous, musical and good at earning and managing money, doing well in groups and public life. Marriage may need extra patience — Dhanishta is linked with Mars, whose energy needs direction.", "धनिष्ठा धन और लय का नक्षत्र है। जातक महत्वाकांक्षी, उदार, संगीत प्रेमी और धन कमाने व संभालने में कुशल माने जाते हैं, समूह और सार्वजनिक जीवन में सफल। विवाह में धैर्य चाहिए — धनिष्ठा मंगल से जुड़ा है, जिसकी ऊर्जा को दिशा चाहिए।")
+  ),
+  N(
+    L$9("Varuna, god of the cosmic waters", "वरुण देव"),
+    L$9("Empty circle", "खाली वृत्त"),
+    "chara",
+    L$9("Shatabhisha means “a hundred healers”. Natives are described as independent, scientific, secretive and truthful, drawn to medicine, astrology, technology or research. They often prefer solitude; opening up to others is the lesson.", "शतभिषा का अर्थ है “सौ वैद्य”। जातक स्वतंत्र, वैज्ञानिक सोच वाले, गोपनीय और सत्यवादी माने जाते हैं, चिकित्सा, ज्योतिष, तकनीक या शोध की ओर झुकाव। अक्सर एकांत पसंद; दूसरों से खुलना सीख है।")
+  ),
+  N(
+    L$9("Aja Ekapada, the one-footed goat", "अज एकपाद"),
+    L$9("Front of a funeral cot or a sword", "शय्या का अगला भाग / तलवार"),
+    "ugra",
+    L$9("Purva Bhadrapada is the star of fire and transformation. Natives are described as idealistic, intense, generous and spiritual, capable of great sacrifice for a cause. Mood swings can come; a spiritual practice keeps them balanced.", "पूर्वा भाद्रपद अग्नि और परिवर्तन का नक्षत्र है। जातक आदर्शवादी, तीव्र, उदार और आध्यात्मिक माने जाते हैं, किसी उद्देश्य के लिए बड़ा त्याग कर सकते हैं। मनोदशा बदल सकती है; साधना से संतुलन रहता है।")
+  ),
+  N(
+    L$9("Ahir Budhnya, serpent of the depths", "अहिर्बुध्न्य"),
+    L$9("Back of a funeral cot or twins", "शय्या का पिछला भाग / जुड़वाँ"),
+    "dhruva",
+    L$9("Uttara Bhadrapada is the deep, calm water. Natives are described as wise, patient, self-controlled and compassionate, giving good advice and keeping secrets. They grow steadily over life; laziness or withdrawal is the trap.", "उत्तरा भाद्रपद गहरा, शांत जल है। जातक बुद्धिमान, धैर्यवान, संयमी और दयालु माने जाते हैं, अच्छी सलाह देते और रहस्य रखते हैं। जीवन में धीरे-धीरे उन्नति; आलस्य या अलगाव से बचें।")
+  ),
+  N(
+    L$9("Pushan, the nourisher and guide", "पूषा देव"),
+    L$9("Fish or drum", "मछली / ढोल"),
+    "mridu",
+    L$9("Revati, the last nakshatra, is the star of safe journeys and completion. Natives are described as gentle, kind, creative and protective of the weak, with a love of animals and travel. They can be too trusting. Revati is a Gandmool nakshatra.", "रेवती, अंतिम नक्षत्र, सुरक्षित यात्रा और पूर्णता का नक्षत्र है। जातक सौम्य, दयालु, रचनात्मक और कमज़ोरों के रक्षक, पशु और यात्रा प्रेमी माने जाते हैं। अधिक भरोसा कर लेते हैं। रेवती गंडमूल नक्षत्र है।")
+  )
+];
+const GANDMOOL = [0, 8, 9, 17, 18, 26];
 const rad = (d) => d * Math.PI / 180;
 const deg = (r) => r * 180 / Math.PI;
 const norm$1 = (x) => (x % 360 + 360) % 360;
@@ -52154,31 +52369,31 @@ function ascendant(jd, lat, lon) {
   const asc = deg(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(rad(lat)) * Math.sin(eps))));
   return norm$1(asc);
 }
-const L$7 = (en, hi) => ({ en, hi });
+const L$8 = (en, hi) => ({ en, hi });
 const RASHIS = [
-  { name: L$7("Aries (Mesha)", "मेष"), lord: L$7("Mars", "मंगल") },
-  { name: L$7("Taurus (Vrishabha)", "वृषभ"), lord: L$7("Venus", "शुक्र") },
-  { name: L$7("Gemini (Mithuna)", "मिथुन"), lord: L$7("Mercury", "बुध") },
-  { name: L$7("Cancer (Karka)", "कर्क"), lord: L$7("Moon", "चंद्र") },
-  { name: L$7("Leo (Simha)", "सिंह"), lord: L$7("Sun", "सूर्य") },
-  { name: L$7("Virgo (Kanya)", "कन्या"), lord: L$7("Mercury", "बुध") },
-  { name: L$7("Libra (Tula)", "तुला"), lord: L$7("Venus", "शुक्र") },
-  { name: L$7("Scorpio (Vrishchika)", "वृश्चिक"), lord: L$7("Mars", "मंगल") },
-  { name: L$7("Sagittarius (Dhanu)", "धनु"), lord: L$7("Jupiter", "गुरु") },
-  { name: L$7("Capricorn (Makara)", "मकर"), lord: L$7("Saturn", "शनि") },
-  { name: L$7("Aquarius (Kumbha)", "कुंभ"), lord: L$7("Saturn", "शनि") },
-  { name: L$7("Pisces (Meena)", "मीन"), lord: L$7("Jupiter", "गुरु") }
+  { name: L$8("Aries (Mesha)", "मेष"), lord: L$8("Mars", "मंगल") },
+  { name: L$8("Taurus (Vrishabha)", "वृषभ"), lord: L$8("Venus", "शुक्र") },
+  { name: L$8("Gemini (Mithuna)", "मिथुन"), lord: L$8("Mercury", "बुध") },
+  { name: L$8("Cancer (Karka)", "कर्क"), lord: L$8("Moon", "चंद्र") },
+  { name: L$8("Leo (Simha)", "सिंह"), lord: L$8("Sun", "सूर्य") },
+  { name: L$8("Virgo (Kanya)", "कन्या"), lord: L$8("Mercury", "बुध") },
+  { name: L$8("Libra (Tula)", "तुला"), lord: L$8("Venus", "शुक्र") },
+  { name: L$8("Scorpio (Vrishchika)", "वृश्चिक"), lord: L$8("Mars", "मंगल") },
+  { name: L$8("Sagittarius (Dhanu)", "धनु"), lord: L$8("Jupiter", "गुरु") },
+  { name: L$8("Capricorn (Makara)", "मकर"), lord: L$8("Saturn", "शनि") },
+  { name: L$8("Aquarius (Kumbha)", "कुंभ"), lord: L$8("Saturn", "शनि") },
+  { name: L$8("Pisces (Meena)", "मीन"), lord: L$8("Jupiter", "गुरु") }
 ];
 const DASHA = [
-  [L$7("Ketu", "केतु"), 7],
-  [L$7("Venus", "शुक्र"), 20],
-  [L$7("Sun", "सूर्य"), 6],
-  [L$7("Moon", "चंद्र"), 10],
-  [L$7("Mars", "मंगल"), 7],
-  [L$7("Rahu", "राहु"), 18],
-  [L$7("Jupiter", "गुरु"), 16],
-  [L$7("Saturn", "शनि"), 19],
-  [L$7("Mercury", "बुध"), 17]
+  [L$8("Ketu", "केतु"), 7],
+  [L$8("Venus", "शुक्र"), 20],
+  [L$8("Sun", "सूर्य"), 6],
+  [L$8("Moon", "चंद्र"), 10],
+  [L$8("Mars", "मंगल"), 7],
+  [L$8("Rahu", "राहु"), 18],
+  [L$8("Jupiter", "गुरु"), 16],
+  [L$8("Saturn", "शनि"), 19],
+  [L$8("Mercury", "बुध"), 17]
 ];
 const NAKSHATRAS = [
   ["Ashwini", "अश्विनी", "Chu, Che, Cho, La", "चु, चे, चो, ला"],
@@ -52208,7 +52423,7 @@ const NAKSHATRAS = [
   ["Purva Bhadrapada", "पूर्वा भाद्रपद", "Se, So, Da, Di", "से, सो, दा, दी"],
   ["Uttara Bhadrapada", "उत्तरा भाद्रपद", "Du, Tha, Jha, Na", "दू, थ, झ, ञ"],
   ["Revati", "रेवती", "De, Do, Cha, Chi", "दे, दो, चा, ची"]
-].map(([en, hi, sylEn, sylHi], i) => ({ name: L$7(en, hi), syllables: L$7(sylEn, sylHi), lord: DASHA[i % 9][0] }));
+].map(([en, hi, sylEn, sylHi], i) => ({ name: L$8(en, hi), syllables: L$8(sylEn, sylHi), lord: DASHA[i % 9][0] }));
 const NAK = 360 / 27;
 function birthChart(date, time, place) {
   const jd = julianDay(date.y, date.m, date.d, time.h, time.min, place.utcOffset);
@@ -52256,8 +52471,8 @@ const dms = (x) => {
   const m = Math.floor((within - d) * 60);
   return `${d}°${String(m).padStart(2, "0")}′`;
 };
-const L$6 = (en, hi) => ({ en, hi });
-const cell$4 = { padding: "10px 12px" };
+const L$7 = (en, hi) => ({ en, hi });
+const cell$5 = { padding: "10px 12px" };
 function parseInput(dateStr, timeStr) {
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
   const t = /^(\d{1,2}):(\d{2})/.exec(timeStr || "");
@@ -52321,13 +52536,13 @@ function RashiCalculator() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     PageShell,
     {
-      title: L$6("Rashi & Nakshatra Calculator — Moon Sign, Nakshatra, Lagna by Date of Birth", "राशि और नक्षत्र कैलकुलेटर — जन्म तिथि से चंद्र राशि, नक्षत्र, लग्न"),
-      description: L$6("Free Vedic calculator: find your Moon sign (rashi), nakshatra and pada, name letters, Lagna and the Vimshottari dasha running at birth from your date, time and place of birth.", "मुफ़्त वैदिक कैलकुलेटर: जन्म तिथि, समय और स्थान से अपनी चंद्र राशि, नक्षत्र और चरण, नाम अक्षर, लग्न और जन्म के समय की विंशोत्तरी दशा जानें।"),
+      title: L$7("Rashi & Nakshatra Calculator — Moon Sign, Nakshatra, Lagna by Date of Birth", "राशि और नक्षत्र कैलकुलेटर — जन्म तिथि से चंद्र राशि, नक्षत्र, लग्न"),
+      description: L$7("Free Vedic calculator: find your Moon sign (rashi), nakshatra and pada, name letters, Lagna and the Vimshottari dasha running at birth from your date, time and place of birth.", "मुफ़्त वैदिक कैलकुलेटर: जन्म तिथि, समय और स्थान से अपनी चंद्र राशि, नक्षत्र और चरण, नाम अक्षर, लग्न और जन्म के समय की विंशोत्तरी दशा जानें।"),
       disclaimer: DISCLAIMER.jyotish,
       seed: 163,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "26px" }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$6("Rashi & Nakshatra Calculator", "राशि और नक्षत्र कैलकुलेटर") }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$7("Rashi & Nakshatra Calculator", "राशि और नक्षत्र कैलकुलेटर") }] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
             t("Find your", "अपनी"),
             " ",
@@ -52395,19 +52610,19 @@ function RashiCalculator() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 24, margin: 0, fontWeight: 500 }, children: t("Vimshottari Mahadasha periods", "विंशोत्तरी महादशा") }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 15 }, children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Mahadasha", "महादशा") }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("From", "से") }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("To", "तक") })
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("Mahadasha", "महादशा") }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("From", "से") }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("To", "तक") })
               ] }) }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: r.dashas.map((d) => {
                 const on = Date.now() >= d.start && Date.now() < d.end;
                 return /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)", background: on ? "var(--bg-hover)" : void 0 }, children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: cell$4, children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: cell$5, children: [
                     t(d.lord),
                     on && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "chip", style: { marginLeft: 8, padding: "2px 8px", fontSize: 11 }, children: t("Running now", "अभी चल रही") })
                   ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$4, whiteSpace: "nowrap" }, children: fmtDate2(d.start) }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$4, whiteSpace: "nowrap" }, children: fmtDate2(d.end) })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$5, whiteSpace: "nowrap" }, children: fmtDate2(d.start) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$5, whiteSpace: "nowrap" }, children: fmtDate2(d.end) })
                 ] }, d.start);
               }) })
             ] }) })
@@ -52440,21 +52655,21 @@ function RashiCalculator() {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 15 }, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: "#" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Nakshatra", "नक्षत्र") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Rashi", "राशि") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Lord", "स्वामी") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Name letters (pada 1–4)", "नाम अक्षर (चरण 1–4)") })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: "#" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("Nakshatra", "नक्षत्र") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("Rashi", "राशि") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("Lord", "स्वामी") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$5, children: t("Name letters (pada 1–4)", "नाम अक्षर (चरण 1–4)") })
             ] }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: NAKSHATRAS.map((n, i) => {
               const a = Math.floor(i * 40 / 3 / 30);
               const b = Math.floor((i + 1) * 40 / 3 / 30 - 1e-9);
               return /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$4, children: i + 1 }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$4, whiteSpace: "nowrap" }, children: t(n.name) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$4, children: a === b ? t(RASHIS[a].name) : `${t(RASHIS[a].name)} / ${t(RASHIS[b].name)}` }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$4, children: t(n.lord) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$4, children: t(n.syllables) })
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$5, children: i + 1 }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$5, whiteSpace: "nowrap" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/nakshatra/${NAK_SLUGS[i]}`, children: t(n.name) }) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$5, children: a === b ? t(RASHIS[a].name) : `${t(RASHIS[a].name)} / ${t(RASHIS[b].name)}` }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$5, children: t(n.lord) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$5, children: t(n.syllables) })
               ] }, n.name.en);
             }) })
           ] }) })
@@ -52484,12 +52699,12 @@ function RashiCalculator() {
           ] }, x.name.en)) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "muted", style: { fontSize: 14 }, children: t(`Vimshottari dasha years: ${DASHA.map(([l2, y]) => `${l2.en} ${y}`).join(", ")} — 120 years in all.`, `विंशोत्तरी दशा वर्ष: ${DASHA.map(([l2, y]) => `${l2.hi} ${y}`).join(", ")} — कुल 120 वर्ष।`) })
         ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$6("Rashi & nakshatra — questions", "राशि और नक्षत्र — प्रश्न-उत्तर"), items: [
-          [L$6("Why is my rashi different from my sun sign?", "मेरी राशि सूर्य राशि से अलग क्यों है?"), L$6("The rashi is the Moon’s sign, while magazine horoscopes use the Sun’s sign in the western (tropical) zodiac. Vedic astrology uses the sidereal zodiac and the Moon, so the two are usually different.", "राशि चंद्रमा की राशि है, जबकि पत्रिकाओं के राशिफल पश्चिमी (सायन) राशिचक्र में सूर्य की राशि लेते हैं। वैदिक ज्योतिष निरयन राशिचक्र और चंद्रमा लेता है, इसलिए दोनों अक्सर अलग होते हैं।")],
-          [L$6("I don’t know my birth time. Can I still find my rashi?", "जन्म समय नहीं पता। क्या राशि फिर भी पता चलेगी?"), L$6("Usually yes — tick “I don’t know the birth time” and the calculator checks the whole day. If the Moon changed sign or nakshatra that day, it tells you both, and the time decides. Lagna and dasha need the time; KP Prashna can answer questions without it.", "अक्सर हाँ — “मुझे जन्म समय नहीं पता” चुनें, कैलकुलेटर पूरा दिन जाँचेगा। अगर उस दिन चंद्रमा ने राशि या नक्षत्र बदला, तो दोनों बताएगा, और समय से तय होगा। लग्न और दशा के लिए समय चाहिए; केपी प्रश्न बिना समय के भी सवालों का उत्तर दे सकता है।")],
-          [L$6("Which ayanamsa does this use?", "इसमें कौन-सा अयनांश है?"), L$6("Lahiri (Chitrapaksha), the one adopted by the Government of India’s calendar committee and used by most Indian panchangs. Results can differ by a few minutes from software using another ayanamsa.", "लाहिड़ी (चित्रपक्ष), जिसे भारत सरकार की पंचांग समिति ने अपनाया और ज़्यादातर भारतीय पंचांग उपयोग करते हैं। दूसरे अयनांश वाले सॉफ़्टवेयर से कुछ मिनट का अंतर हो सकता है।")],
-          [L$6("I was born outside India. What do I enter?", "मेरा जन्म भारत के बाहर हुआ। क्या डालूँ?"), L$6("Choose “Other place”, enter the latitude and longitude of the birth town and the UTC offset in force at birth — including daylight saving if it applied (for example London in summer is +1, New York in winter is −5).", "“दूसरी जगह” चुनें, जन्म स्थान का अक्षांश और देशांतर और जन्म के समय का UTC अंतर डालें — अगर डेलाइट सेविंग थी तो उसे जोड़कर (जैसे लंदन में गर्मियों में +1, न्यूयॉर्क में सर्दियों में −5)।")],
-          [L$6("Is the name letter compulsory?", "क्या नाम अक्षर ज़रूरी है?"), L$6("It is a tradition, not a rule. Many families choose a name from the nakshatra syllable; others use the rashi’s letters or simply a name they like.", "यह परंपरा है, नियम नहीं। कई परिवार नक्षत्र के अक्षर से नाम रखते हैं; कुछ राशि के अक्षर लेते हैं या जो नाम पसंद हो।")]
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$7("Rashi & nakshatra — questions", "राशि और नक्षत्र — प्रश्न-उत्तर"), items: [
+          [L$7("Why is my rashi different from my sun sign?", "मेरी राशि सूर्य राशि से अलग क्यों है?"), L$7("The rashi is the Moon’s sign, while magazine horoscopes use the Sun’s sign in the western (tropical) zodiac. Vedic astrology uses the sidereal zodiac and the Moon, so the two are usually different.", "राशि चंद्रमा की राशि है, जबकि पत्रिकाओं के राशिफल पश्चिमी (सायन) राशिचक्र में सूर्य की राशि लेते हैं। वैदिक ज्योतिष निरयन राशिचक्र और चंद्रमा लेता है, इसलिए दोनों अक्सर अलग होते हैं।")],
+          [L$7("I don’t know my birth time. Can I still find my rashi?", "जन्म समय नहीं पता। क्या राशि फिर भी पता चलेगी?"), L$7("Usually yes — tick “I don’t know the birth time” and the calculator checks the whole day. If the Moon changed sign or nakshatra that day, it tells you both, and the time decides. Lagna and dasha need the time; KP Prashna can answer questions without it.", "अक्सर हाँ — “मुझे जन्म समय नहीं पता” चुनें, कैलकुलेटर पूरा दिन जाँचेगा। अगर उस दिन चंद्रमा ने राशि या नक्षत्र बदला, तो दोनों बताएगा, और समय से तय होगा। लग्न और दशा के लिए समय चाहिए; केपी प्रश्न बिना समय के भी सवालों का उत्तर दे सकता है।")],
+          [L$7("Which ayanamsa does this use?", "इसमें कौन-सा अयनांश है?"), L$7("Lahiri (Chitrapaksha), the one adopted by the Government of India’s calendar committee and used by most Indian panchangs. Results can differ by a few minutes from software using another ayanamsa.", "लाहिड़ी (चित्रपक्ष), जिसे भारत सरकार की पंचांग समिति ने अपनाया और ज़्यादातर भारतीय पंचांग उपयोग करते हैं। दूसरे अयनांश वाले सॉफ़्टवेयर से कुछ मिनट का अंतर हो सकता है।")],
+          [L$7("I was born outside India. What do I enter?", "मेरा जन्म भारत के बाहर हुआ। क्या डालूँ?"), L$7("Choose “Other place”, enter the latitude and longitude of the birth town and the UTC offset in force at birth — including daylight saving if it applied (for example London in summer is +1, New York in winter is −5).", "“दूसरी जगह” चुनें, जन्म स्थान का अक्षांश और देशांतर और जन्म के समय का UTC अंतर डालें — अगर डेलाइट सेविंग थी तो उसे जोड़कर (जैसे लंदन में गर्मियों में +1, न्यूयॉर्क में सर्दियों में −5)।")],
+          [L$7("Is the name letter compulsory?", "क्या नाम अक्षर ज़रूरी है?"), L$7("It is a tradition, not a rule. Many families choose a name from the nakshatra syllable; others use the rashi’s letters or simply a name they like.", "यह परंपरा है, नियम नहीं। कई परिवार नक्षत्र के अक्षर से नाम रखते हैं; कुछ राशि के अक्षर लेते हैं या जो नाम पसंद हो।")]
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row center", style: { "--gap": "14px", justifyContent: "center" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/aaj-ka-panchang", className: "btn-ghost", children: t("Aaj Ka Panchang", "आज का पंचांग") }),
@@ -52500,26 +52715,26 @@ function RashiCalculator() {
     }
   );
 }
-const L$5 = (en, hi) => ({ en, hi });
+const L$6 = (en, hi) => ({ en, hi });
 const norm = (x) => (x % 360 + 360) % 360;
 const IST = 5.5;
 const TITHIS = [
-  L$5("Pratipada", "प्रतिपदा"),
-  L$5("Dwitiya", "द्वितीया"),
-  L$5("Tritiya", "तृतीया"),
-  L$5("Chaturthi", "चतुर्थी"),
-  L$5("Panchami", "पंचमी"),
-  L$5("Shashthi", "षष्ठी"),
-  L$5("Saptami", "सप्तमी"),
-  L$5("Ashtami", "अष्टमी"),
-  L$5("Navami", "नवमी"),
-  L$5("Dashami", "दशमी"),
-  L$5("Ekadashi", "एकादशी"),
-  L$5("Dwadashi", "द्वादशी"),
-  L$5("Trayodashi", "त्रयोदशी"),
-  L$5("Chaturdashi", "चतुर्दशी")
+  L$6("Pratipada", "प्रतिपदा"),
+  L$6("Dwitiya", "द्वितीया"),
+  L$6("Tritiya", "तृतीया"),
+  L$6("Chaturthi", "चतुर्थी"),
+  L$6("Panchami", "पंचमी"),
+  L$6("Shashthi", "षष्ठी"),
+  L$6("Saptami", "सप्तमी"),
+  L$6("Ashtami", "अष्टमी"),
+  L$6("Navami", "नवमी"),
+  L$6("Dashami", "दशमी"),
+  L$6("Ekadashi", "एकादशी"),
+  L$6("Dwadashi", "द्वादशी"),
+  L$6("Trayodashi", "त्रयोदशी"),
+  L$6("Chaturdashi", "चतुर्दशी")
 ];
-const tithiName = (i) => i === 14 ? L$5("Purnima", "पूर्णिमा") : i === 29 ? L$5("Amavasya", "अमावस्या") : TITHIS[i % 15];
+const tithiName = (i) => i === 14 ? L$6("Purnima", "पूर्णिमा") : i === 29 ? L$6("Amavasya", "अमावस्या") : TITHIS[i % 15];
 const YOGAS = [
   ["Vishkambha", "विष्कुम्भ"],
   ["Priti", "प्रीति"],
@@ -52548,28 +52763,28 @@ const YOGAS = [
   ["Brahma", "ब्रह्म"],
   ["Indra", "इन्द्र"],
   ["Vaidhriti", "वैधृति"]
-].map(([en, hi]) => L$5(en, hi));
-const MOVABLE = [L$5("Bava", "बव"), L$5("Balava", "बालव"), L$5("Kaulava", "कौलव"), L$5("Taitila", "तैतिल"), L$5("Gara", "गर"), L$5("Vanija", "वणिज"), L$5("Vishti (Bhadra)", "विष्टि (भद्रा)")];
+].map(([en, hi]) => L$6(en, hi));
+const MOVABLE = [L$6("Bava", "बव"), L$6("Balava", "बालव"), L$6("Kaulava", "कौलव"), L$6("Taitila", "तैतिल"), L$6("Gara", "गर"), L$6("Vanija", "वणिज"), L$6("Vishti (Bhadra)", "विष्टि (भद्रा)")];
 function karanaName(i) {
-  if (i === 0) return L$5("Kimstughna", "किंस्तुघ्न");
-  if (i === 57) return L$5("Shakuni", "शकुनि");
-  if (i === 58) return L$5("Chatushpada", "चतुष्पद");
-  if (i === 59) return L$5("Naga", "नाग");
+  if (i === 0) return L$6("Kimstughna", "किंस्तुघ्न");
+  if (i === 57) return L$6("Shakuni", "शकुनि");
+  if (i === 58) return L$6("Chatushpada", "चतुष्पद");
+  if (i === 59) return L$6("Naga", "नाग");
   return MOVABLE[(i - 1) % 7];
 }
 const MONTHS = [
-  L$5("Chaitra", "चैत्र"),
-  L$5("Vaishakha", "वैशाख"),
-  L$5("Jyeshtha", "ज्येष्ठ"),
-  L$5("Ashadha", "आषाढ़"),
-  L$5("Shravana", "श्रावण"),
-  L$5("Bhadrapada", "भाद्रपद"),
-  L$5("Ashwin", "आश्विन"),
-  L$5("Kartika", "कार्तिक"),
-  L$5("Margashirsha", "मार्गशीर्ष"),
-  L$5("Pausha", "पौष"),
-  L$5("Magha", "माघ"),
-  L$5("Phalguna", "फाल्गुन")
+  L$6("Chaitra", "चैत्र"),
+  L$6("Vaishakha", "वैशाख"),
+  L$6("Jyeshtha", "ज्येष्ठ"),
+  L$6("Ashadha", "आषाढ़"),
+  L$6("Shravana", "श्रावण"),
+  L$6("Bhadrapada", "भाद्रपद"),
+  L$6("Ashwin", "आश्विन"),
+  L$6("Kartika", "कार्तिक"),
+  L$6("Margashirsha", "मार्गशीर्ष"),
+  L$6("Pausha", "पौष"),
+  L$6("Magha", "माघ"),
+  L$6("Phalguna", "फाल्गुन")
 ];
 function pos(jd) {
   const jde = jd + deltaT(jd) / 86400;
@@ -52646,7 +52861,7 @@ function dailyPanchang(date, city) {
     nakshatra,
     yoga,
     karana,
-    paksha: shukla ? L$5("Shukla Paksha", "शुक्ल पक्ष") : L$5("Krishna Paksha", "कृष्ण पक्ष"),
+    paksha: shukla ? L$6("Shukla Paksha", "शुक्ल पक्ष") : L$6("Krishna Paksha", "कृष्ण पक्ष"),
     amanta: MONTHS[amanta],
     purnimanta: MONTHS[purnimanta],
     adhik,
@@ -52668,7 +52883,7 @@ function upcomingTithis(startJd, days = 45) {
     first = false;
     jd = end + 1e-6;
   }
-  return out.map((x) => ({ ...x, name: tithiName(x.idx), paksha: x.idx < 15 ? L$5("Shukla", "शुक्ल") : L$5("Krishna", "कृष्ण") }));
+  return out.map((x) => ({ ...x, name: tithiName(x.idx), paksha: x.idx < 15 ? L$6("Shukla", "शुक्ल") : L$6("Krishna", "कृष्ण") }));
 }
 function istParts(jd) {
   const ms = (jd - 24405875e-1) * 864e5 + IST * 36e5;
@@ -52685,8 +52900,8 @@ function lunarMonthAt(jd) {
 }
 const EKADASHI_SHUKLA = [["Kamada", "कामदा"], ["Mohini", "मोहिनी"], ["Nirjala", "निर्जला"], ["Devshayani", "देवशयनी"], ["Shravana Putrada", "श्रावण पुत्रदा"], ["Parivartini", "परिवर्तिनी"], ["Papankusha", "पापांकुशा"], ["Devutthana (Prabodhini)", "देवउठनी (प्रबोधिनी)"], ["Mokshada", "मोक्षदा"], ["Pausha Putrada", "पौष पुत्रदा"], ["Jaya", "जया"], ["Amalaki", "आमलकी"]];
 const EKADASHI_KRISHNA = [["Varuthini", "वरूथिनी"], ["Apara", "अपरा"], ["Yogini", "योगिनी"], ["Kamika", "कामिका"], ["Aja", "अजा"], ["Indira", "इंदिरा"], ["Rama", "रमा"], ["Utpanna", "उत्पन्ना"], ["Saphala", "सफला"], ["Shattila", "षटतिला"], ["Vijaya", "विजया"], ["Papmochani", "पापमोचनी"]];
-const PURNIMA_FEST = { 0: L$5("Hanuman Jayanti", "हनुमान जयंती"), 1: L$5("Buddha Purnima", "बुद्ध पूर्णिमा"), 3: L$5("Guru Purnima", "गुरु पूर्णिमा"), 4: L$5("Raksha Bandhan", "रक्षा बंधन"), 7: L$5("Kartik Purnima snan", "कार्तिक पूर्णिमा स्नान"), 10: L$5("Magh Purnima snan", "माघ पूर्णिमा स्नान") };
-const AMAVASYA_FEST = { 2: L$5("Shani Jayanti", "शनि जयंती"), 4: L$5("Hariyali Amavasya", "हरियाली अमावस्या"), 7: L$5("Diwali (Lakshmi Puja)", "दीपावली (लक्ष्मी पूजा)"), 10: L$5("Mauni Amavasya", "मौनी अमावस्या") };
+const PURNIMA_FEST = { 0: L$6("Hanuman Jayanti", "हनुमान जयंती"), 1: L$6("Buddha Purnima", "बुद्ध पूर्णिमा"), 3: L$6("Guru Purnima", "गुरु पूर्णिमा"), 4: L$6("Raksha Bandhan", "रक्षा बंधन"), 7: L$6("Kartik Purnima snan", "कार्तिक पूर्णिमा स्नान"), 10: L$6("Magh Purnima snan", "माघ पूर्णिमा स्नान") };
+const AMAVASYA_FEST = { 2: L$6("Shani Jayanti", "शनि जयंती"), 4: L$6("Hariyali Amavasya", "हरियाली अमावस्या"), 7: L$6("Diwali (Lakshmi Puja)", "दीपावली (लक्ष्मी पूजा)"), 10: L$6("Mauni Amavasya", "मौनी अमावस्या") };
 function yearTithis(year, city, kinds = ["ekadashi", "purnima", "amavasya"]) {
   const start = Date.UTC(year, 0, 1) / 864e5 + 24405875e-1 - IST / 24;
   const stop = Date.UTC(year + 1, 0, 1) / 864e5 + 24405875e-1 - IST / 24;
@@ -52713,15 +52928,15 @@ function yearTithis(year, city, kinds = ["ekadashi", "purnima", "amavasya"]) {
       let festival = null;
       if (kind === "ekadashi") {
         const [en, hi] = adhik ? shukla ? ["Padmini", "पद्मिनी"] : ["Parama", "परमा"] : (shukla ? EKADASHI_SHUKLA : EKADASHI_KRISHNA)[amanta];
-        name = L$5(`${en} Ekadashi`, `${hi} एकादशी`);
+        name = L$6(`${en} Ekadashi`, `${hi} एकादशी`);
       } else if (kind === "purnima") {
-        name = L$5(`${adhik ? "Adhik " : ""}${MONTHS[purn].en} Purnima`, `${adhik ? "अधिक " : ""}${MONTHS[purn].hi} पूर्णिमा`);
+        name = L$6(`${adhik ? "Adhik " : ""}${MONTHS[purn].en} Purnima`, `${adhik ? "अधिक " : ""}${MONTHS[purn].hi} पूर्णिमा`);
         if (!adhik) festival = PURNIMA_FEST[purn] || null;
       } else {
-        name = L$5(`${adhik ? "Adhik " : ""}${MONTHS[purn].en} Amavasya`, `${adhik ? "अधिक " : ""}${MONTHS[purn].hi} अमावस्या`);
+        name = L$6(`${adhik ? "Adhik " : ""}${MONTHS[purn].en} Amavasya`, `${adhik ? "अधिक " : ""}${MONTHS[purn].hi} अमावस्या`);
         if (!adhik) festival = AMAVASYA_FEST[purn] || null;
       }
-      out.push({ kind, idx, start: jd, end, day: day || s2, shukla, amanta, purnimanta: purn, adhik, name, festival, paksha: shukla ? L$5("Shukla", "शुक्ल") : L$5("Krishna", "कृष्ण") });
+      out.push({ kind, idx, start: jd, end, day: day || s2, shukla, amanta, purnimanta: purn, adhik, name, festival, paksha: shukla ? L$6("Shukla", "शुक्ल") : L$6("Krishna", "कृष्ण") });
     }
     first = false;
     jd = end + 1e-6;
@@ -52744,7 +52959,7 @@ function sankrantis(year) {
         if (Math.floor(pos(mid).sunSid / 30) === prev) lo = mid;
         else hi = mid;
       }
-      if (hi < stop) out.push({ sign: s2, jd: hi, name: L$5(`${SIGNS[s2][0]} Sankranti`, `${SIGNS[s2][1]} संक्रांति`) });
+      if (hi < stop) out.push({ sign: s2, jd: hi, name: L$6(`${SIGNS[s2][0]} Sankranti`, `${SIGNS[s2][1]} संक्रांति`) });
       prev = s2;
     }
   }
@@ -52779,8 +52994,8 @@ function monthCalendar(year, month, city) {
   monthCache.set(key, res);
   return res;
 }
-const L$4 = (en, hi) => ({ en, hi });
-const cell$3 = { padding: "10px 12px" };
+const L$5 = (en, hi) => ({ en, hi });
+const cell$4 = { padding: "10px 12px" };
 function AajKaPanchang() {
   const t = useT();
   const { lang } = useApp();
@@ -52817,28 +53032,28 @@ function AajKaPanchang() {
     return `${dd.d}/${dd.m} ${fmt(minutes, lang)}`;
   };
   const rows = [
-    [L$4("Tithi", "तिथि"), chain(p.tithi)],
-    [L$4("Nakshatra", "नक्षत्र"), chain(p.nakshatra)],
-    [L$4("Yoga", "योग"), chain(p.yoga)],
-    [L$4("Karana", "करण"), chain(p.karana)],
-    [L$4("Vara (weekday)", "वार"), t(fmtDate(date, "en").split(",")[0], fmtDate(date, "hi").split(",")[0])],
-    [L$4("Paksha", "पक्ष"), t(p.paksha)],
-    [L$4("Month (Purnimanta, North India)", "मास (पूर्णिमांत, उत्तर भारत)"), `${p.adhik ? t("Adhik ", "अधिक ") : ""}${t(p.purnimanta)}`],
-    [L$4("Month (Amanta)", "मास (अमांत)"), `${p.adhik ? t("Adhik ", "अधिक ") : ""}${t(p.amanta)}`],
-    [L$4("Vikram Samvat · Shaka", "विक्रम संवत · शक"), `${p.vikram} · ${p.shaka}`],
-    [L$4("Moon sign at sunrise", "सूर्योदय पर चंद्र राशि"), t(RASHIS[p.moonRashi].name)],
-    [L$4("Sun sign (sidereal)", "सूर्य राशि (निरयन)"), t(RASHIS[p.sunRashi].name)]
+    [L$5("Tithi", "तिथि"), chain(p.tithi)],
+    [L$5("Nakshatra", "नक्षत्र"), chain(p.nakshatra)],
+    [L$5("Yoga", "योग"), chain(p.yoga)],
+    [L$5("Karana", "करण"), chain(p.karana)],
+    [L$5("Vara (weekday)", "वार"), t(fmtDate(date, "en").split(",")[0], fmtDate(date, "hi").split(",")[0])],
+    [L$5("Paksha", "पक्ष"), t(p.paksha)],
+    [L$5("Month (Purnimanta, North India)", "मास (पूर्णिमांत, उत्तर भारत)"), `${p.adhik ? t("Adhik ", "अधिक ") : ""}${t(p.purnimanta)}`],
+    [L$5("Month (Amanta)", "मास (अमांत)"), `${p.adhik ? t("Adhik ", "अधिक ") : ""}${t(p.amanta)}`],
+    [L$5("Vikram Samvat · Shaka", "विक्रम संवत · शक"), `${p.vikram} · ${p.shaka}`],
+    [L$5("Moon sign at sunrise", "सूर्योदय पर चंद्र राशि"), t(RASHIS[p.moonRashi].name)],
+    [L$5("Sun sign (sidereal)", "सूर्य राशि (निरयन)"), t(RASHIS[p.sunRashi].name)]
   ];
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     PageShell,
     {
-      title: L$4("Aaj Ka Panchang Jaipur — Today’s Tithi, Nakshatra, Yoga, Karana", "आज का पंचांग जयपुर — आज की तिथि, नक्षत्र, योग, करण"),
-      description: L$4("Today’s panchang for Jaipur and other Indian cities: tithi, nakshatra, yoga and karana with end times, paksha, Hindu month, Vikram Samvat, sunrise, Rahu Kaal and Abhijit muhurat, plus the next Ekadashi, Purnima and Amavasya.", "जयपुर और दूसरे शहरों का आज का पंचांग: तिथि, नक्षत्र, योग और करण समाप्ति समय के साथ, पक्ष, हिंदू मास, विक्रम संवत, सूर्योदय, राहु काल और अभिजीत मुहूर्त, साथ में अगली एकादशी, पूर्णिमा और अमावस्या।"),
+      title: L$5("Aaj Ka Panchang Jaipur — Today’s Tithi, Nakshatra, Yoga, Karana", "आज का पंचांग जयपुर — आज की तिथि, नक्षत्र, योग, करण"),
+      description: L$5("Today’s panchang for Jaipur and other Indian cities: tithi, nakshatra, yoga and karana with end times, paksha, Hindu month, Vikram Samvat, sunrise, Rahu Kaal and Abhijit muhurat, plus the next Ekadashi, Purnima and Amavasya.", "जयपुर और दूसरे शहरों का आज का पंचांग: तिथि, नक्षत्र, योग और करण समाप्ति समय के साथ, पक्ष, हिंदू मास, विक्रम संवत, सूर्योदय, राहु काल और अभिजीत मुहूर्त, साथ में अगली एकादशी, पूर्णिमा और अमावस्या।"),
       disclaimer: DISCLAIMER.jyotish,
       seed: 167,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "24px" }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$4("Aaj Ka Panchang", "आज का पंचांग") }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$5("Aaj Ka Panchang", "आज का पंचांग") }] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
             t("Aaj Ka Panchang —", "आज का पंचांग —"),
             " ",
@@ -52881,8 +53096,8 @@ function AajKaPanchang() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t(`for ${city.name}`, `— ${city.nameHi}`) })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 15 }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: rows.map(([k, v]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: { ...cell$3, textAlign: "left", fontWeight: 500, color: "var(--muted)", width: "38%", verticalAlign: "top" }, children: t(k) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$3, lineHeight: 1.7 }, children: v })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: { ...cell$4, textAlign: "left", fontWeight: 500, color: "var(--muted)", width: "38%", verticalAlign: "top" }, children: t(k) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$4, lineHeight: 1.7 }, children: v })
           ] }, k.en)) }) }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 24, margin: 0, fontWeight: 500 }, children: t("Good and bad times today", "आज के शुभ और अशुभ समय") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid", style: { "--min": "200px", "--gap": "12px" }, children: [
@@ -52921,17 +53136,17 @@ function AajKaPanchang() {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 15 }, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Tithi", "तिथि") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Begins (IST)", "आरंभ (IST)") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Ends (IST)", "समाप्ति (IST)") })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Tithi", "तिथि") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Begins (IST)", "आरंभ (IST)") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$4, children: t("Ends (IST)", "समाप्ति (IST)") })
             ] }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: upcoming.map((x) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: { ...cell$3, whiteSpace: "nowrap" }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: { ...cell$4, whiteSpace: "nowrap" }, children: [
                 x.kind === "ekadashi" ? `${t(x.paksha)} ` : "",
                 t(x.name)
               ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$3, whiteSpace: "nowrap" }, children: x.start ? istText(x.start) : t("running now", "अभी चल रही") }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$3, whiteSpace: "nowrap" }, children: istText(x.end) })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$4, whiteSpace: "nowrap" }, children: x.start ? istText(x.start) : t("running now", "अभी चल रही") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$4, whiteSpace: "nowrap" }, children: istText(x.end) })
             ] }, x.end)) })
           ] }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "body", style: { margin: 0 }, children: [
@@ -52964,11 +53179,11 @@ function AajKaPanchang() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("North India, including Rajasthan, follows the purnimanta calendar, where a month ends at Purnima; Gujarat, Maharashtra and the south follow amanta, where it ends at Amavasya. The Shukla Paksha has the same month name in both; in Krishna Paksha the purnimanta name is one month ahead. When no solar sankranti falls between two new moons, that lunar month is Adhik (extra) Maas.", "राजस्थान सहित उत्तर भारत पूर्णिमांत पंचांग मानता है, जिसमें मास पूर्णिमा पर समाप्त होता है; गुजरात, महाराष्ट्र और दक्षिण भारत अमांत मानते हैं, जिसमें मास अमावस्या पर समाप्त होता है। शुक्ल पक्ष में दोनों में मास का नाम एक ही होता है; कृष्ण पक्ष में पूर्णिमांत का नाम एक मास आगे होता है। जब दो अमावस्याओं के बीच कोई संक्रांति नहीं पड़ती, तो वह चंद्र मास अधिक मास होता है।") })
           ] })
         ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$4("Panchang — questions", "पंचांग — प्रश्न-उत्तर"), items: [
-          [L$4("Why does the panchang change from city to city?", "पंचांग शहर के अनुसार क्यों बदलता है?"), L$4("The tithi, nakshatra and yoga end at the same moment everywhere, but the day is counted from local sunrise. So the limb “at sunrise” and times like Rahu Kaal and Abhijit muhurat differ between cities.", "तिथि, नक्षत्र और योग हर जगह एक ही क्षण पर समाप्त होते हैं, पर दिन स्थानीय सूर्योदय से गिना जाता है। इसलिए “सूर्योदय पर” का अंग और राहु काल, अभिजीत मुहूर्त जैसे समय शहरों में अलग होते हैं।")],
-          [L$4("How is this panchang calculated?", "यह पंचांग कैसे निकाला जाता है?"), L$4("From the positions of the Sun and Moon computed with standard astronomical formulas, the Lahiri ayanamsa used by Indian panchangs, and the real sunrise of the city. End times usually match printed panchangs within a minute or two.", "मानक खगोलीय सूत्रों से निकाली गई सूर्य और चंद्रमा की स्थिति, भारतीय पंचांगों में प्रचलित लाहिड़ी अयनांश और शहर के असली सूर्योदय से। समाप्ति समय आमतौर पर छपे पंचांगों से एक-दो मिनट के अंदर मिलते हैं।")],
-          [L$4("What is Abhijit Muhurat?", "अभिजीत मुहूर्त क्या है?"), L$4("The eighth of the fifteen muhurtas of the day, around local noon. It is considered auspicious for most work, though many avoid it on Wednesdays.", "दिन के पंद्रह मुहूर्तों में आठवाँ, स्थानीय दोपहर के आसपास। इसे ज़्यादातर कामों के लिए शुभ माना जाता है, हालाँकि बुधवार को कई लोग इसे टालते हैं।")],
-          [L$4("Can I choose a muhurat from this page?", "क्या इस पेज से मुहूर्त चुन सकते हैं?"), L$4("It shows the day’s general quality. A muhurat for marriage, griha pravesh or a business opening also looks at your own chart, the lagna at that time and the planets’ positions — that needs a consultation.", "यह दिन की सामान्य स्थिति दिखाता है। विवाह, गृह प्रवेश या व्यापार शुरू करने के मुहूर्त में आपकी अपनी कुंडली, उस समय का लग्न और ग्रहों की स्थिति भी देखी जाती है — इसके लिए परामर्श चाहिए।")]
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$5("Panchang — questions", "पंचांग — प्रश्न-उत्तर"), items: [
+          [L$5("Why does the panchang change from city to city?", "पंचांग शहर के अनुसार क्यों बदलता है?"), L$5("The tithi, nakshatra and yoga end at the same moment everywhere, but the day is counted from local sunrise. So the limb “at sunrise” and times like Rahu Kaal and Abhijit muhurat differ between cities.", "तिथि, नक्षत्र और योग हर जगह एक ही क्षण पर समाप्त होते हैं, पर दिन स्थानीय सूर्योदय से गिना जाता है। इसलिए “सूर्योदय पर” का अंग और राहु काल, अभिजीत मुहूर्त जैसे समय शहरों में अलग होते हैं।")],
+          [L$5("How is this panchang calculated?", "यह पंचांग कैसे निकाला जाता है?"), L$5("From the positions of the Sun and Moon computed with standard astronomical formulas, the Lahiri ayanamsa used by Indian panchangs, and the real sunrise of the city. End times usually match printed panchangs within a minute or two.", "मानक खगोलीय सूत्रों से निकाली गई सूर्य और चंद्रमा की स्थिति, भारतीय पंचांगों में प्रचलित लाहिड़ी अयनांश और शहर के असली सूर्योदय से। समाप्ति समय आमतौर पर छपे पंचांगों से एक-दो मिनट के अंदर मिलते हैं।")],
+          [L$5("What is Abhijit Muhurat?", "अभिजीत मुहूर्त क्या है?"), L$5("The eighth of the fifteen muhurtas of the day, around local noon. It is considered auspicious for most work, though many avoid it on Wednesdays.", "दिन के पंद्रह मुहूर्तों में आठवाँ, स्थानीय दोपहर के आसपास। इसे ज़्यादातर कामों के लिए शुभ माना जाता है, हालाँकि बुधवार को कई लोग इसे टालते हैं।")],
+          [L$5("Can I choose a muhurat from this page?", "क्या इस पेज से मुहूर्त चुन सकते हैं?"), L$5("It shows the day’s general quality. A muhurat for marriage, griha pravesh or a business opening also looks at your own chart, the lagna at that time and the planets’ positions — that needs a consultation.", "यह दिन की सामान्य स्थिति दिखाता है। विवाह, गृह प्रवेश या व्यापार शुरू करने के मुहूर्त में आपकी अपनी कुंडली, उस समय का लग्न और ग्रहों की स्थिति भी देखी जाती है — इसके लिए परामर्श चाहिए।")]
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row center", style: { "--gap": "14px", justifyContent: "center" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/vedic-astrology", className: "btn", children: t("Ask for a muhurat", "मुहूर्त पूछें") }),
@@ -52978,8 +53193,8 @@ function AajKaPanchang() {
     }
   );
 }
-const L$3 = (en, hi) => ({ en, hi });
-const cell$2 = { padding: "10px 12px" };
+const L$4 = (en, hi) => ({ en, hi });
+const cell$3 = { padding: "10px 12px" };
 const MON = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   hi: ["जन॰", "फ़र॰", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अग॰", "सित॰", "अक्टू॰", "नव॰", "दिस॰"]
@@ -52996,27 +53211,27 @@ function TithiYear({ kind, year }) {
   };
   const table = (rows, showFest) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 15 }, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Date", "तारीख") }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: kind === "ekadashi" ? t("Ekadashi", "एकादशी") : t("Name", "नाम") }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Tithi begins", "तिथि आरंभ") }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Tithi ends", "तिथि समाप्त") }),
-      showFest && /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Also", "विशेष") })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Date", "तारीख") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: kind === "ekadashi" ? t("Ekadashi", "एकादशी") : t("Name", "नाम") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Tithi begins", "तिथि आरंभ") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Tithi ends", "तिथि समाप्त") }),
+      showFest && /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$3, children: t("Also", "विशेष") })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: rows.map((x) => {
       const wd = weekday(x.day);
-      const special = x.kind === "amavasya" && (wd === 1 ? L$3("Somvati Amavasya", "सोमवती अमावस्या") : wd === 6 ? L$3("Shani Amavasya", "शनि अमावस्या") : null);
+      const special = x.kind === "amavasya" && (wd === 1 ? L$4("Somvati Amavasya", "सोमवती अमावस्या") : wd === 6 ? L$4("Shani Amavasya", "शनि अमावस्या") : null);
       return /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$2, whiteSpace: "nowrap", fontWeight: 600 }, children: dayText(x.day) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: { ...cell$2, whiteSpace: "nowrap", color: "var(--gold-2)" }, children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$3, whiteSpace: "nowrap", fontWeight: 600 }, children: dayText(x.day) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: { ...cell$3, whiteSpace: "nowrap", color: "var(--gold-2)" }, children: [
           t(x.name),
           kind === "ekadashi" && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "muted", style: { fontSize: 12 }, children: [
             " · ",
             t(x.paksha)
           ] })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$2, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }, children: at(x.start) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$2, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }, children: at(x.end) }),
-        showFest && /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$2, children: [x.festival && t(x.festival), special && t(special)].filter(Boolean).join(" · ") })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$3, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }, children: at(x.start) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$3, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }, children: at(x.end) }),
+        showFest && /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$3, children: [x.festival && t(x.festival), special && t(special)].filter(Boolean).join(" · ") })
       ] }, x.start);
     }) })
   ] }) });
@@ -53028,13 +53243,13 @@ function TithiYear({ kind, year }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     PageShell,
     {
-      title: isE ? L$3(`Ekadashi ${year} List — All Ekadashi Dates with Tithi Timings`, `एकादशी ${year} सूची — सभी एकादशी की तारीख और तिथि समय`) : L$3(`Purnima & Amavasya ${year} — Full Moon and New Moon Dates with Timings`, `पूर्णिमा और अमावस्या ${year} — सभी तारीख और तिथि समय`),
-      description: isE ? L$3(`All ${list.length} Ekadashi fasts of ${year} with their names, dates, and the exact time each Ekadashi tithi begins and ends (IST), worked out for Jaipur.`, `${year} की सभी ${list.length} एकादशी — नाम, तारीख और हर एकादशी तिथि के आरंभ व समाप्ति का सटीक समय (IST), जयपुर के अनुसार।`) : L$3(`Every Purnima and Amavasya of ${year} with dates and exact tithi start and end times (IST), Somvati Amavasya and the festivals that fall on them.`, `${year} की हर पूर्णिमा और अमावस्या — तारीख, तिथि के आरंभ और समाप्ति का सटीक समय (IST), सोमवती अमावस्या और इन पर पड़ने वाले त्योहार।`),
+      title: isE ? L$4(`Ekadashi ${year} List — All Ekadashi Dates with Tithi Timings`, `एकादशी ${year} सूची — सभी एकादशी की तारीख और तिथि समय`) : L$4(`Purnima & Amavasya ${year} — Full Moon and New Moon Dates with Timings`, `पूर्णिमा और अमावस्या ${year} — सभी तारीख और तिथि समय`),
+      description: isE ? L$4(`All ${list.length} Ekadashi fasts of ${year} with their names, dates, and the exact time each Ekadashi tithi begins and ends (IST), worked out for Jaipur.`, `${year} की सभी ${list.length} एकादशी — नाम, तारीख और हर एकादशी तिथि के आरंभ व समाप्ति का सटीक समय (IST), जयपुर के अनुसार।`) : L$4(`Every Purnima and Amavasya of ${year} with dates and exact tithi start and end times (IST), Somvati Amavasya and the festivals that fall on them.`, `${year} की हर पूर्णिमा और अमावस्या — तारीख, तिथि के आरंभ और समाप्ति का सटीक समय (IST), सोमवती अमावस्या और इन पर पड़ने वाले त्योहार।`),
       disclaimer: DISCLAIMER.jyotish,
       seed: isE ? 171 : 173,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "24px" }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: isE ? L$3(`Ekadashi ${year}`, `एकादशी ${year}`) : L$3(`Purnima & Amavasya ${year}`, `पूर्णिमा और अमावस्या ${year}`) }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: isE ? L$4(`Ekadashi ${year}`, `एकादशी ${year}`) : L$4(`Purnima & Amavasya ${year}`, `पूर्णिमा और अमावस्या ${year}`) }] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "h1 rise", children: isE ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
             t("Ekadashi", "एकादशी"),
             " ",
@@ -53095,15 +53310,15 @@ function TithiYear({ kind, year }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("Neither is considered suitable for starting new work like a marriage or griha pravesh; Amavasya in particular is avoided for auspicious beginnings.", "दोनों में से कोई भी विवाह या गृह प्रवेश जैसे नए काम शुरू करने के लिए उचित नहीं माना जाता; विशेष रूप से अमावस्या शुभ शुरुआत के लिए टाली जाती है।") })
           ] })
         ] }) }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: isE ? L$3(`Ekadashi ${year} — questions`, `एकादशी ${year} — प्रश्न-उत्तर`) : L$3(`Purnima & Amavasya ${year} — questions`, `पूर्णिमा और अमावस्या ${year} — प्रश्न-उत्तर`), items: isE ? [
-          [L$3(`How many Ekadashis are there in ${year}?`, `${year} में कितनी एकादशी हैं?`), L$3(`${list.length}, counting every Ekadashi tithi that begins in ${year}.`, `${list.length}, ${year} में शुरू होने वाली हर एकादशी तिथि को गिनकर।`)],
-          [L$3("Why do two calendars show different dates for the same Ekadashi?", "एक ही एकादशी की तारीख दो कैलेंडर में अलग क्यों?"), L$3("When Ekadashi is current at two sunrises, or when Dashami runs into the early morning, Smarta and Vaishnava traditions choose different days. The place also matters, because the day is counted from local sunrise.", "जब एकादशी दो सूर्योदयों पर हो, या दशमी सुबह-सुबह तक चले, तो स्मार्त और वैष्णव परंपराएँ अलग दिन चुनती हैं। जगह भी मायने रखती है, क्योंकि दिन स्थानीय सूर्योदय से गिना जाता है।")],
-          [L$3("When should I break the Ekadashi fast?", "एकादशी व्रत कब खोलें?"), L$3("On Dwadashi, after sunrise and before Dwadashi tithi ends. Many avoid the first quarter of Dwadashi (Hari Vasar) and prefer the morning.", "द्वादशी को, सूर्योदय के बाद और द्वादशी तिथि समाप्त होने से पहले। कई लोग द्वादशी का पहला चौथाई भाग (हरि वासर) टालते हैं और सुबह का समय चुनते हैं।")],
-          [L$3("Is the Ekadashi date the same in Delhi, Mumbai and abroad?", "क्या दिल्ली, मुंबई और विदेश में एकादशी की तारीख एक ही है?"), L$3("Within India it is almost always the same day. Abroad, especially in the Americas, the local sunrise can make it a day earlier or later.", "भारत में लगभग हमेशा एक ही दिन होती है। विदेश में, ख़ासकर अमेरिका में, स्थानीय सूर्योदय के कारण एक दिन पहले या बाद हो सकती है।")]
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: isE ? L$4(`Ekadashi ${year} — questions`, `एकादशी ${year} — प्रश्न-उत्तर`) : L$4(`Purnima & Amavasya ${year} — questions`, `पूर्णिमा और अमावस्या ${year} — प्रश्न-उत्तर`), items: isE ? [
+          [L$4(`How many Ekadashis are there in ${year}?`, `${year} में कितनी एकादशी हैं?`), L$4(`${list.length}, counting every Ekadashi tithi that begins in ${year}.`, `${list.length}, ${year} में शुरू होने वाली हर एकादशी तिथि को गिनकर।`)],
+          [L$4("Why do two calendars show different dates for the same Ekadashi?", "एक ही एकादशी की तारीख दो कैलेंडर में अलग क्यों?"), L$4("When Ekadashi is current at two sunrises, or when Dashami runs into the early morning, Smarta and Vaishnava traditions choose different days. The place also matters, because the day is counted from local sunrise.", "जब एकादशी दो सूर्योदयों पर हो, या दशमी सुबह-सुबह तक चले, तो स्मार्त और वैष्णव परंपराएँ अलग दिन चुनती हैं। जगह भी मायने रखती है, क्योंकि दिन स्थानीय सूर्योदय से गिना जाता है।")],
+          [L$4("When should I break the Ekadashi fast?", "एकादशी व्रत कब खोलें?"), L$4("On Dwadashi, after sunrise and before Dwadashi tithi ends. Many avoid the first quarter of Dwadashi (Hari Vasar) and prefer the morning.", "द्वादशी को, सूर्योदय के बाद और द्वादशी तिथि समाप्त होने से पहले। कई लोग द्वादशी का पहला चौथाई भाग (हरि वासर) टालते हैं और सुबह का समय चुनते हैं।")],
+          [L$4("Is the Ekadashi date the same in Delhi, Mumbai and abroad?", "क्या दिल्ली, मुंबई और विदेश में एकादशी की तारीख एक ही है?"), L$4("Within India it is almost always the same day. Abroad, especially in the Americas, the local sunrise can make it a day earlier or later.", "भारत में लगभग हमेशा एक ही दिन होती है। विदेश में, ख़ासकर अमेरिका में, स्थानीय सूर्योदय के कारण एक दिन पहले या बाद हो सकती है।")]
         ] : [
-          [L$3("Is Purnima the same as the full Moon?", "क्या पूर्णिमा और पूर्ण चंद्रमा एक ही हैं?"), L$3("Purnima is the tithi that ends at the exact full Moon, so it covers the hours before it. The astronomical full Moon is the moment Purnima tithi ends.", "पूर्णिमा वह तिथि है जो ठीक पूर्ण चंद्रमा पर समाप्त होती है, इसलिए उससे पहले के घंटे इसमें आते हैं। खगोलीय पूर्ण चंद्रमा वह क्षण है जब पूर्णिमा तिथि समाप्त होती है।")],
-          [L$3("What is Somvati Amavasya?", "सोमवती अमावस्या क्या है?"), L$3(`An Amavasya that falls on a Monday. ${somvati.length ? `In ${year} it falls on ${somvati.map((x) => `${x.day.d}/${x.day.m}`).join(", ")}.` : ""}`, `सोमवार को पड़ने वाली अमावस्या। ${somvati.length ? `${year} में यह ${somvati.map((x) => `${x.day.d}/${x.day.m}`).join(", ")} को है।` : ""}`)],
-          [L$3("Which day is Purnima vrat kept?", "पूर्णिमा व्रत किस दिन रखें?"), L$3("Many keep the vrat on the day the Moon rises during Purnima tithi, which can be the day before the date shown here. Satyanarayan puja is usually done on the evening of that day.", "कई लोग उस दिन व्रत रखते हैं जब पूर्णिमा तिथि में चंद्रोदय हो, जो यहाँ दी गई तारीख से एक दिन पहले हो सकता है। सत्यनारायण पूजा आमतौर पर उसी दिन शाम को होती है।")]
+          [L$4("Is Purnima the same as the full Moon?", "क्या पूर्णिमा और पूर्ण चंद्रमा एक ही हैं?"), L$4("Purnima is the tithi that ends at the exact full Moon, so it covers the hours before it. The astronomical full Moon is the moment Purnima tithi ends.", "पूर्णिमा वह तिथि है जो ठीक पूर्ण चंद्रमा पर समाप्त होती है, इसलिए उससे पहले के घंटे इसमें आते हैं। खगोलीय पूर्ण चंद्रमा वह क्षण है जब पूर्णिमा तिथि समाप्त होती है।")],
+          [L$4("What is Somvati Amavasya?", "सोमवती अमावस्या क्या है?"), L$4(`An Amavasya that falls on a Monday. ${somvati.length ? `In ${year} it falls on ${somvati.map((x) => `${x.day.d}/${x.day.m}`).join(", ")}.` : ""}`, `सोमवार को पड़ने वाली अमावस्या। ${somvati.length ? `${year} में यह ${somvati.map((x) => `${x.day.d}/${x.day.m}`).join(", ")} को है।` : ""}`)],
+          [L$4("Which day is Purnima vrat kept?", "पूर्णिमा व्रत किस दिन रखें?"), L$4("Many keep the vrat on the day the Moon rises during Purnima tithi, which can be the day before the date shown here. Satyanarayan puja is usually done on the evening of that day.", "कई लोग उस दिन व्रत रखते हैं जब पूर्णिमा तिथि में चंद्रोदय हो, जो यहाँ दी गई तारीख से एक दिन पहले हो सकता है। सत्यनारायण पूजा आमतौर पर उसी दिन शाम को होती है।")]
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row center", style: { "--gap": "14px", justifyContent: "center" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/aaj-ka-panchang", className: "btn-ghost", children: t("Aaj Ka Panchang", "आज का पंचांग") }),
@@ -53115,10 +53330,10 @@ function TithiYear({ kind, year }) {
     }
   );
 }
-const L$2 = (en, hi) => ({ en, hi });
-const VARNA_NAMES = [L$2("Shudra", "शूद्र"), L$2("Vaishya", "वैश्य"), L$2("Kshatriya", "क्षत्रिय"), L$2("Brahmin", "ब्राह्मण")];
+const L$3 = (en, hi) => ({ en, hi });
+const VARNA_NAMES = [L$3("Shudra", "शूद्र"), L$3("Vaishya", "वैश्य"), L$3("Kshatriya", "क्षत्रिय"), L$3("Brahmin", "ब्राह्मण")];
 const RASHI_VARNA = [2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3];
-const VASHYA_NAMES = [L$2("Chatushpada (quadruped)", "चतुष्पद"), L$2("Manava (human)", "मानव (द्विपद)"), L$2("Jalachara (water)", "जलचर"), L$2("Vanachara (wild)", "वनचर"), L$2("Keeta (insect)", "कीट")];
+const VASHYA_NAMES = [L$3("Chatushpada (quadruped)", "चतुष्पद"), L$3("Manava (human)", "मानव (द्विपद)"), L$3("Jalachara (water)", "जलचर"), L$3("Vanachara (wild)", "वनचर"), L$3("Keeta (insect)", "कीट")];
 function vashyaOf(rashi, degInSign) {
   if (rashi === 8) return degInSign < 15 ? 1 : 0;
   if (rashi === 9) return degInSign < 15 ? 0 : 2;
@@ -53132,20 +53347,20 @@ const VASHYA_TABLE = [
   [1, 1, 1, 0, 2]
 ];
 const YONI_NAMES = [
-  L$2("Horse", "अश्व"),
-  L$2("Elephant", "गज"),
-  L$2("Sheep", "मेष (भेड़)"),
-  L$2("Serpent", "सर्प"),
-  L$2("Dog", "श्वान"),
-  L$2("Cat", "मार्जार"),
-  L$2("Rat", "मूषक"),
-  L$2("Cow", "गौ"),
-  L$2("Buffalo", "महिष"),
-  L$2("Tiger", "व्याघ्र"),
-  L$2("Deer", "मृग"),
-  L$2("Monkey", "वानर"),
-  L$2("Mongoose", "नकुल"),
-  L$2("Lion", "सिंह")
+  L$3("Horse", "अश्व"),
+  L$3("Elephant", "गज"),
+  L$3("Sheep", "मेष (भेड़)"),
+  L$3("Serpent", "सर्प"),
+  L$3("Dog", "श्वान"),
+  L$3("Cat", "मार्जार"),
+  L$3("Rat", "मूषक"),
+  L$3("Cow", "गौ"),
+  L$3("Buffalo", "महिष"),
+  L$3("Tiger", "व्याघ्र"),
+  L$3("Deer", "मृग"),
+  L$3("Monkey", "वानर"),
+  L$3("Mongoose", "नकुल"),
+  L$3("Lion", "सिंह")
 ];
 const NAK_YONI = [0, 1, 2, 3, 3, 4, 5, 2, 5, 6, 6, 7, 8, 9, 8, 9, 10, 10, 4, 11, 12, 11, 13, 0, 13, 7, 1];
 const YONI_TABLE = [
@@ -53164,7 +53379,7 @@ const YONI_TABLE = [
   [2, 2, 3, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2],
   [1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4]
 ];
-const PLANETS = [L$2("Sun", "सूर्य"), L$2("Moon", "चंद्र"), L$2("Mars", "मंगल"), L$2("Mercury", "बुध"), L$2("Jupiter", "गुरु"), L$2("Venus", "शुक्र"), L$2("Saturn", "शनि")];
+const PLANETS = [L$3("Sun", "सूर्य"), L$3("Moon", "चंद्र"), L$3("Mars", "मंगल"), L$3("Mercury", "बुध"), L$3("Jupiter", "गुरु"), L$3("Venus", "शुक्र"), L$3("Saturn", "शनि")];
 const RASHI_LORD = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
 const REL = [
   [9, 1, 1, 0, 1, -1, -1],
@@ -53187,7 +53402,7 @@ function maitriScore(a, b) {
   if (s2 === 0) return 1;
   return 0.5;
 }
-const GANA_NAMES = [L$2("Deva", "देव"), L$2("Manushya", "मनुष्य"), L$2("Rakshasa", "राक्षस")];
+const GANA_NAMES = [L$3("Deva", "देव"), L$3("Manushya", "मनुष्य"), L$3("Rakshasa", "राक्षस")];
 const NAK_GANA = [0, 1, 2, 1, 0, 1, 0, 0, 2, 2, 1, 1, 0, 2, 0, 2, 0, 2, 2, 1, 1, 0, 2, 2, 1, 1, 0];
 const GANA_TABLE = [
   // boy rows, girl cols
@@ -53195,20 +53410,20 @@ const GANA_TABLE = [
   [5, 6, 0],
   [1, 0, 6]
 ];
-const NADI_NAMES = [L$2("Adi (Vata)", "आदि"), L$2("Madhya (Pitta)", "मध्य"), L$2("Antya (Kapha)", "अंत्य")];
+const NADI_NAMES = [L$3("Adi (Vata)", "आदि"), L$3("Madhya (Pitta)", "मध्य"), L$3("Antya (Kapha)", "अंत्य")];
 const nadiOf = (nak) => [0, 1, 2, 2, 1, 0][nak % 6];
-const TARA_NAMES = [L$2("Janma", "जन्म"), L$2("Sampat", "संपत"), L$2("Vipat", "विपत"), L$2("Kshema", "क्षेम"), L$2("Pratyari", "प्रत्यरि"), L$2("Sadhaka", "साधक"), L$2("Vadha", "वध"), L$2("Mitra", "मित्र"), L$2("Ati-mitra", "अति मित्र")];
+const TARA_NAMES = [L$3("Janma", "जन्म"), L$3("Sampat", "संपत"), L$3("Vipat", "विपत"), L$3("Kshema", "क्षेम"), L$3("Pratyari", "प्रत्यरि"), L$3("Sadhaka", "साधक"), L$3("Vadha", "वध"), L$3("Mitra", "मित्र"), L$3("Ati-mitra", "अति मित्र")];
 const taraIdx = (from, to) => (to - from + 27) % 27 % 9;
 const taraGood = (i) => ![2, 4, 6].includes(i);
 const KOOTAS = [
-  { key: "varna", max: 1, name: L$2("Varna", "वर्ण"), about: L$2("Temperament and the way each approaches work and duty.", "स्वभाव और काम व कर्तव्य के प्रति दृष्टिकोण।") },
-  { key: "vashya", max: 2, name: L$2("Vashya", "वश्य"), about: L$2("Mutual attraction and who influences whom.", "आपसी आकर्षण और कौन किसे प्रभावित करता है।") },
-  { key: "tara", max: 3, name: L$2("Tara", "तारा"), about: L$2("Birth-star harmony — health and well-being after marriage.", "जन्म नक्षत्रों का तालमेल — विवाह के बाद स्वास्थ्य और कुशलता।") },
-  { key: "yoni", max: 4, name: L$2("Yoni", "योनि"), about: L$2("Physical and intimate compatibility.", "शारीरिक और दांपत्य अनुकूलता।") },
-  { key: "maitri", max: 5, name: L$2("Graha Maitri", "ग्रह मैत्री"), about: L$2("Friendship between the Moon-sign lords — mental wavelength.", "राशि स्वामियों की मित्रता — मानसिक तालमेल।") },
-  { key: "gana", max: 6, name: L$2("Gana", "गण"), about: L$2("Nature: Deva (gentle), Manushya (balanced) or Rakshasa (intense).", "प्रकृति: देव (सौम्य), मनुष्य (संतुलित) या राक्षस (तीव्र)।") },
-  { key: "bhakoot", max: 7, name: L$2("Bhakoot", "भकूट"), about: L$2("Moon-sign distance — family welfare, finances and children.", "राशियों की दूरी — परिवार, धन और संतान।") },
-  { key: "nadi", max: 8, name: L$2("Nadi", "नाड़ी"), about: L$2("Constitution (Vata, Pitta, Kapha) — health and progeny; carries the most weight.", "प्रकृति (वात, पित्त, कफ) — स्वास्थ्य और संतान; सबसे अधिक महत्त्व।") }
+  { key: "varna", max: 1, name: L$3("Varna", "वर्ण"), about: L$3("Temperament and the way each approaches work and duty.", "स्वभाव और काम व कर्तव्य के प्रति दृष्टिकोण।") },
+  { key: "vashya", max: 2, name: L$3("Vashya", "वश्य"), about: L$3("Mutual attraction and who influences whom.", "आपसी आकर्षण और कौन किसे प्रभावित करता है।") },
+  { key: "tara", max: 3, name: L$3("Tara", "तारा"), about: L$3("Birth-star harmony — health and well-being after marriage.", "जन्म नक्षत्रों का तालमेल — विवाह के बाद स्वास्थ्य और कुशलता।") },
+  { key: "yoni", max: 4, name: L$3("Yoni", "योनि"), about: L$3("Physical and intimate compatibility.", "शारीरिक और दांपत्य अनुकूलता।") },
+  { key: "maitri", max: 5, name: L$3("Graha Maitri", "ग्रह मैत्री"), about: L$3("Friendship between the Moon-sign lords — mental wavelength.", "राशि स्वामियों की मित्रता — मानसिक तालमेल।") },
+  { key: "gana", max: 6, name: L$3("Gana", "गण"), about: L$3("Nature: Deva (gentle), Manushya (balanced) or Rakshasa (intense).", "प्रकृति: देव (सौम्य), मनुष्य (संतुलित) या राक्षस (तीव्र)।") },
+  { key: "bhakoot", max: 7, name: L$3("Bhakoot", "भकूट"), about: L$3("Moon-sign distance — family welfare, finances and children.", "राशियों की दूरी — परिवार, धन और संतान।") },
+  { key: "nadi", max: 8, name: L$3("Nadi", "नाड़ी"), about: L$3("Constitution (Vata, Pitta, Kapha) — health and progeny; carries the most weight.", "प्रकृति (वात, पित्त, कफ) — स्वास्थ्य और संतान; सबसे अधिक महत्त्व।") }
 ];
 function personFromNak(nak, rashi) {
   const nakStart = nak * 40 / 3;
@@ -53268,10 +53483,278 @@ function gunaMilan(boy, girl) {
   return { kootas: out, total, notes };
 }
 function verdict(total) {
-  if (total < 18) return { level: 0, label: L$2("Below 18 — not recommended by the classical rule", "18 से कम — शास्त्रीय नियम के अनुसार अनुशंसित नहीं") };
-  if (total < 25) return { level: 1, label: L$2("18–24 — acceptable (average match)", "18–24 — स्वीकार्य (मध्यम मिलान)") };
-  if (total < 33) return { level: 2, label: L$2("25–32 — good match", "25–32 — अच्छा मिलान") };
-  return { level: 3, label: L$2("33–36 — excellent match", "33–36 — उत्तम मिलान") };
+  if (total < 18) return { level: 0, label: L$3("Below 18 — not recommended by the classical rule", "18 से कम — शास्त्रीय नियम के अनुसार अनुशंसित नहीं") };
+  if (total < 25) return { level: 1, label: L$3("18–24 — acceptable (average match)", "18–24 — स्वीकार्य (मध्यम मिलान)") };
+  if (total < 33) return { level: 2, label: L$3("25–32 — good match", "25–32 — अच्छा मिलान") };
+  return { level: 3, label: L$3("33–36 — excellent match", "33–36 — उत्तम मिलान") };
+}
+const nakAttributes = (nak) => ({
+  gana: GANA_NAMES[NAK_GANA[nak]],
+  yoni: YONI_NAMES[NAK_YONI[nak]],
+  nadi: NADI_NAMES[nadiOf(nak)]
+});
+const L$2 = (en, hi) => ({ en, hi });
+const cell$2 = { padding: "9px 10px" };
+const SPAN = 40 / 3;
+const degMin = (x) => {
+  const d = Math.floor(x + 1e-9);
+  const m = Math.round((x - d) * 60);
+  return m === 60 ? `${d + 1}°00′` : `${d}°${String(m).padStart(2, "0")}′`;
+};
+const shortRashi = (r) => L$2(RASHIS[r].name.en.split(" ")[0], RASHIS[r].name.hi);
+const COMBOS = NAKSHATRAS.flatMap((_, n) => nakRashis(n).map((r) => ({ n, r })));
+function NakshatraRoute() {
+  const { slug } = useParams();
+  if (!slug) return /* @__PURE__ */ jsxRuntimeExports.jsx(NakshatraIndex, {});
+  const i = NAK_SLUGS.indexOf(slug);
+  if (i < 0) return /* @__PURE__ */ jsxRuntimeExports.jsx(NotFound, {});
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(NakshatraPage, { i }, i);
+}
+function NakshatraPage({ i }) {
+  const t = useT();
+  const nak = NAKSHATRAS[i];
+  const info = NAK_INFO[i];
+  const attr = nakAttributes(i);
+  const rashis = nakRashis(i);
+  const [myRashi, setMyRashi] = reactExports.useState(rashis[0]);
+  const start = i * SPAN;
+  const end = start + SPAN;
+  const posText = (a, b) => {
+    const ra = Math.floor(a / 30);
+    const rb = Math.floor((b - 1e-9) / 30);
+    return ra === rb ? `${degMin(a - ra * 30)} – ${degMin(b - ra * 30)} ${t(shortRashi(ra))}` : `${degMin(a - ra * 30)} ${t(shortRashi(ra))} – ${degMin(b - rb * 30)} ${t(shortRashi(rb))}`;
+  };
+  const syl = t(nak.syllables).split(", ");
+  const padas = [0, 1, 2, 3].map((p) => {
+    const a = start + p * (SPAN / 4);
+    return { p: p + 1, pos: posText(a, a + SPAN / 4), rashi: Math.floor(a / 30), navamsa: (i * 4 + p) % 12, syl: syl[p] };
+  });
+  const gandmool = GANDMOOL.includes(i);
+  const rows = reactExports.useMemo(() => {
+    const me = personFromNak(i, myRashi);
+    return COMBOS.map(({ n, r }) => {
+      const other = personFromNak(n, r);
+      const asGirl = gunaMilan(other, me);
+      const asBoy = gunaMilan(me, other);
+      return { n, r, girl: asGirl.total, boy: asBoy.total, nadi: asGirl.kootas.nadi.score === 0, bhakoot: asGirl.kootas.bhakoot.score === 0 };
+    });
+  }, [i, myRashi]);
+  const best = [...rows].filter((x) => !x.nadi && !x.bhakoot).sort((a, b) => b.girl + b.boy - (a.girl + a.boy)).slice(0, 6);
+  const name = t(nak.name);
+  const prev = (i + 26) % 27;
+  const next = (i + 1) % 27;
+  const fact = (k, v) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "card", style: { padding: "14px 18px", gap: 4 }, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "eyebrow", style: { letterSpacing: ".18em", fontSize: 11 }, children: k }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { fontSize: 17 }, children: v })
+  ] });
+  const rashiLabel = rashis.map((r) => t(RASHIS[r].name)).join(" / ");
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    PageShell,
+    {
+      title: L$2(`${nak.name.en} Nakshatra — Lord, Deity, Name Letters, Padas & Compatibility`, `${nak.name.hi} नक्षत्र — स्वामी, देवता, नाम अक्षर, चरण और विवाह मिलान`),
+      description: L$2(`${nak.name.en} nakshatra: lord ${nak.lord.en}, deity, symbol, gana, yoni, nadi, name letters ${nak.syllables.en}, the four padas and guna milan scores with all 27 nakshatras.`, `${nak.name.hi} नक्षत्र: स्वामी ${nak.lord.hi}, देवता, प्रतीक, गण, योनि, नाड़ी, नाम अक्षर ${nak.syllables.hi}, चारों चरण और सभी 27 नक्षत्रों से गुण मिलान।`),
+      disclaimer: DISCLAIMER.jyotish,
+      seed: 200 + i,
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "24px" }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$2("Nakshatras", "नक्षत्र"), to: "/nakshatra" }, { label: nak.name }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
+            name,
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("Nakshatra", "नक्षत्र") })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "lead", style: { maxWidth: 760 }, children: t(
+            `${nak.name.en} is nakshatra ${i + 1} of 27, spanning ${posText(start, end)} in the sidereal zodiac. Its lord is ${nak.lord.en}, its deity ${info.deity.en} and its symbol ${info.symbol.en.toLowerCase()}. Children born in it traditionally get a name starting with ${nak.syllables.en}.`,
+            `${nak.name.hi} 27 में से ${i + 1}वाँ नक्षत्र है, जो निरयन राशिचक्र में ${posText(start, end)} तक फैला है। इसके स्वामी ${nak.lord.hi}, देवता ${info.deity.hi} और प्रतीक ${info.symbol.hi} है। इसमें जन्मे बच्चों का नाम परंपरा से ${nak.syllables.hi} से शुरू होता है।`
+          ) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid", style: { "--min": "190px", "--gap": "10px" }, children: [
+            fact(t("Rashi", "राशि"), rashiLabel),
+            fact(t("Lord (dasha)", "स्वामी (दशा)"), t(nak.lord)),
+            fact(t("Deity", "देवता"), t(info.deity)),
+            fact(t("Symbol", "प्रतीक"), t(info.symbol)),
+            fact(t("Gana", "गण"), t(attr.gana)),
+            fact(t("Yoni", "योनि"), t(attr.yoni)),
+            fact(t("Nadi", "नाड़ी"), t(attr.nadi)),
+            fact(t("Nature", "प्रकृति"), t(info.natureName)),
+            fact(t("Name letters", "नाम अक्षर"), t(nak.syllables)),
+            fact(t("Gandmool", "गंडमूल"), gandmool ? t("Yes — shanti puja is traditional", "हाँ — शांति पूजा की परंपरा") : t("No", "नहीं"))
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "20px", maxWidth: 920 }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "h2", children: [
+            t("Nature and traits of", ""),
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: name }),
+            " ",
+            t("", "के जातक")
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "prose", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t(info.traits) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t(
+              `By the classical grouping, ${nak.name.en} is a ${info.natureName.en.toLowerCase()} nakshatra, so the days the Moon passes through it are chosen for ${NATURE_USE[info.nature].en}. Its ${nak.lord.en} rulership means a person born here begins life in the ${nak.lord.en} mahadasha.`,
+              `शास्त्रीय वर्गीकरण में ${nak.name.hi} ${info.natureName.hi} नक्षत्र है, इसलिए जिन दिनों चंद्रमा इसमें होता है, वे ${NATURE_USE[info.nature].hi} के लिए चुने जाते हैं। स्वामी ${nak.lord.hi} होने से इसमें जन्मे व्यक्ति का जीवन ${nak.lord.hi} की महादशा से शुरू होता है।`
+            ) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "muted", style: { fontSize: 14 }, children: t("These are the traditional descriptions. The rashi, Lagna, the planets and the running dasha change how a nakshatra shows up in a real chart.", "ये परंपरागत विवरण हैं। राशि, लग्न, ग्रह और चल रही दशा से असली कुंडली में नक्षत्र का प्रभाव बदल जाता है।") })
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "18px", maxWidth: 920 }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "h2", children: [
+            t("The four padas of", ""),
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: name }),
+            " ",
+            t("", "के चार चरण")
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: "clamp(13px,3.6vw,15px)" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Pada", "चरण") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Position", "स्थिति") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Name letter", "नाम अक्षर") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Navamsa", "नवांश") })
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: padas.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$2, children: p.p }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$2, children: p.pos }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$2, fontWeight: 600, color: "var(--gold-2)" }, children: p.syl }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$2, children: t(shortRashi(p.navamsa)) })
+            ] }, p.p)) })
+          ] }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "muted", style: { fontSize: 14, margin: 0 }, children: [
+            t("Each pada is 3°20′. The navamsa sign of the pada matters in the D-9 chart used for marriage. To find your own pada, use the ", "हर चरण 3°20′ का है। चरण की नवांश राशि विवाह के लिए देखी जाने वाली नवांश (D-9) कुंडली में अहम है। अपना चरण जानने के लिए "),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/rashi-nakshatra-calculator", children: t("Rashi & Nakshatra Calculator", "राशि और नक्षत्र कैलकुलेटर") }),
+            t(".", " देखें।")
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "18px" }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "h2", children: [
+            name,
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("marriage compatibility", "विवाह मिलान") })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "body", style: { margin: 0, maxWidth: 820 }, children: t(`Guna milan scores (out of 36) between ${nak.name.en} and every nakshatra, by the Ashtakoot method. The score changes slightly depending on who is the boy and who is the girl, so both are shown.`, `${nak.name.hi} और हर नक्षत्र के बीच अष्टकूट पद्धति से गुण मिलान (36 में से)। लड़का और लड़की बदलने पर गुण थोड़े बदलते हैं, इसलिए दोनों दिखाए गए हैं।`) }),
+          rashis.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "row", style: { "--gap": "8px", alignItems: "center", fontSize: 14 }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "muted", children: t(`${nak.name.en} falls in two rashis — yours:`, `${nak.name.hi} दो राशियों में है — आपकी:`) }),
+            rashis.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: r === myRashi ? "btn btn-sm" : "btn-ghost btn-sm", "aria-pressed": r === myRashi, onClick: () => setMyRashi(r), children: t(shortRashi(r)) }, r))
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack", style: { "--gap": "8px" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "serif", style: { fontSize: 22, margin: 0, fontWeight: 500 }, children: t("Best matches (no Nadi or Bhakoot dosha)", "सबसे अच्छे मिलान (नाड़ी या भकूट दोष नहीं)") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "row", style: { "--gap": "8px" }, children: best.map((x) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: `/nakshatra/${NAK_SLUGS[x.n]}`, className: "chip", children: [
+              t(NAKSHATRAS[x.n].name),
+              " (",
+              t(shortRashi(x.r)),
+              ") · ",
+              Math.max(x.girl, x.boy)
+            ] }, `${x.n}-${x.r}`)) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: "clamp(13px,3.6vw,15px)" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Partner’s nakshatra", "साथी का नक्षत्र") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: { ...cell$2, textAlign: "right" }, children: t(`${nak.name.en} girl`, `${nak.name.hi} लड़की`) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: { ...cell$2, textAlign: "right" }, children: t(`${nak.name.en} boy`, `${nak.name.hi} लड़का`) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Dosha", "दोष") })
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: rows.map((x) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)", background: x.n === i ? "var(--bg-hover)" : void 0 }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { style: cell$2, children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/nakshatra/${NAK_SLUGS[x.n]}`, children: t(NAKSHATRAS[x.n].name) }),
+                " ",
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "muted", children: [
+                  "(",
+                  t(shortRashi(x.r)),
+                  ")"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$2, textAlign: "right", color: x.girl >= 25 ? "var(--gold-2)" : x.girl < 18 ? "var(--muted)" : void 0 }, children: x.girl }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$2, textAlign: "right", color: x.boy >= 25 ? "var(--gold-2)" : x.boy < 18 ? "var(--muted)" : void 0 }, children: x.boy }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: { ...cell$2, fontSize: 13 }, children: [x.nadi && t("Nadi", "नाड़ी"), x.bhakoot && t("Bhakoot", "भकूट")].filter(Boolean).join(", ") })
+            ] }, `${x.n}-${x.r}`)) })
+          ] }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "muted", style: { fontSize: 14, margin: 0 }, children: [
+            t("Nakshatra-level scores are a first look. For your exact score enter both birth details in the ", "नक्षत्र स्तर के गुण पहली झलक हैं। सटीक गुण के लिए दोनों का जन्म विवरण "),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/guna-milan-calculator", children: t("Guna Milan Calculator", "गुण मिलान कैलकुलेटर") }),
+            t(", and for a marriage decision get the full charts matched.", " में डालें, और विवाह के निर्णय के लिए पूरी कुंडली मिलवाएँ।")
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: L$2(`${nak.name.en} nakshatra — questions`, `${nak.name.hi} नक्षत्र — प्रश्न-उत्तर`), items: [
+          [L$2(`Who is the lord of ${nak.name.en} nakshatra?`, `${nak.name.hi} नक्षत्र का स्वामी कौन है?`), L$2(`${nak.lord.en}. The deity is ${info.deity.en}. Because of the lord, a person born in ${nak.name.en} starts life in the ${nak.lord.en} mahadasha of the Vimshottari system.`, `${nak.lord.hi}। देवता ${info.deity.hi} हैं। स्वामी के कारण ${nak.name.hi} में जन्मे व्यक्ति का जीवन विंशोत्तरी पद्धति में ${nak.lord.hi} की महादशा से शुरू होता है।`)],
+          [L$2(`What are the name letters for ${nak.name.en} nakshatra?`, `${nak.name.hi} नक्षत्र के नाम अक्षर क्या हैं?`), L$2(`${nak.syllables.en} — one for each of the four padas (in order). A baby born in pada 1 traditionally gets a name starting with ${nak.syllables.en.split(", ")[0]}.`, `${nak.syllables.hi} — चारों चरणों के लिए क्रम से एक-एक। पहले चरण में जन्मे बच्चे का नाम परंपरा से ${nak.syllables.hi.split(", ")[0]} से शुरू होता है।`)],
+          [L$2(`What is the gana, yoni and nadi of ${nak.name.en}?`, `${nak.name.hi} का गण, योनि और नाड़ी क्या है?`), L$2(`Gana: ${attr.gana.en}. Yoni: ${attr.yoni.en}. Nadi: ${attr.nadi.en}. These three decide 18 of the 36 points in guna milan.`, `गण: ${attr.gana.hi}। योनि: ${attr.yoni.hi}। नाड़ी: ${attr.nadi.hi}। ये तीनों गुण मिलान के 36 में से 18 गुण तय करते हैं।`)],
+          [L$2(`Is ${nak.name.en} a Gandmool nakshatra?`, `क्या ${nak.name.hi} गंडमूल नक्षत्र है?`), gandmool ? L$2(`Yes. ${nak.name.en} is one of the six Gandmool nakshatras (Ashwini, Ashlesha, Magha, Jyeshtha, Mula, Revati). A Gandmool shanti puja is traditionally done, usually on the 27th day after birth when the Moon returns to the same nakshatra.`, `हाँ। ${nak.name.hi} छह गंडमूल नक्षत्रों (अश्विनी, आश्लेषा, मघा, ज्येष्ठा, मूल, रेवती) में से है। परंपरा से गंडमूल शांति पूजा होती है, आमतौर पर जन्म के 27वें दिन जब चंद्रमा उसी नक्षत्र में लौटता है।`) : L$2(`No. The six Gandmool nakshatras are Ashwini, Ashlesha, Magha, Jyeshtha, Mula and Revati.`, `नहीं। छह गंडमूल नक्षत्र हैं — अश्विनी, आश्लेषा, मघा, ज्येष्ठा, मूल और रेवती।`)]
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row between", style: { "--gap": "14px" }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: `/nakshatra/${NAK_SLUGS[prev]}`, className: "btn-ghost", children: [
+            "← ",
+            t(NAKSHATRAS[prev].name)
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/nakshatra", className: "btn-ghost", children: t("All 27 nakshatras", "सभी 27 नक्षत्र") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: `/nakshatra/${NAK_SLUGS[next]}`, className: "btn-ghost", children: [
+            t(NAKSHATRAS[next].name),
+            " →"
+          ] })
+        ] }) })
+      ]
+    }
+  );
+}
+function NakshatraIndex() {
+  const t = useT();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    PageShell,
+    {
+      title: L$2("27 Nakshatras — List with Lord, Deity, Rashi, Gana and Name Letters", "27 नक्षत्र — स्वामी, देवता, राशि, गण और नाम अक्षर सहित सूची"),
+      description: L$2("All 27 nakshatras of Vedic astrology with their position, rashi, lord, deity, symbol, gana, nadi and name letters, and a page on each with padas and marriage compatibility.", "वैदिक ज्योतिष के सभी 27 नक्षत्र — स्थिति, राशि, स्वामी, देवता, प्रतीक, गण, नाड़ी और नाम अक्षर, और हर नक्षत्र का अलग पेज चरण व विवाह मिलान के साथ।"),
+      disclaimer: DISCLAIMER.jyotish,
+      seed: 199,
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack", style: { "--gap": "24px" }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$2("Nakshatras", "नक्षत्र") }] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "h1 rise", children: [
+            t("The 27", "27"),
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("Nakshatras", "नक्षत्र") })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "lead", style: { maxWidth: 760 }, children: t("The Moon passes through 27 nakshatras (lunar mansions) of 13°20′ each in about 27 days. The nakshatra the Moon was in at birth — the janma nakshatra — decides the first dasha, the name letter and most of the points in kundli matching. Choose a nakshatra to see its traits, padas and compatibility with all the others.", "चंद्रमा लगभग 27 दिनों में 13°20′ के 27 नक्षत्रों से गुज़रता है। जन्म के समय चंद्रमा जिस नक्षत्र में था — जन्म नक्षत्र — उसी से पहली दशा, नाम अक्षर और कुंडली मिलान के ज़्यादातर गुण तय होते हैं। किसी नक्षत्र को चुनकर उसका स्वभाव, चरण और बाकी सबसे मिलान देखें।") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "row", style: { "--gap": "12px" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/rashi-nakshatra-calculator", className: "btn btn-sm", children: t("Find my nakshatra", "मेरा नक्षत्र जानें") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/guna-milan-calculator", className: "btn-ghost btn-sm", children: t("Guna Milan Calculator", "गुण मिलान कैलकुलेटर") })
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "wrap section", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: "clamp(13px,3.6vw,15px)" }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { textAlign: "left" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: "#" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Nakshatra", "नक्षत्र") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Rashi", "राशि") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Lord", "स्वामी") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Deity", "देवता") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Gana", "गण") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { style: cell$2, children: t("Letters", "अक्षर") })
+          ] }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: NAKSHATRAS.map((n, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { style: { borderTop: "1px solid var(--line)" }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$2, children: i + 1 }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: { ...cell$2, whiteSpace: "nowrap" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/nakshatra/${NAK_SLUGS[i]}`, children: t(n.name) }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$2, children: nakRashis(i).map((r) => t(shortRashi(r))).join(" / ") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$2, children: t(n.lord) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$2, children: t(NAK_INFO[i].deity).split(/[,(]/)[0].trim() }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { style: cell$2, children: t(nakAttributes(i).gana) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "muted", style: cell$2, children: t(n.syllables) })
+          ] }, n.name.en)) })
+        ] }) }) }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap stack prose", style: { "--gap": "14px", maxWidth: 900 }, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "h2", children: [
+            t("How nakshatras are", "नक्षत्रों का"),
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t("used", "उपयोग") })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("Each nakshatra has a ruling planet in the order Ketu, Venus, Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, repeated three times. The lord of the birth nakshatra starts the Vimshottari dasha, which is why two people with the same rashi can have very different timelines.", "हर नक्षत्र का एक स्वामी ग्रह है — केतु, शुक्र, सूर्य, चंद्र, मंगल, राहु, गुरु, शनि, बुध — यह क्रम तीन बार दोहराया जाता है। जन्म नक्षत्र का स्वामी विंशोत्तरी दशा शुरू करता है, इसीलिए एक ही राशि वाले दो लोगों का जीवन-क्रम बहुत अलग हो सकता है।") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t("Nakshatras also decide muhurat: fixed (Dhruva) stars such as Rohini and the Uttaras for foundations and house-warming, soft (Mridu) stars such as Mrigashira, Chitra, Anuradha and Revati for marriage, and swift (Laghu) stars such as Ashwini, Pushya and Hasta for travel and new studies. The six Gandmool nakshatras — Ashwini, Ashlesha, Magha, Jyeshtha, Mula and Revati — call for a shanti puja after birth.", "मुहूर्त भी नक्षत्र से तय होते हैं: ध्रुव (स्थिर) नक्षत्र जैसे रोहिणी और तीनों उत्तरा नींव और गृह प्रवेश के लिए, मृदु नक्षत्र जैसे मृगशिरा, चित्रा, अनुराधा और रेवती विवाह के लिए, और लघु नक्षत्र जैसे अश्विनी, पुष्य और हस्त यात्रा और विद्यारंभ के लिए। छह गंडमूल नक्षत्रों — अश्विनी, आश्लेषा, मघा, ज्येष्ठा, मूल और रेवती — में जन्म पर शांति पूजा की जाती है।") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { children: [
+            t("Today’s nakshatra and its end time are on the ", "आज का नक्षत्र और उसका समाप्ति समय "),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/aaj-ka-panchang", children: t("Aaj Ka Panchang", "आज का पंचांग") }),
+            t(" page.", " पेज पर है।")
+          ] })
+        ] }) })
+      ]
+    }
+  );
 }
 const L$1 = (en, hi) => ({ en, hi });
 const cell$1 = { padding: "10px 12px" };
@@ -53547,6 +54030,7 @@ function GunaMilan() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-tight", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap row center", style: { "--gap": "14px", justifyContent: "center" }, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/rashi-nakshatra-calculator", className: "btn-ghost", children: t("Find your rashi & nakshatra", "अपनी राशि और नक्षत्र जानें") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/kundli-milan", className: "btn-ghost", children: t("Kundli Milan consultation", "कुंडली मिलान परामर्श") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/nakshatra", className: "btn-ghost", children: t("Nakshatra compatibility", "नक्षत्र मिलान") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/blog/guna-milan-36-gunas-explained", className: "btn-ghost", children: t("36 gunas explained", "36 गुण विस्तार से") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/aaj-ka-panchang", className: "btn-ghost", children: t("Aaj Ka Panchang", "आज का पंचांग") })
         ] }) })
@@ -53855,6 +54339,8 @@ function SiteRoutes() {
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "faq", element: /* @__PURE__ */ jsxRuntimeExports.jsx(FaqPage, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "rahu-kaal-jaipur", element: /* @__PURE__ */ jsxRuntimeExports.jsx(RahuKaal, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "rahu-kaal/:city", element: /* @__PURE__ */ jsxRuntimeExports.jsx(RahuKaal, {}) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "nakshatra", element: /* @__PURE__ */ jsxRuntimeExports.jsx(NakshatraRoute, {}) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "nakshatra/:slug", element: /* @__PURE__ */ jsxRuntimeExports.jsx(NakshatraRoute, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "guna-milan-calculator", element: /* @__PURE__ */ jsxRuntimeExports.jsx(GunaMilan, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "rashi-nakshatra-calculator", element: /* @__PURE__ */ jsxRuntimeExports.jsx(RashiCalculator, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Route, { path: "aaj-ka-panchang", element: /* @__PURE__ */ jsxRuntimeExports.jsx(AajKaPanchang, {}) }),
