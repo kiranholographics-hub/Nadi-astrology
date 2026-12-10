@@ -238,6 +238,7 @@ export default function RashiCalculator() {
         <div className="wrap row center" style={{ '--gap': '14px', justifyContent: 'center' }}>
           <Link to="/aaj-ka-panchang" className="btn-ghost">{t('Aaj Ka Panchang', 'आज का पंचांग')}</Link>
           <Link to="/rahu-kaal-jaipur" className="btn-ghost">{t('Rahu Kaal & Choghadiya today', 'आज का राहु काल और चौघड़िया')}</Link>
+          <Link to="/sade-sati-calculator" className="btn-ghost">{t('Sade Sati Calculator', 'साढ़ेसाती कैलकुलेटर')}</Link>
           <Link to="/guna-milan-calculator" className="btn-ghost">{t('Guna Milan Calculator', 'गुण मिलान कैलकुलेटर')}</Link>
         </div>
       </section>
