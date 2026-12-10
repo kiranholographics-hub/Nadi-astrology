@@ -4,6 +4,7 @@ import { DISCLAIMER, PageShell } from '../components/Layout.jsx';
 import { Breadcrumb, Faq } from '../components/ui.jsx';
 import { useApp, useT } from '../context/AppContext.jsx';
 import { CITIES } from '../data/panchang.js';
+import { NAK_SLUGS } from '../data/nakshatraInfo.js';
 import { DASHA, NAKSHATRAS, RASHIS, birthChart, dms } from '../data/jyotish.js';
 
 const L = (en, hi) => ({ en, hi });
@@ -197,7 +198,7 @@ export default function RashiCalculator() {
                   return (
                     <tr key={n.name.en} style={{ borderTop: '1px solid var(--line)' }}>
                       <td className="muted" style={cell}>{i + 1}</td>
-                      <td style={{ ...cell, whiteSpace: 'nowrap' }}>{t(n.name)}</td>
+                      <td style={{ ...cell, whiteSpace: 'nowrap' }}><Link to={`/nakshatra/${NAK_SLUGS[i]}`}>{t(n.name)}</Link></td>
                       <td className="muted" style={cell}>{a === b ? t(RASHIS[a].name) : `${t(RASHIS[a].name)} / ${t(RASHIS[b].name)}`}</td>
                       <td style={cell}>{t(n.lord)}</td>
                       <td style={cell}>{t(n.syllables)}</td>
