@@ -26,6 +26,7 @@ import RahuKaal from './pages/RahuKaal.jsx';
 import RashiCalculator from './pages/RashiCalculator.jsx';
 import AajKaPanchang from './pages/AajKaPanchang.jsx';
 import TithiYear from './pages/TithiYear.jsx';
+import GunaMilan from './pages/GunaMilan.jsx';
 import HinduCalendar from './pages/HinduCalendar.jsx';
 
 // Admin is loaded only when someone opens /admin, so the public site stays light.
@@ -54,6 +55,7 @@ function SiteRoutes() {
       <Route path="faq" element={<FaqPage />} />
       <Route path="rahu-kaal-jaipur" element={<RahuKaal />} />
       <Route path="rahu-kaal/:city" element={<RahuKaal />} />
+      <Route path="guna-milan-calculator" element={<GunaMilan />} />
       <Route path="rashi-nakshatra-calculator" element={<RashiCalculator />} />
       <Route path="aaj-ka-panchang" element={<AajKaPanchang />} />
       <Route path="ekadashi-2027" element={<TithiYear kind="ekadashi" year={2027} />} />
