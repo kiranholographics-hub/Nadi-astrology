@@ -199,7 +199,7 @@ export default function GunaMilan() {
               <p className="body" style={{ margin: 0 }}>{t('Guna milan compares only the Moon’s position. It does not check Manglik dosha, the 7th house, the dashas running at the time of marriage or the strength of the two charts — and a high score with a weak 7th house, or a low score with strong charts, is common. Pt. Rajneesh Sharma reads both full horoscopes before advising on a marriage.', 'गुण मिलान सिर्फ़ चंद्रमा की स्थिति की तुलना करता है। इसमें मांगलिक दोष, सप्तम भाव, विवाह के समय चल रही दशा या दोनों कुंडलियों की मज़बूती नहीं देखी जाती — ऊँचे गुण पर कमज़ोर सप्तम भाव, या कम गुण पर मज़बूत कुंडलियाँ, आम बात है। पं. रजनीश शर्मा विवाह की सलाह से पहले दोनों पूरी कुंडलियाँ देखते हैं।')}</p>
               <div className="row" style={{ '--gap': '12px' }}>
                 <Link to="/kundli-milan" className="btn btn-sm">{t('Get full kundli matching', 'पूरा कुंडली मिलान कराएँ')}</Link>
-                <Link to="/blog/manglik-dosha-meaning-cancellation-remedies" className="btn-ghost btn-sm">{t('Manglik dosha explained', 'मांगलिक दोष समझें')}</Link>
+                <Link to="/manglik-dosha-calculator" className="btn-ghost btn-sm">{t('Check Manglik dosha', 'मांगलिक दोष जाँचें')}</Link>
               </div>
             </div>
           </div>

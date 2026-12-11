@@ -137,7 +137,7 @@ export default function KundliMilan() {
         ]} />
       </section>
       <div className="wrap row z" style={{ '--gap': '10px 20px', fontSize: 14, color: 'var(--muted)', paddingBottom: 'var(--sp-section)', maxWidth: 860 }}>
-        {t('Related:', 'संबंधित:')} <Link to="/guna-milan-calculator">{t('Free Guna Milan calculator', 'मुफ़्त गुण मिलान कैलकुलेटर')}</Link><Link to="/vedic-astrology">{t('Vedic birth chart consultation', 'वैदिक कुंडली परामर्श')}</Link><Link to="/kp-prashna">{t('KP Prashna: “When will I get married?”', 'केपी प्रश्न: “शादी कब होगी?”')}</Link><Link to="/nadi-astrology">{t('Nadi reading — Kandam 7 (marriage)', 'नाड़ी रीडिंग — कांडम 7 (विवाह)')}</Link><Link to="/yantra-shop">{t('Yantras for marriage', 'विवाह के लिए यंत्र')}</Link>
+        {t('Related:', 'संबंधित:')} <Link to="/guna-milan-calculator">{t('Free Guna Milan calculator', 'मुफ़्त गुण मिलान कैलकुलेटर')}</Link><Link to="/manglik-dosha-calculator">{t('Free Manglik dosha check', 'मुफ़्त मांगलिक दोष जाँच')}</Link><Link to="/vedic-astrology">{t('Vedic birth chart consultation', 'वैदिक कुंडली परामर्श')}</Link><Link to="/kp-prashna">{t('KP Prashna: “When will I get married?”', 'केपी प्रश्न: “शादी कब होगी?”')}</Link><Link to="/nadi-astrology">{t('Nadi reading — Kandam 7 (marriage)', 'नाड़ी रीडिंग — कांडम 7 (विवाह)')}</Link><Link to="/yantra-shop">{t('Yantras for marriage', 'विवाह के लिए यंत्र')}</Link>
       </div>
     </PageShell>
   );
