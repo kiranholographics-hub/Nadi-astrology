@@ -159,6 +159,7 @@ function Footer({ disclaimer = DISCLAIMER.default }) {
           <Link to="/rahu-kaal-jaipur">{t('Rahu Kaal Today', 'आज का राहु काल')}</Link>
           <Link to="/nakshatra">{t('27 Nakshatras', '27 नक्षत्र')}</Link>
           <Link to="/rashifal-2027">{t('Rashifal 2027', 'राशिफल 2027')}</Link>
+          <Link to="/numerology-calculator">{t('Numerology Calculator', 'अंक ज्योतिष कैलकुलेटर')}</Link>
           <Link to="/sade-sati-calculator">{t('Sade Sati Calculator', 'साढ़ेसाती कैलकुलेटर')}</Link>
           <Link to="/manglik-dosha-calculator">{t('Manglik Dosha Calculator', 'मांगलिक दोष कैलकुलेटर')}</Link>
           <Link to="/guna-milan-calculator">{t('Guna Milan Calculator', 'गुण मिलान कैलकुलेटर')}</Link>
