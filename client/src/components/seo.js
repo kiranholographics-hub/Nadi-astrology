@@ -1,7 +1,26 @@
 import { SITE } from '../data/site.js';
 import { stripLang, withLang } from './lang.js';
 
-const ORIGIN = (import.meta.env.VITE_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, '');
+const ORIGIN = (import.meta.env.VITE_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : 'https://nadiastrologerindia.com')).replace(/\/$/, '');
+
+// Server render: JSON-LD collected while rendering, so it goes into the first HTML response
+// (effects do not run on the server). The browser then updates the same <script id="ld-…"> tags.
+const ssrLd = new Map();
+export function collectJsonLd(id, data) {
+  if (typeof document === 'undefined' && data) ssrLd.set(id, data);
+}
+export function takeJsonLd() {
+  const out = [...ssrLd.entries()];
+  ssrLd.clear();
+  return out;
+}
+
+// BreadcrumbList for a page: items are [{ name, path }] from Home to the current page.
+export const breadcrumbSchema = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, ...(it.path ? { item: `${ORIGIN}${it.path}` } : {}) })),
+});
 
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);

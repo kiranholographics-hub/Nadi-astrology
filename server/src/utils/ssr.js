@@ -12,12 +12,12 @@ import { yantraContent } from '../data/yantraContent.js';
 // (and link previews) see the content without running JavaScript. The bundle is built by
 // scripts/build-client.js into server/ssr. If it is missing or fails, the site still works as before.
 const BUNDLE = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../ssr/entry-server.js');
-let renderer; // Promise<render | null>
+let renderer; // Promise<bundle module | null>
 
 function loadRenderer() {
   if (!renderer) {
     renderer = fs.existsSync(BUNDLE)
-      ? import(pathToFileURL(BUNDLE).href).then((m) => m.render).catch((err) => {
+      ? import(pathToFileURL(BUNDLE).href).then((m) => m).catch((err) => {
           console.error('[ssr] bundle failed to load:', err.message);
           return null;
         })
@@ -68,18 +68,22 @@ async function loadData(p) {
   return JSON.parse(JSON.stringify(data));
 }
 
+// Safe inside <script>: no "</script>" and no JS line separators.
+const safeJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
 // "<div id=root>…page…</div><script>window.__INITIAL_DATA__=…</script>", or null to skip.
 export async function renderPage(url, bare) {
   if (bare === '/admin' || bare.startsWith('/admin/') || bare === '/cart') return null;
-  const render = await loadRenderer();
-  if (!render) return null;
+  const mod = await loadRenderer();
+  if (!mod) return null;
   try {
     // Without a database connection the queries would wait; render the static text only.
     const data = mongoose.connection.readyState === 1 ? await loadData(bare).catch(() => ({})) : {};
-    const html = render(url, data);
-    // Safe inside <script>: no "</script>" and no JS line separators.
-    const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-    return { html, script: `<script>window.__INITIAL_DATA__=${json}</script>` };
+    const html = mod.render(url, data);
+    const ld = (mod.takeJsonLd ? mod.takeJsonLd() : [])
+      .map(([id, v]) => `<script type="application/ld+json" id="ld-${id}">${safeJson(v)}</script>`)
+      .join('\n    ');
+    return { html, ld, script: `<script>window.__INITIAL_DATA__=${safeJson(data)}</script>` };
   } catch (err) {
     console.error('[ssr] render failed for', url, '-', err.message);
     return null;

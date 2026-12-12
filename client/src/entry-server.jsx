@@ -6,8 +6,13 @@ import { AppProvider } from './context/AppContext.jsx';
 import { InitialDataProvider } from './context/InitialData.jsx';
 import App from './App.jsx';
 import { langOfPath } from './components/lang.js';
+import { takeJsonLd } from './components/seo.js';
+
+// JSON-LD gathered during the last render: [[id, data], ...]
+export { takeJsonLd };
 
 export function render(url, data = {}) {
+  takeJsonLd(); // start clean
   const lang = langOfPath(url.split('?')[0]);
   return renderToString(
     <StaticRouter location={url}>

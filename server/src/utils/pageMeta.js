@@ -329,7 +329,10 @@ export async function renderIndex(indexHtml, pathname, origin) {
   ].join('\n    ');
   const page = await renderPage(raw, p);
   let out = template;
-  if (page) out = out.replace('<div id="root"></div>', () => `<div id="root">${page.html}</div>\n    ${page.script}`);
+  if (page) {
+    out = out.replace('<div id="root"></div>', () => `<div id="root">${page.html}</div>\n    ${page.script}`);
+    if (page.ld) out = out.replace('</head>', () => `    ${page.ld}\n  </head>`);
+  }
   return out
     .replace(/<html lang="[^"]*"/, `<html lang="${hi ? 'hi' : 'en'}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)

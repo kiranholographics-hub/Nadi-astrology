@@ -6,7 +6,7 @@ import { Breadcrumb, PlayBox } from '../components/ui.jsx';
 import { YantraArt } from '../components/Yantra.jsx';
 import { PlayIcon, PlusIcon } from '../components/Icons.jsx';
 import { getYantra } from '../api/index.js';
-import { faqSchema, setJsonLd } from '../components/seo.js';
+import { collectJsonLd, faqSchema, setJsonLd } from '../components/seo.js';
 import { useApp, usePrice, useT } from '../context/AppContext.jsx';
 import { catLabel, yName, SIZE_HI } from '../data/yantraI18n.js';
 import { SITE, waLink } from '../data/site.js';
@@ -55,6 +55,7 @@ export default function YantraDetail() {
     ...(c?.faqs || []),
   ];
   const faqKey = `${y?.slug}|${faqs.length}|${t('a', 'b')}`;
+  if (y) collectJsonLd('faq', faqSchema(faqs.map(([q, a]) => [t(q), t(a)]).filter(([, a]) => !a.includes('['))));
   useEffect(() => {
     if (!y) return undefined;
     setJsonLd('faq', faqSchema(faqs.map(([q, a]) => [t(q), t(a)]).filter(([, a]) => !a.includes('['))));
