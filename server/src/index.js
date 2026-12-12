@@ -17,6 +17,7 @@ import { BLOG_BATCH, blogPosts2 } from './data/blogArticles2.js';
 import { BLOG_BATCH3, blogPosts3 } from './data/blogArticles3.js';
 import { BLOG_BATCH4, blogPosts4 } from './data/blogArticles4.js';
 import { BLOG_BATCH5, BLOG_SCHEDULE_ORDER_5, blogPosts5 } from './data/blogArticles5.js';
+import { BLOG_BATCH6, BLOG_SCHEDULE_ORDER_6, blogPosts6 } from './data/blogArticles6.js';
 import SeedState from './models/SeedState.js';
 import { BLOG_SCHEDULE_KEY, BLOG_SCHEDULE_ORDER, publishSlots } from './utils/blogSchedule.js';
 
@@ -57,7 +58,7 @@ async function start() {
   }
 
   // Later batches of blog articles: each added once as drafts (slugs that already exist are skipped).
-  for (const [key, posts] of [[BLOG_BATCH, blogPosts2], [BLOG_BATCH3, blogPosts3], [BLOG_BATCH4, blogPosts4], [BLOG_BATCH5, blogPosts5]]) {
+  for (const [key, posts] of [[BLOG_BATCH, blogPosts2], [BLOG_BATCH3, blogPosts3], [BLOG_BATCH4, blogPosts4], [BLOG_BATCH5, blogPosts5], [BLOG_BATCH6, blogPosts6]]) {
     if (await SeedState.exists({ key })) continue;
     let added = 0;
     for (const p of posts) {
@@ -117,6 +118,7 @@ async function start() {
     [BLOG_SCHEDULE_KEY, BLOG_SCHEDULE_ORDER],
     ['blog-schedule-2', blogPosts4.map((p) => p.slug)],
     ['blog-schedule-3', BLOG_SCHEDULE_ORDER_5],
+    ['blog-schedule-4', BLOG_SCHEDULE_ORDER_6],
   ];
   for (const [key, order] of schedules) {
     if (await SeedState.exists({ key })) continue;

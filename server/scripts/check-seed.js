@@ -9,6 +9,7 @@ import { blogPosts2 } from '../src/data/blogArticles2.js';
 import { blogPosts3 } from '../src/data/blogArticles3.js';
 import { blogPosts4 } from '../src/data/blogArticles4.js';
 import { blogPosts5 } from '../src/data/blogArticles5.js';
+import { blogPosts6 } from '../src/data/blogArticles6.js';
 import { countries } from '../src/data/countries.js';
 import { countries2 } from '../src/data/countries2.js';
 import { yantras } from '../src/data/yantras.js';
@@ -31,7 +32,7 @@ const check = (Model, label, docs, extra = {}) => {
   console.log(`${label}: ${docs.length} checked`);
 };
 
-check(Post, 'blog', [...blogSeed, ...blogPosts2, ...blogPosts3, ...blogPosts4, ...blogPosts5], { status: 'draft' });
+check(Post, 'blog', [...blogSeed, ...blogPosts2, ...blogPosts3, ...blogPosts4, ...blogPosts5, ...blogPosts6], { status: 'draft' });
 check(Country, 'country', [...countries, ...countries2]);
 check(Yantra, 'yantra', yantras);
 
