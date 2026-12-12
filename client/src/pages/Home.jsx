@@ -305,6 +305,13 @@ export default function Home() {
             </span>
             <span className="link-arrow">{t('See today’s panchang', 'आज का पंचांग देखें')} →</span>
           </Link>
+          <Link to="/free-kundli" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
+            <span className="stack" style={{ '--gap': '4px' }}>
+              <span className="serif" style={{ fontSize: 24 }}>{t('Free Janam Kundli', 'फ्री जन्म कुंडली')}</span>
+              <span className="muted">{t('Lagna, Moon and Navamsa charts, all nine planets and your dasha dates from date, time and place of birth.', 'जन्म तिथि, समय और स्थान से लग्न, चंद्र और नवांश कुंडली, नौ ग्रह और दशा की तारीखें।')}</span>
+            </span>
+            <span className="link-arrow">{t('Make my kundli', 'कुंडली बनाएँ')} →</span>
+          </Link>
           <Link to="/rashi-nakshatra-calculator" className="card row between" style={{ padding: '22px 26px', '--gap': '12px', alignItems: 'center' }}>
             <span className="stack" style={{ '--gap': '4px' }}>
               <span className="serif" style={{ fontSize: 24 }}>{t('Find your rashi & nakshatra', 'अपनी राशि और नक्षत्र जानें')}</span>

@@ -30,6 +30,7 @@ import Nakshatra from './pages/Nakshatra.jsx';
 import SadeSati from './pages/SadeSati.jsx';
 import Rashifal from './pages/Rashifal.jsx';
 import NumerologyCalculator, { NumerologyRoute } from './pages/Numerology.jsx';
+import FreeKundli from './pages/FreeKundli.jsx';
 import Manglik from './pages/Manglik.jsx';
 import GunaMilan from './pages/GunaMilan.jsx';
 import HinduCalendar from './pages/HinduCalendar.jsx';
@@ -65,6 +66,7 @@ function SiteRoutes() {
       <Route path="sade-sati-calculator" element={<SadeSati />} />
       <Route path="rashifal-2027" element={<Rashifal />} />
       <Route path="rashifal-2027/:rashi" element={<Rashifal />} />
+      <Route path="free-kundli" element={<FreeKundli />} />
       <Route path="numerology-calculator" element={<NumerologyCalculator />} />
       <Route path="numerology/:slug" element={<NumerologyRoute />} />
       <Route path="manglik-dosha-calculator" element={<Manglik />} />
