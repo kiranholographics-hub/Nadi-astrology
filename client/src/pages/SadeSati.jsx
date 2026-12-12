@@ -209,6 +209,7 @@ export default function SadeSati() {
 
       <section className="section-tight">
         <div className="wrap row center" style={{ '--gap': '14px', justifyContent: 'center' }}>
+          <Link to="/rashifal-2027" className="btn-ghost">{t('Rashifal 2027', 'राशिफल 2027')}</Link>
           <Link to="/rashi-nakshatra-calculator" className="btn-ghost">{t('Rashi & Nakshatra Calculator', 'राशि और नक्षत्र कैलकुलेटर')}</Link>
           <Link to="/guna-milan-calculator" className="btn-ghost">{t('Guna Milan Calculator', 'गुण मिलान कैलकुलेटर')}</Link>
           <Link to="/blog/shani-sade-sati-meaning-remedies" className="btn-ghost">{t('Sade Sati meaning & remedies', 'साढ़ेसाती का अर्थ और उपाय')}</Link>

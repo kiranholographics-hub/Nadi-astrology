@@ -28,6 +28,7 @@ import AajKaPanchang from './pages/AajKaPanchang.jsx';
 import TithiYear from './pages/TithiYear.jsx';
 import Nakshatra from './pages/Nakshatra.jsx';
 import SadeSati from './pages/SadeSati.jsx';
+import Rashifal from './pages/Rashifal.jsx';
 import Manglik from './pages/Manglik.jsx';
 import GunaMilan from './pages/GunaMilan.jsx';
 import HinduCalendar from './pages/HinduCalendar.jsx';
@@ -61,6 +62,8 @@ function SiteRoutes() {
       <Route path="nakshatra" element={<Nakshatra />} />
       <Route path="nakshatra/:slug" element={<Nakshatra />} />
       <Route path="sade-sati-calculator" element={<SadeSati />} />
+      <Route path="rashifal-2027" element={<Rashifal />} />
+      <Route path="rashifal-2027/:rashi" element={<Rashifal />} />
       <Route path="manglik-dosha-calculator" element={<Manglik />} />
       <Route path="guna-milan-calculator" element={<GunaMilan />} />
       <Route path="rashi-nakshatra-calculator" element={<RashiCalculator />} />
