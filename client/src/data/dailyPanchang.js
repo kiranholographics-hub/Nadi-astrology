@@ -263,3 +263,7 @@ export function monthCalendar(year, month, city) {
   monthCache.set(key, res);
   return res;
 }
+
+// Tithi running at jd (UT): { idx 0–29, end } — for festival rules.
+export const tithiAt = (jd) => limb('tithi', jd);
+export const jdAtIst = jdOf;
