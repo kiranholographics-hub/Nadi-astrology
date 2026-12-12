@@ -44,7 +44,7 @@ export function planetLongitude(body, jd) {
   return norm(lonJ2000 + precession - ayanamsa(jde));
 }
 
-export const planetSign = (body, jd) => Math.floor(planetLongitude(body, jd) / 30);
+export const planetSign = (body, jd) => Math.floor((body === 'rahu' ? rahuLongitude(jd) : planetLongitude(body, jd)) / 30);
 
 // Sign changes of a planet between two JDs: [{ jd, from, to }]. Retrograde
 // back-and-forth entries are included. Steps of `step` days, then bisection.
@@ -74,3 +74,11 @@ export function jdToIstDate(jd) {
   return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
 }
 export const jdFromDate = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+
+// Rahu (mean lunar node), sidereal. Ketu is always opposite.
+export function rahuLongitude(jd) {
+  const jde = jd + deltaT(jd) / 86400;
+  const T = (jde - 2451545) / 36525;
+  const node = 125.0445479 - 1934.1362891 * T + 0.0020754 * T * T;
+  return norm(node - ayanamsa(jde));
+}
