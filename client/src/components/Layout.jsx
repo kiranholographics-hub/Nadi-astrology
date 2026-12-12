@@ -7,7 +7,7 @@ import { Link, NavLink } from './LangLink.jsx';
 import { useApp, useT } from '../context/AppContext.jsx';
 import { SITE, show, waLink } from '../data/site.js';
 import { BurgerIcon, CartIcon, ChatIcon, LogoMark } from './Icons.jsx';
-import { applySeo, BASE_SCHEMA, setJsonLd, trackPage } from './seo.js';
+import { applySeo, BASE_SCHEMA, collectJsonLd, setJsonLd, trackPage } from './seo.js';
 
 export const NAV = [
   { to: '/nadi-astrology', label: { en: 'Nadi Astrology', hi: 'नाड़ी ज्योतिष' } },
@@ -213,6 +213,8 @@ export function PageShell({ title, description, image, schema, cta, mobileCta, d
     applySeo({ title: titleText, description: descText, path: pathname, image, lang });
     trackPage(pathname);
   }, [titleText, descText, pathname, image, lang]);
+  collectJsonLd('base', BASE_SCHEMA());
+  collectJsonLd('page', schema || null);
   useEffect(() => {
     setJsonLd('base', BASE_SCHEMA());
     setJsonLd('page', schema || null);

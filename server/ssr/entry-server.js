@@ -47372,7 +47372,21 @@ const ThumbIcon = () => /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "
   /* @__PURE__ */ jsxRuntimeExports.jsx("ellipse", { cx: "18", cy: "19", rx: "9", ry: "12" }),
   /* @__PURE__ */ jsxRuntimeExports.jsx("ellipse", { cx: "18", cy: "19", rx: "13", ry: "16" })
 ] });
-const ORIGIN$1 = (typeof window !== "undefined" ? window.location.origin : "").replace(/\/$/, "");
+const ORIGIN$1 = (typeof window !== "undefined" ? window.location.origin : "https://nadiastrologerindia.com").replace(/\/$/, "");
+const ssrLd = /* @__PURE__ */ new Map();
+function collectJsonLd(id, data) {
+  if (typeof document === "undefined" && data) ssrLd.set(id, data);
+}
+function takeJsonLd() {
+  const out = [...ssrLd.entries()];
+  ssrLd.clear();
+  return out;
+}
+const breadcrumbSchema = (items) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, ...it.path ? { item: `${ORIGIN$1}${it.path}` } : {} }))
+});
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -47678,6 +47692,8 @@ function PageShell({ title, description, image, schema, cta, mobileCta, disclaim
     applySeo({ title: titleText, description: descText, path: pathname, image, lang });
     trackPage(pathname);
   }, [titleText, descText, pathname, image, lang]);
+  collectJsonLd("base", BASE_SCHEMA());
+  collectJsonLd("page", schema || null);
   reactExports.useEffect(() => {
     setJsonLd("base", BASE_SCHEMA());
     setJsonLd("page", schema || null);
@@ -47717,6 +47733,16 @@ function PageShell({ title, description, image, schema, cta, mobileCta, disclaim
 }
 function Breadcrumb({ items }) {
   const t = useT();
+  const { lang } = useApp();
+  const { pathname } = useLocation();
+  const crumbs = [{ name: t("Home", "होम"), path: withLang("/", lang) }, ...items.map((it, i) => ({ name: t(it.label), path: it.to ? withLang(it.to, lang) : i === items.length - 1 ? pathname : null }))].filter((c) => c.path);
+  const ld = breadcrumbSchema(crumbs);
+  collectJsonLd("breadcrumb", ld);
+  const key = crumbs.map((c) => c.path + c.name).join("|");
+  reactExports.useEffect(() => {
+    setJsonLd("breadcrumb", ld);
+    return () => setJsonLd("breadcrumb", null);
+  }, [key]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "breadcrumb", "aria-label": "Breadcrumb", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/", children: t("Home", "होम") }),
     items.map((it, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
@@ -47741,6 +47767,7 @@ function Faq({ title, items, id }) {
   const t = useT();
   const resolved = items.map(([q, a]) => [t(q), typeof a === "object" && a && !a.$$typeof ? t(a) : a]);
   const key = resolved.map(([q]) => q).join("|");
+  collectJsonLd("faq", faqSchema(resolved));
   reactExports.useEffect(() => {
     setJsonLd("faq", faqSchema(resolved));
     return () => setJsonLd("faq", null);
@@ -49929,6 +49956,7 @@ function YantraDetail() {
     ...(c == null ? void 0 : c.faqs) || []
   ];
   const faqKey = `${y == null ? void 0 : y.slug}|${faqs.length}|${t("a", "b")}`;
+  if (y) collectJsonLd("faq", faqSchema(faqs.map(([q, a]) => [t(q), t(a)]).filter(([, a]) => !a.includes("["))));
   reactExports.useEffect(() => {
     if (!y) return void 0;
     setJsonLd("faq", faqSchema(faqs.map(([q, a]) => [t(q), t(a)]).filter(([, a]) => !a.includes("["))));
@@ -57153,6 +57181,7 @@ function App() {
   ] });
 }
 function render(url, data = {}) {
+  takeJsonLd();
   const lang = langOfPath(url.split("?")[0]);
   return renderToString(
     /* @__PURE__ */ jsxRuntimeExports.jsx(StaticRouter, { location: url, children: /* @__PURE__ */ jsxRuntimeExports.jsx(InitialDataProvider, { data, children: /* @__PURE__ */ jsxRuntimeExports.jsx(AppProvider, { initialLang: lang, children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) }) }) })
@@ -57172,5 +57201,6 @@ export {
   jsxRuntimeExports as j,
   reactExports as r,
   render,
+  takeJsonLd,
   useNavigate$1 as u
 };

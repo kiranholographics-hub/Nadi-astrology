@@ -1,11 +1,24 @@
 import { useEffect } from 'react';
 import { Link } from './LangLink.jsx';
-import { faqSchema, setJsonLd } from './seo.js';
+import { useLocation } from 'react-router-dom';
+import { breadcrumbSchema, collectJsonLd, faqSchema, setJsonLd } from './seo.js';
+import { useApp } from '../context/AppContext.jsx';
+import { withLang } from './lang.js';
 import { PlayIcon, PlusIcon } from './Icons.jsx';
 import { useT } from '../context/AppContext.jsx';
 
 export function Breadcrumb({ items }) {
   const t = useT();
+  const { lang } = useApp();
+  const { pathname } = useLocation();
+  const crumbs = [{ name: t('Home', 'होम'), path: withLang('/', lang) }, ...items.map((it, i) => ({ name: t(it.label), path: it.to ? withLang(it.to, lang) : i === items.length - 1 ? pathname : null }))].filter((c) => c.path);
+  const ld = breadcrumbSchema(crumbs);
+  collectJsonLd('breadcrumb', ld);
+  const key = crumbs.map((c) => c.path + c.name).join('|');
+  useEffect(() => {
+    setJsonLd('breadcrumb', ld);
+    return () => setJsonLd('breadcrumb', null);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
       <Link to="/">{t('Home', 'होम')}</Link>
@@ -36,6 +49,7 @@ export function Faq({ title, items, id }) {
   const t = useT();
   const resolved = items.map(([q, a]) => [t(q), typeof a === 'object' && a && !a.$$typeof ? t(a) : a]);
   const key = resolved.map(([q]) => q).join('|');
+  collectJsonLd('faq', faqSchema(resolved));
   useEffect(() => {
     setJsonLd('faq', faqSchema(resolved));
     return () => setJsonLd('faq', null);
