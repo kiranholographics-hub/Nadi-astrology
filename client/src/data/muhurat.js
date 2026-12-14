@@ -99,14 +99,39 @@ export const GRIHA_TITHIS = [1, 2, 4, 6, 9, 10, 11, 12, 16, 17, 19, 21, 24, 25, 
 // Tuesday and Sunday are avoided for entering a new home.
 export const GRIHA_WEEKDAYS = [1, 3, 4, 5, 6];
 
+// Vehicle purchase (vahan kharid): the movable, light and soft nakshatras plus the fixed ones —
+// Ashwini, Rohini, Mrigashira, Punarvasu, Pushya, Uttara Phalguni, Hasta, Chitra, Swati, Anuradha,
+// Uttarashadha, Shravana, Dhanishtha, Shatabhisha, Uttara Bhadrapada, Revati.
+export const VAHAN_NAKSHATRAS = [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26];
+// Every tithi except the Rikta ones (Chaturthi, Navami, Chaturdashi), Ashtami and Amavasya.
+export const VAHAN_TITHIS = [0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16, 17, 19, 20, 21, 24, 25, 26];
+// Tuesday and Saturday are avoided.
+export const VAHAN_WEEKDAYS = [0, 1, 3, 4, 5];
+
+// Mundan (chudakarma): Ashwini, Mrigashira, Punarvasu, Pushya, Hasta, Chitra, Swati, Jyeshtha, Shravana,
+// Dhanishtha, Shatabhisha, Revati.
+export const MUNDAN_NAKSHATRAS = [0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26];
+// Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Trayodashi of the bright half;
+// Dwitiya, Tritiya, Panchami, Saptami, Dashami, Dwadashi of the dark half.
+export const MUNDAN_TITHIS = [1, 2, 4, 6, 9, 10, 12, 16, 17, 19, 21, 24, 26];
+// Monday, Wednesday, Thursday and Friday.
+export const MUNDAN_WEEKDAYS = [1, 3, 4, 5];
+
+const ALL_BLOCKS = ['chaturmas', 'adhik', 'kharmas', 'asta'];
 const RULES = {
-  vivah: { nakshatras: VIVAH_NAKSHATRAS, tithis: VIVAH_TITHIS, weekdays: null },
-  griha: { nakshatras: GRIHA_NAKSHATRAS, tithis: GRIHA_TITHIS, weekdays: GRIHA_WEEKDAYS },
+  vivah: { nakshatras: VIVAH_NAKSHATRAS, tithis: VIVAH_TITHIS, weekdays: null, blocks: ALL_BLOCKS },
+  griha: { nakshatras: GRIHA_NAKSHATRAS, tithis: GRIHA_TITHIS, weekdays: GRIHA_WEEKDAYS, blocks: ALL_BLOCKS },
+  // A vehicle can be bought in any month; only Adhik maas and Pitru Paksha are avoided.
+  vahan: { nakshatras: VAHAN_NAKSHATRAS, tithis: VAHAN_TITHIS, weekdays: VAHAN_WEEKDAYS, blocks: ['adhik', 'pitru'] },
+  // As in the published lists, mundan is avoided in Chaturmas and Adhik maas but not in Kharmas.
+  mundan: { nakshatras: MUNDAN_NAKSHATRAS, tithis: MUNDAN_TITHIS, weekdays: MUNDAN_WEEKDAYS, blocks: ['chaturmas', 'adhik'] },
 };
 
 export const vivahMuhurats = (year, city) => muhurats('vivah', year, city);
 export const grihaPraveshMuhurats = (year, city) => muhurats('griha', year, city);
 
+export const vahanMuhurats = (year, city) => muhurats('vahan', year, city);
+export const mundanMuhurats = (year, city) => muhurats('mundan', year, city);
 function muhurats(kind, year, city) {
   const rules = RULES[kind];
   const key = `${kind}|${year}|${city.id}`;
@@ -141,25 +166,34 @@ function muhurats(kind, year, city) {
     const a = ts.find((t) => t.idx === 10 && t.amanta === 3 && !t.adhik);
     const b = ts.find((t) => t.idx === 10 && t.amanta === 7 && !t.adhik);
     if (a && b) {
-      blocked.push([a.start, b.end]);
+      if (rules.blocks.includes('chaturmas')) blocked.push([a.start, b.end]);
       if (y === year) chaturmas = { from: observe(a, 'sunrise', city).date, to: observe(b, 'sunrise', city).date };
     }
   }
   // Adhik (Purushottam / Mal) maas
-  for (const t of tithis) if (t.adhik) blocked.push([t.start, t.end]);
+  if (rules.blocks.includes('adhik')) for (const t of tithis) if (t.adhik) blocked.push([t.start, t.end]);
+  // Pitru Paksha: Bhadrapada Purnima to Ashwin Amavasya (the dark half of amanta Bhadrapada)
+  let pitru = null;
+  if (rules.blocks.includes('pitru')) {
+    const ps = tithis.filter((t) => t.amanta === 5 && !t.adhik && t.idx >= 14);
+    if (ps.length) {
+      blocked.push([ps[0].start, ps[ps.length - 1].end]);
+      pitru = { from: observe(ps[0], 'sunrise', city).date, to: observe(ps[ps.length - 1], 'sunrise', city).date };
+    }
+  }
   // Kharmas: Sun in Dhanu (8) or Meena (11)
   const sk = [...sankrantis(year - 1), ...sankrantis(year)];
   const kharmas = [];
   for (let i = 0; i < sk.length; i++) {
     if (sk[i].sign === 8 || sk[i].sign === 11) {
       const span = [sk[i].jd, sk[i + 1] ? sk[i + 1].jd : jd1 + 40];
-      blocked.push(span);
+      if (rules.blocks.includes('kharmas')) blocked.push(span);
       if (span[1] > jd0 + 2 && span[0] < jd1 - 2) kharmas.push({ sign: sk[i].sign, from: span[0], to: sk[i + 1] ? span[1] : null });
     }
   }
   // Guru and Shukra asta
   const asta = { venus: combustSpans('venus', jd0 - 1, jd1 + 1), jupiter: combustSpans('jupiter', jd0 - 1, jd1 + 1) };
-  blocked.push(...asta.venus, ...asta.jupiter);
+  if (rules.blocks.includes('asta')) blocked.push(...asta.venus, ...asta.jupiter);
 
   good = subtract(good, blocked);
 
@@ -190,7 +224,7 @@ function muhurats(kind, year, city) {
   }).filter((x) => x && x.date.y === year);
 
   const out = {
-    chaturmas, kharmas, abujh,
+    chaturmas, kharmas, abujh, pitru,
     days: [...days.values()].sort((x, y) => (x.date.m - y.date.m) || (x.date.d - y.date.d)),
     asta: {
       venus: asta.venus.filter(([a, b]) => b > jd0 + 2 && a < jd1 - 2),
