@@ -9,10 +9,10 @@ import { renderPage } from './ssr.js';
 // WhatsApp / Facebook link previews see the right text without running the React app.
 // Keep in sync with the PageShell title / description in client/src/pages (English).
 const NAME = 'Pt. Rajneesh Sharma';
-const HOME_TITLE = `${NAME} — Vedic, KP, Nadi & Vastu Consultant, Jaipur`;
+const HOME_TITLE = `Astrologer in Jaipur — ${NAME} | Nadi, Vedic, KP & Vastu`;
 const DEFAULT_DESC = 'Pt. Rajneesh Sharma — Vedic, KP & Nadi astrologer and Vastu consultant in Jaipur. 12 years of experience, 4000+ office-visit clients, online consultations worldwide.';
 const NAME_HI = 'पं. रजनीश शर्मा';
-const HOME_TITLE_HI = 'पं. रजनीश शर्मा — वैदिक, केपी, नाड़ी ज्योतिषी एवं वास्तु सलाहकार, जयपुर';
+const HOME_TITLE_HI = 'जयपुर में ज्योतिषी — पं. रजनीश शर्मा | नाड़ी, वैदिक, केपी व वास्तु';
 const DEFAULT_DESC_HI = 'पं. रजनीश शर्मा — वैदिक, केपी और नाड़ी ज्योतिषी तथा वास्तु सलाहकार, जयपुर। 12 वर्ष, 4000+ ऑफिस विज़िट क्लाइंट, दुनिया भर में ऑनलाइन परामर्श।';
 
 const STATIC = {
