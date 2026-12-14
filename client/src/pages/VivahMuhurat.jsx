@@ -2,36 +2,19 @@ import { useMemo, useState } from 'react';
 import { Link } from '../components/LangLink.jsx';
 import { DISCLAIMER, PageShell } from '../components/Layout.jsx';
 import { Breadcrumb, Faq } from '../components/ui.jsx';
+import { CitySelect, MuhuratList, byMonth } from '../components/MuhuratList.jsx';
 import { useApp, useT } from '../context/AppContext.jsx';
-import { CITIES, MONTH_NAMES, WEEKDAYS, fmt, fmtDate, weekday } from '../data/panchang.js';
+import { CITIES, MONTH_NAMES, fmtDate } from '../data/panchang.js';
 import { istParts } from '../data/dailyPanchang.js';
 import { NAKSHATRAS } from '../data/jyotish.js';
 import { VIVAH_NAKSHATRAS, vivahMuhurats } from '../data/muhurat.js';
 
 const L = (en, hi) => ({ en, hi });
 const YEAR = 2027;
-const cell = { padding: '9px 10px', verticalAlign: 'top' };
-
-const sameDay = (a, b) => a.y === b.y && a.m === b.m && a.d === b.d;
-const uniq = (xs) => [...new Map(xs.map((x) => [x.en, x])).values()];
-
-// Merge the windows of one day into continuous spans
-function spans(windows) {
-  const out = [];
-  for (const w of windows) {
-    const last = out[out.length - 1];
-    if (last && w.start - last.end < 1 / 1440) { last.end = w.end; last.nak.push(w.nakshatra); last.tithi.push(w.tithi); }
-    else out.push({ start: w.start, end: w.end, nak: [w.nakshatra], tithi: [w.tithi] });
-  }
-  return out;
-}
-
 function useData(city) {
   return useMemo(() => {
     const r = vivahMuhurats(YEAR, city);
-    const byMonth = Array.from({ length: 12 }, () => []);
-    for (const d of r.days) byMonth[d.date.m - 1].push(d);
-    return { ...r, byMonth };
+    return { ...r, byMonth: byMonth(r.days) };
   }, [city]);
 }
 
@@ -43,10 +26,6 @@ export default function VivahMuhurat() {
   const data = useData(city);
   const en = useData(CITIES[0]); // text for the title, description and FAQ stays the same for every city
 
-  const time = (jd, day) => {
-    const p = istParts(jd);
-    return `${fmt(p.minutes, lang)}${sameDay(p.date, day) ? '' : t(' (next day)', ' (अगले दिन)')}`;
-  };
   const dShort = (d, lg = lang) => `${d.d} ${MONTH_NAMES[lg][d.m - 1]}`;
   const jdShort = (jd, lg = lang) => dShort(istParts(jd).date, lg);
   const months = en.byMonth.map((xs, i) => ({ i, n: xs.length })).filter((x) => x.n);
@@ -77,51 +56,11 @@ export default function VivahMuhurat() {
             `${YEAR} has ${total} days with a marriage muhurat. They are worked out from the panchang: the Moon in a marriage nakshatra on a suitable tithi, outside Bhadra, with the Sun out of Kharmas, Jupiter and Venus not combust and Chaturmas over. The busiest months are ${monthList(busiest.map((x) => x.i), 'en')}; there are no muhurats in ${monthList(empty, 'en')}.`,
             `${YEAR} में ${total} दिन विवाह मुहूर्त हैं। ये पंचांग से निकाले गए हैं: चंद्रमा विवाह के नक्षत्र में, उचित तिथि, भद्रा नहीं, सूर्य खरमास से बाहर, गुरु और शुक्र अस्त नहीं और चातुर्मास समाप्त। सबसे ज़्यादा मुहूर्त ${monthList(busiest.map((x) => x.i), 'hi')} में हैं; ${monthList(empty, 'hi')} में कोई मुहूर्त नहीं है।`,
           )}</p>
-          <label className="field" style={{ maxWidth: 280 }}>{t('Timings for', 'समय — शहर')}
-            <select className="input" value={city.id} onChange={(e) => setCityId(e.target.value)}>
-              {CITIES.map((c) => <option key={c.id} value={c.id}>{t(c.name, c.nameHi)}</option>)}
-            </select>
-          </label>
+          <CitySelect city={city} setCity={setCityId} />
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap section stack" style={{ '--gap': '18px' }}>
-          <h2 className="h2">{t('Muhurat days', 'मुहूर्त के दिन')} <em>{t('at a glance', 'एक नज़र में')}</em></h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
-            {data.byMonth.map((xs, i) => (
-              <a key={i} href={xs.length ? `#m${i + 1}` : undefined} className="card" style={{ padding: '12px 14px', gap: 2, textDecoration: 'none', opacity: xs.length ? 1 : 0.6 }}>
-                <span className="eyebrow" style={{ letterSpacing: '.14em', fontSize: 11 }}>{MONTH_NAMES[lang][i]}</span>
-                <span style={{ fontSize: 15 }}>{xs.length ? xs.map((d) => d.date.d).join(', ') : t('No muhurat', 'कोई मुहूर्त नहीं')}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap stack" style={{ '--gap': '28px' }}>
-          {data.byMonth.map((xs, i) => xs.length > 0 && (
-            <div key={i} id={`m${i + 1}`} className="stack" style={{ '--gap': '10px', scrollMarginTop: 90 }}>
-              <h2 className="h3">{t(`Vivah muhurat — ${MONTH_NAMES.en[i]} ${YEAR}`, `विवाह मुहूर्त — ${MONTH_NAMES.hi[i]} ${YEAR}`)} <span className="muted" style={{ fontSize: 15 }}>({xs.length})</span></h2>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'clamp(13px,3.6vw,15px)' }}>
-                  <thead><tr style={{ textAlign: 'left' }}><th style={cell}>{t('Date', 'तारीख')}</th><th style={cell}>{t('Muhurat time', 'मुहूर्त का समय')}</th><th style={cell}>{t('Nakshatra · Tithi', 'नक्षत्र · तिथि')}</th></tr></thead>
-                  <tbody>
-                    {xs.map((d) => (
-                      <tr key={d.date.d} style={{ borderTop: '1px solid var(--line)' }}>
-                        <td style={{ ...cell, whiteSpace: 'nowrap' }}><strong>{d.date.d} {MONTH_NAMES[lang][i]}</strong><br /><span className="muted" style={{ fontSize: 13 }}>{WEEKDAYS[weekday(d.date)][lang]}</span></td>
-                        <td style={cell}>{spans(d.windows).map((s, k) => <div key={k}>{time(s.start, d.date)} – {time(s.end, d.date)}</div>)}</td>
-                        <td className="muted" style={{ ...cell, fontSize: 13 }}>{spans(d.windows).map((s, k) => <div key={k}>{uniq(s.nak).map((x) => t(x)).join(', ')} · {uniq(s.tithi).map((x) => t(x)).join(', ')}</div>)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <MuhuratList days={data.days} heading={(i) => L(`Vivah muhurat — ${MONTH_NAMES.en[i]} ${YEAR}`, `विवाह मुहूर्त — ${MONTH_NAMES.hi[i]} ${YEAR}`)} />
 
       <section className="band">
         <div className="wrap section stack prose" style={{ '--gap': '14px', maxWidth: 900 }}>
