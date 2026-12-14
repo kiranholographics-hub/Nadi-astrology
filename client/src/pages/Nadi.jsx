@@ -45,7 +45,7 @@ export default function Nadi() {
   const cta = { to: '#form', label: L('Book Nadi Reading', 'नाड़ी रीडिंग बुक करें') };
 
   return (
-    <PageShell title={L('Nadi Astrology: Palm Leaf Reading in Jaipur & Online', 'नाड़ी ज्योतिष: जयपुर और ऑनलाइन ताड़-पत्र रीडिंग')} description={L('Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.', 'पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।')} cta={cta} disclaimer={DISCLAIMER.jyotish} seed={11}>
+    <PageShell title={L('Nadi Astrology in Jaipur — Palm Leaf Reading, Office & Online', 'नाड़ी ज्योतिष जयपुर — ताड़-पत्र रीडिंग, ऑफिस और ऑनलाइन')} description={L('Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.', 'पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।')} cta={cta} disclaimer={DISCLAIMER.jyotish} seed={11}>
       <section className="hero">
         <div className="wrap-wide stack" style={{ '--gap': '36px' }}>
           <Breadcrumb items={[{ label: L('Nadi Astrology', 'नाड़ी ज्योतिष') }]} />

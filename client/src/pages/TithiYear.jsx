@@ -131,6 +131,14 @@ export default function TithiYear({ kind, year }) {
 
       <Faq title={isE ? L(`Ekadashi ${year} — questions`, `एकादशी ${year} — प्रश्न-उत्तर`) : L(`Purnima & Amavasya ${year} — questions`, `पूर्णिमा और अमावस्या ${year} — प्रश्न-उत्तर`)} items={isE ? [
         [L(`How many Ekadashis are there in ${year}?`, `${year} में कितनी एकादशी हैं?`), L(`${list.length}, counting every Ekadashi tithi that begins in ${year}.`, `${list.length}, ${year} में शुरू होने वाली हर एकादशी तिथि को गिनकर।`)],
+        ...(() => {
+          const paush = list.filter((x) => x.purnimanta === 9 && !x.adhik);
+          if (!paush.length) return [];
+          const join = (xs, and) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${and} ${xs[xs.length - 1]}`);
+          const en = join(paush.map((x) => `${x.name.en} on ${x.day.d} ${MON.en[x.day.m - 1]}`), 'and');
+          const hi = join(paush.map((x) => `${x.name.hi} ${x.day.d} ${MON.hi[x.day.m - 1]} को`), 'और');
+          return [[L(`When is Paush Ekadashi in ${year}?`, `${year} में पौष एकादशी कब है?`), L(`The Ekadashis of the month of Paush in ${year} are ${en}. Paush Putrada Ekadashi, in the bright half, is kept for the well-being of children; Saphala Ekadashi, in the dark half, for success in work.`, `${year} में पौष मास की एकादशी: ${hi}। शुक्ल पक्ष की पौष पुत्रदा एकादशी संतान के कल्याण के लिए और कृष्ण पक्ष की सफला एकादशी कार्य में सफलता के लिए रखी जाती है।`)]];
+        })(),
         [L('Why do two calendars show different dates for the same Ekadashi?', 'एक ही एकादशी की तारीख दो कैलेंडर में अलग क्यों?'), L('When Ekadashi is current at two sunrises, or when Dashami runs into the early morning, Smarta and Vaishnava traditions choose different days. The place also matters, because the day is counted from local sunrise.', 'जब एकादशी दो सूर्योदयों पर हो, या दशमी सुबह-सुबह तक चले, तो स्मार्त और वैष्णव परंपराएँ अलग दिन चुनती हैं। जगह भी मायने रखती है, क्योंकि दिन स्थानीय सूर्योदय से गिना जाता है।')],
         [L('When should I break the Ekadashi fast?', 'एकादशी व्रत कब खोलें?'), L('On Dwadashi, after sunrise and before Dwadashi tithi ends. Many avoid the first quarter of Dwadashi (Hari Vasar) and prefer the morning.', 'द्वादशी को, सूर्योदय के बाद और द्वादशी तिथि समाप्त होने से पहले। कई लोग द्वादशी का पहला चौथाई भाग (हरि वासर) टालते हैं और सुबह का समय चुनते हैं।')],
         [L('Is the Ekadashi date the same in Delhi, Mumbai and abroad?', 'क्या दिल्ली, मुंबई और विदेश में एकादशी की तारीख एक ही है?'), L('Within India it is almost always the same day. Abroad, especially in the Americas, the local sunrise can make it a day earlier or later.', 'भारत में लगभग हमेशा एक ही दिन होती है। विदेश में, ख़ासकर अमेरिका में, स्थानीय सूर्योदय के कारण एक दिन पहले या बाद हो सकती है।')],

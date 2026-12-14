@@ -15,7 +15,7 @@ const COMMON_FAQ = {
 
 // Extra country-specific FAQs (content version 1). Added to the seed below, and added once
 // to existing country pages on server start (see index.js) — never re-added after that.
-export const COUNTRY_CONTENT_VERSION = 1;
+export const COUNTRY_CONTENT_VERSION = 2;
 export const EXTRA_FAQS = {
   usa: [
     [t('How do I send my thumb impression from the USA?', 'अमेरिका से अंगूठे का निशान कैसे भेजें?'), t('Buy an ink pad from any Staples, Walmart or CVS. Press your thumb (men: right, women: left), roll it gently on plain white paper, and upload a clear photo in the booking form. Nothing needs to be posted to India.', 'Staples, Walmart या CVS से इंक पैड लें। अंगूठा (पुरुष: दायाँ, महिला: बायाँ) दबाकर सादे सफ़ेद कागज़ पर हल्का घुमाएँ, और बुकिंग फ़ॉर्म में साफ़ फोटो अपलोड करें। भारत कुछ भी डाक से भेजने की ज़रूरत नहीं।')],
@@ -45,6 +45,32 @@ export const EXTRA_FAQS = {
     [t('Which app is used for the video call in the UAE?', 'UAE में वीडियो कॉल किस ऐप पर होती है?'), t('WhatsApp voice and video calls are restricted in the UAE, so the reading is done on Zoom, which works there. You receive the recording afterwards.', 'UAE में WhatsApp वॉइस और वीडियो कॉल पर रोक है, इसलिए रीडिंग Zoom पर होती है, जो वहाँ चलता है। बाद में आपको रिकॉर्डिंग मिलती है।')],
     [t('How do I send my thumb impression from Dubai?', 'दुबई से अंगूठे का निशान कैसे भेजें?'), t('Get an ink pad from any stationery shop or Carrefour, roll your thumb (men: right, women: left) on plain white paper, and upload a clear photo.', 'किसी भी स्टेशनरी दुकान या Carrefour से इंक पैड लें, अंगूठा (पुरुष: दायाँ, महिला: बायाँ) सादे सफ़ेद कागज़ पर घुमाएँ, और साफ़ फोटो अपलोड करें।')],
   ],
+};
+
+// Content version 2: answers for the searches Search Console shows for these pages
+// ("palm reading in dubai", "kundali matching in dubai", "nadi astrologer in singapore").
+export const EXTRA_FAQS_V2 = {
+  uae: [
+    [t('Is Nadi reading the same as palm reading in Dubai?', 'क्या नाड़ी रीडिंग दुबई में हस्तरेखा (पाम रीडिंग) जैसी ही है?'), t('No. Palmistry reads the lines of your hand. Nadi is palm-leaf reading: your thumb impression is used to find an ancient palm leaf written for you, and the leaf is read out and explained with your birth chart. It works fully online from Dubai — no visit or hand photo is needed.', 'नहीं। हस्तरेखा में हाथ की रेखाएँ पढ़ी जाती हैं। नाड़ी ताड़-पत्र रीडिंग है: आपके अंगूठे के निशान से आपके लिए लिखा गया प्राचीन ताड़-पत्र खोजा जाता है, और उसे पढ़कर कुंडली के साथ समझाया जाता है। यह दुबई से पूरी तरह ऑनलाइन होती है — न आना पड़ता है, न हाथ की फोटो चाहिए।')],
+    [t('Do you do kundali matching for families in Dubai?', 'क्या आप दुबई के परिवारों के लिए कुंडली मिलान करते हैं?'), t('Yes. Send both birth details and Pt. Rajneesh Sharma checks guna milan, Manglik dosha, the 7th house and the running dashas of both charts, then discusses it on a Zoom call — families in India can join the same call. You can first try the free Guna Milan calculator on this site.', 'हाँ। दोनों के जन्म विवरण भेजें, पं. रजनीश शर्मा गुण मिलान, मांगलिक दोष, सातवाँ भाव और दोनों कुंडलियों की चल रही दशा देखकर Zoom कॉल पर बताते हैं — भारत से परिवार भी उसी कॉल में जुड़ सकता है। पहले आप इस साइट का मुफ़्त गुण मिलान कैलकुलेटर भी देख सकते हैं।')],
+  ],
+  singapore: [
+    [t('Is there a Nadi astrologer in Singapore I can consult?', 'क्या सिंगापुर में कोई नाड़ी ज्योतिषी है जिससे परामर्श ले सकें?'), t('You do not need to visit one. The leaf search, the reading by a traditional Nadi reader and the explanation by Pt. Rajneesh Sharma are all done online, at times that suit Singapore (2½ hours ahead of India). Only your thumb impression and name are needed to begin.', 'आपको कहीं जाना नहीं पड़ता। पट्टे की खोज, पारंपरिक नाड़ी वाचक द्वारा रीडिंग और पं. रजनीश शर्मा की व्याख्या — सब ऑनलाइन, सिंगापुर (भारत से 2½ घंटे आगे) के अनुकूल समय पर। शुरू करने के लिए केवल अंगूठे का निशान और नाम चाहिए।')],
+  ],
+};
+
+// Version 2 titles; a page keeps its title when it was changed in /admin/countries.
+export const SEO_V2 = {
+  uae: {
+    from: 'Nadi Astrology in Dubai & UAE — Online Palm Leaf Reading',
+    seoTitle: 'Nadi Astrologer in Dubai & UAE — Palm Leaf Reading Online',
+    fromDesc: 'Nadi palm-leaf reading for Dubai, Abu Dhabi and the UAE by video call, or at the Jaipur office. Remedies by Pt. Rajneesh Sharma. Daytime slots.',
+    metaDescription: 'Nadi palm-leaf reading and kundali matching for Dubai, Abu Dhabi and the UAE by Zoom, or at the Jaipur office. Remedies by Pt. Rajneesh Sharma.',
+  },
+  singapore: {
+    from: 'Nadi Astrology in Singapore — Online Nadi Jothidam',
+    seoTitle: 'Nadi Astrologer in Singapore — Online Nadi Jothidam Reading',
+  },
 };
 
 export const countries = [
@@ -200,4 +226,4 @@ export const countries = [
     seoTitle: 'Nadi Astrology in Dubai & UAE — Online Palm Leaf Reading',
     metaDescription: 'Nadi palm-leaf reading for Dubai, Abu Dhabi and the UAE by video call, or at the Jaipur office. Remedies by Pt. Rajneesh Sharma. Daytime slots.',
   },
-].map((c) => ({ ...c, contentVersion: COUNTRY_CONTENT_VERSION, faqs: [...c.faqs, ...(EXTRA_FAQS[c.slug] || [])].map(([q, a]) => ({ q, a })) }));
+].map((c) => ({ ...c, contentVersion: COUNTRY_CONTENT_VERSION, faqs: [...c.faqs, ...(EXTRA_FAQS[c.slug] || []), ...(EXTRA_FAQS_V2[c.slug] || [])].map(([q, a]) => ({ q, a })), ...(SEO_V2[c.slug] ? { seoTitle: SEO_V2[c.slug].seoTitle, ...(SEO_V2[c.slug].metaDescription ? { metaDescription: SEO_V2[c.slug].metaDescription } : {}) } : {}) }));

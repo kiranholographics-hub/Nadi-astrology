@@ -49079,7 +49079,7 @@ function Nadi() {
   const { currency } = useApp();
   const note = currency === "USD" ? L$H("for international clients · PayPal", "विदेशी क्लाइंट के लिए · PayPal") : L$H("India · Razorpay (UPI, card)", "भारत · Razorpay (UPI, कार्ड)");
   const cta = { to: "#form", label: L$H("Book Nadi Reading", "नाड़ी रीडिंग बुक करें") };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$H("Nadi Astrology: Palm Leaf Reading in Jaipur & Online", "नाड़ी ज्योतिष: जयपुर और ऑनलाइन ताड़-पत्र रीडिंग"), description: L$H("Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.", "पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.jyotish, seed: 11, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(PageShell, { title: L$H("Nadi Astrology in Jaipur — Palm Leaf Reading, Office & Online", "नाड़ी ज्योतिष जयपुर — ताड़-पत्र रीडिंग, ऑफिस और ऑनलाइन"), description: L$H("Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.", "पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।"), cta, disclaimer: DISCLAIMER.jyotish, seed: 11, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "hero", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap-wide stack", style: { "--gap": "36px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(Breadcrumb, { items: [{ label: L$H("Nadi Astrology", "नाड़ी ज्योतिष") }] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-row", children: [
@@ -53365,6 +53365,14 @@ function TithiYear({ kind, year }) {
         ] }) }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Faq, { title: isE ? L$k(`Ekadashi ${year} — questions`, `एकादशी ${year} — प्रश्न-उत्तर`) : L$k(`Purnima & Amavasya ${year} — questions`, `पूर्णिमा और अमावस्या ${year} — प्रश्न-उत्तर`), items: isE ? [
           [L$k(`How many Ekadashis are there in ${year}?`, `${year} में कितनी एकादशी हैं?`), L$k(`${list2.length}, counting every Ekadashi tithi that begins in ${year}.`, `${list2.length}, ${year} में शुरू होने वाली हर एकादशी तिथि को गिनकर।`)],
+          ...(() => {
+            const paush = list2.filter((x) => x.purnimanta === 9 && !x.adhik);
+            if (!paush.length) return [];
+            const join = (xs, and) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`;
+            const en = join(paush.map((x) => `${x.name.en} on ${x.day.d} ${MON.en[x.day.m - 1]}`), "and");
+            const hi = join(paush.map((x) => `${x.name.hi} ${x.day.d} ${MON.hi[x.day.m - 1]} को`), "और");
+            return [[L$k(`When is Paush Ekadashi in ${year}?`, `${year} में पौष एकादशी कब है?`), L$k(`The Ekadashis of the month of Paush in ${year} are ${en}. Paush Putrada Ekadashi, in the bright half, is kept for the well-being of children; Saphala Ekadashi, in the dark half, for success in work.`, `${year} में पौष मास की एकादशी: ${hi}। शुक्ल पक्ष की पौष पुत्रदा एकादशी संतान के कल्याण के लिए और कृष्ण पक्ष की सफला एकादशी कार्य में सफलता के लिए रखी जाती है।`)]];
+          })(),
           [L$k("Why do two calendars show different dates for the same Ekadashi?", "एक ही एकादशी की तारीख दो कैलेंडर में अलग क्यों?"), L$k("When Ekadashi is current at two sunrises, or when Dashami runs into the early morning, Smarta and Vaishnava traditions choose different days. The place also matters, because the day is counted from local sunrise.", "जब एकादशी दो सूर्योदयों पर हो, या दशमी सुबह-सुबह तक चले, तो स्मार्त और वैष्णव परंपराएँ अलग दिन चुनती हैं। जगह भी मायने रखती है, क्योंकि दिन स्थानीय सूर्योदय से गिना जाता है।")],
           [L$k("When should I break the Ekadashi fast?", "एकादशी व्रत कब खोलें?"), L$k("On Dwadashi, after sunrise and before Dwadashi tithi ends. Many avoid the first quarter of Dwadashi (Hari Vasar) and prefer the morning.", "द्वादशी को, सूर्योदय के बाद और द्वादशी तिथि समाप्त होने से पहले। कई लोग द्वादशी का पहला चौथाई भाग (हरि वासर) टालते हैं और सुबह का समय चुनते हैं।")],
           [L$k("Is the Ekadashi date the same in Delhi, Mumbai and abroad?", "क्या दिल्ली, मुंबई और विदेश में एकादशी की तारीख एक ही है?"), L$k("Within India it is almost always the same day. Abroad, especially in the Americas, the local sunrise can make it a day earlier or later.", "भारत में लगभग हमेशा एक ही दिन होती है। विदेश में, ख़ासकर अमेरिका में, स्थानीय सूर्योदय के कारण एक दिन पहले या बाद हो सकती है।")]

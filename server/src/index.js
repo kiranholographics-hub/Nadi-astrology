@@ -10,7 +10,7 @@ import { countries } from './data/countries.js';
 import Post from './models/Post.js';
 import { blogSeed } from './data/blogSeed.js';
 import { blogArticles, isPlaceholder } from './data/blogArticles.js';
-import { EXTRA_FAQS, COUNTRY_CONTENT_VERSION } from './data/countries.js';
+import { applyCountryUpdates } from './utils/countryUpdates.js';
 import { COUNTRY_BATCH2, countries2 } from './data/countries2.js';
 import { cleanHtml } from './utils/sanitize.js';
 import { BLOG_BATCH, blogPosts2 } from './data/blogArticles2.js';
@@ -88,17 +88,7 @@ async function start() {
     console.log(`[seed] added ${added} country pages (${COUNTRY_BATCH2})`);
   }
 
-  // Existing country pages get the extra FAQs once (skipping any question already there).
-  for (const [slug, list] of Object.entries(EXTRA_FAQS)) {
-    // $not/$gte also matches pages saved before the field existed (no contentVersion at all).
-    const c = await Country.findOne({ slug, contentVersion: { $not: { $gte: COUNTRY_CONTENT_VERSION } } });
-    if (!c) continue;
-    const have = new Set(c.faqs.map((f) => f.q?.en));
-    list.filter(([q]) => !have.has(q.en)).forEach(([q, a]) => c.faqs.push({ q, a }));
-    c.contentVersion = COUNTRY_CONTENT_VERSION;
-    await c.save();
-    console.log(`[seed] added FAQs to country page "${slug}"`);
-  }
+  await applyCountryUpdates();
 
   // Starter drafts that still hold the placeholder text get the written article.
   // Posts that were already edited in /admin/blog are never touched; status stays as it is.
