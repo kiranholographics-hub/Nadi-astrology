@@ -31,6 +31,7 @@ import SadeSati from './pages/SadeSati.jsx';
 import Rashifal from './pages/Rashifal.jsx';
 import NumerologyCalculator, { NumerologyRoute } from './pages/Numerology.jsx';
 import FreeKundli from './pages/FreeKundli.jsx';
+import VivahMuhurat from './pages/VivahMuhurat.jsx';
 import { FestivalHub, FestivalPage } from './pages/Festivals.jsx';
 import { FESTIVAL_PAGES } from './data/festivalContent.js';
 import Manglik from './pages/Manglik.jsx';
@@ -71,6 +72,7 @@ function SiteRoutes() {
       <Route path="festivals-2027" element={<FestivalHub />} />
       {FESTIVAL_PAGES.map((p) => <Route key={p.slug} path={p.slug} element={<FestivalPage slug={p.slug} />} />)}
       <Route path="free-kundli" element={<FreeKundli />} />
+      <Route path="vivah-muhurat-2027" element={<VivahMuhurat />} />
       <Route path="numerology-calculator" element={<NumerologyCalculator />} />
       <Route path="numerology/:slug" element={<NumerologyRoute />} />
       <Route path="manglik-dosha-calculator" element={<Manglik />} />
