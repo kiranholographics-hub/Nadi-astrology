@@ -7,7 +7,7 @@
 import { MONTHS, nakshatraAt, sankrantis, tithiName } from './dailyPanchang.js';
 import { observe, tithisBetween } from './festivals.js';
 import { NAKSHATRAS, ayanamsa, deltaT, sunLongitude } from './jyotish.js';
-import { addDays, sunTimes } from './panchang.js';
+import { addDays, sunTimes, weekday } from './panchang.js';
 import { planetLongitude } from './planets.js';
 
 const IST = 5.5;
@@ -89,8 +89,27 @@ const ABUJH = [
 ];
 
 const cache = new Map();
-export function vivahMuhurats(year, city) {
-  const key = `${year}|${city.id}`;
+// Griha pravesh: the fixed (dhruva) and soft (mridu) nakshatras — Rohini, Mrigashira, Uttara Phalguni,
+// Chitra, Anuradha, Uttarashadha, Uttara Bhadrapada, Revati.
+export const GRIHA_NAKSHATRAS = [3, 4, 11, 13, 16, 20, 25, 26];
+// Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Dwadashi, Trayodashi of the bright half and
+// Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Dwadashi of the dark half (this set reproduces
+// the published 2026 griha pravesh lists).
+export const GRIHA_TITHIS = [1, 2, 4, 6, 9, 10, 11, 12, 16, 17, 19, 21, 24, 25, 26];
+// Tuesday and Sunday are avoided for entering a new home.
+export const GRIHA_WEEKDAYS = [1, 3, 4, 5, 6];
+
+const RULES = {
+  vivah: { nakshatras: VIVAH_NAKSHATRAS, tithis: VIVAH_TITHIS, weekdays: null },
+  griha: { nakshatras: GRIHA_NAKSHATRAS, tithis: GRIHA_TITHIS, weekdays: GRIHA_WEEKDAYS },
+};
+
+export const vivahMuhurats = (year, city) => muhurats('vivah', year, city);
+export const grihaPraveshMuhurats = (year, city) => muhurats('griha', year, city);
+
+function muhurats(kind, year, city) {
+  const rules = RULES[kind];
+  const key = `${kind}|${year}|${city.id}`;
   if (cache.has(key)) return cache.get(key);
   const jd0 = jdOfDate({ y: year, m: 1, d: 1 }) - 2;
   const jd1 = jdOfDate({ y: year + 1, m: 1, d: 1 }) + 2;
@@ -99,13 +118,13 @@ export function vivahMuhurats(year, city) {
   const naks = [];
   for (let jd = jd0; jd < jd1;) {
     const { idx, end } = nakshatraAt(jd);
-    naks.push({ idx, start: jd, end, ok: VIVAH_NAKSHATRAS.includes(idx) });
+    naks.push({ idx, start: jd, end, ok: rules.nakshatras.includes(idx) });
     jd = end + 1e-6;
   }
 
   let good = intersect(
     intervals(naks),
-    intervals(tithis.map((t) => ({ ...t, ok: VIVAH_TITHIS.includes(t.idx) }))),
+    intervals(tithis.map((t) => ({ ...t, ok: rules.tithis.includes(t.idx) }))),
   );
 
   // Blocked spans
@@ -154,7 +173,7 @@ export function vivahMuhurats(year, city) {
     while (a < b0) {
       const next = addDays(date, 1);
       const b = Math.min(b0, rise(next));
-      if (b - a >= MIN_WINDOW && date.y === year) {
+      if (b - a >= MIN_WINDOW && date.y === year && (!rules.weekdays || rules.weekdays.includes(weekday(date)))) {
         const k = `${date.m}-${date.d}`;
         if (!days.has(k)) days.set(k, { date, windows: [] });
         days.get(k).windows.push({ start: a, end: b, nakshatra: NAKSHATRAS[nak.idx].name, tithi: tithiName(tithi.idx), month: MONTHS[tithi.amanta] });
