@@ -48575,13 +48575,14 @@ function Lightbox({ items, index, onClose, onIndex }) {
 const useIsoLayoutEffect = typeof window !== "undefined" ? reactExports.useLayoutEffect : reactExports.useEffect;
 const MOTIONS = ["rtl", "ltr", "swing"];
 const SECONDS_PER_PHOTO = 3.2;
-function Row({ label, items, motion, onOpen }) {
+function Row({ label, items, motion, onOpen, limit }) {
   const t = useT();
   const rowRef = reactExports.useRef(null);
   const trackRef = reactExports.useRef(null);
   const [dist, setDist] = reactExports.useState(0);
   const loop = motion !== "swing";
-  const list2 = loop ? [...items, ...items] : items;
+  const shown = limit ? items.slice(0, limit) : items;
+  const list2 = loop ? [...shown, ...shown] : shown;
   useIsoLayoutEffect(() => {
     if (loop) return void 0;
     const measure = () => {
@@ -48593,8 +48594,8 @@ function Row({ label, items, motion, onOpen }) {
     if (rowRef.current) ro.observe(rowRef.current);
     if (trackRef.current) ro.observe(trackRef.current);
     return () => ro.disconnect();
-  }, [loop, items.length]);
-  const dur = loop ? items.length * SECONDS_PER_PHOTO : Math.max(20, items.length * SECONDS_PER_PHOTO * 0.6);
+  }, [loop, shown.length]);
+  const dur = loop ? shown.length * SECONDS_PER_PHOTO : Math.max(20, shown.length * SECONDS_PER_PHOTO * 0.6);
   const style = {
     "--dur": `${dur}s`,
     "--dist": `${dist}px`,
@@ -48614,20 +48615,20 @@ function Row({ label, items, motion, onOpen }) {
         " →"
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "prow-view", ref: rowRef, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: trackRef, className: `prow-track m-${motion}`, style, children: list2.map((g, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { type: "button", className: "prow-tile", onClick: () => onOpen(i % items.length), "aria-label": `${t("View photo", "फोटो देखें")}: ${t(g.alt, g.altHi)}`, tabIndex: i >= items.length ? -1 : 0, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: imgUrl(g), alt: i >= items.length ? "" : t(g.alt, g.altHi), loading: "lazy", decoding: "async", style: { objectFit: g.fit || "cover" } }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "prow-view", ref: rowRef, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: trackRef, className: `prow-track m-${motion}`, style, children: list2.map((g, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { type: "button", className: "prow-tile", onClick: () => onOpen(i % shown.length), "aria-label": `${t("View photo", "फोटो देखें")}: ${t(g.alt, g.altHi)}`, tabIndex: i >= shown.length ? -1 : 0, children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: imgUrl(g), alt: i >= shown.length ? "" : t(g.alt, g.altHi), loading: "lazy", decoding: "async", style: { objectFit: g.fit || "cover" } }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "gtile-cap", children: t(g.alt, g.altHi) })
     ] }, `${g.src}-${i}`)) }) })
   ] });
 }
-function PhotoRows({ categories: categories2 }) {
+function PhotoRows({ categories: categories2, limit }) {
   const [open, setOpen] = reactExports.useState(null);
   const cats = GALLERY_CATEGORIES.filter((c) => c.id !== "all" && (!categories2 || categories2.includes(c.id)));
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stack", style: { "--gap": "34px" }, children: [
     cats.map((c, k) => {
       const items = GALLERY.filter((g) => g.cat === c.id);
       if (!items.length) return null;
-      return /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: c.label, items, motion: MOTIONS[k % MOTIONS.length], onOpen: (index) => setOpen({ items, index }) }, c.id);
+      return /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: c.label, items, limit, motion: MOTIONS[k % MOTIONS.length], onOpen: (index) => setOpen({ items, index }) }, c.id);
     }),
     open && /* @__PURE__ */ jsxRuntimeExports.jsx(Lightbox, { items: open.items, index: open.index, onClose: () => setOpen(null), onIndex: (index) => setOpen((o) => ({ ...o, index })) })
   ] });
@@ -48769,7 +48770,7 @@ function Home() {
         t("photos", "फोटो"),
         ") →"
       ] }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(PhotoRows, {})
+      /* @__PURE__ */ jsxRuntimeExports.jsx(PhotoRows, { limit: 8 })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "book", className: "band", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap section stack", style: { "--gap": "44px" }, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(SectionHead, { eyebrow: t("Services", "सेवाएँ"), title: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
