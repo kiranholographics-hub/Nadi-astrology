@@ -181,7 +181,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap stack" style={{ '--gap': '40px' }}>
           <SectionHead eyebrow={t('Gallery', 'गैलरी')} title={<>{t('Our work,', 'हमारा काम,')} <em>{t('in pictures', 'तस्वीरों में')}</em></>} right={<Link to="/gallery" className="link-arrow">{t('View full gallery', 'पूरी गैलरी देखें')} ({GALLERY.length} {t('photos', 'फोटो')}) →</Link>} />
-          <PhotoRows />
+          <PhotoRows limit={8} />
         </div>
       </section>
 

@@ -91,6 +91,15 @@ export function createApp() {
     const isAlias = (h) => h === `www.${siteHost}` || (h.endsWith('.hostingersite.com') && h !== siteHost);
     app.use((req, res, next) => (isAlias(req.hostname || '') ? res.redirect(301, `${siteUrl}${req.originalUrl}`) : next()));
   }
+  // One URL per page: /path/ → /path (301), keeping the query string. API and admin paths are left alone.
+  app.use((req, res, next) => {
+    if ((req.method === 'GET' || req.method === 'HEAD') && req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/') && !req.path.startsWith('/admin')) {
+      const q = req.originalUrl.slice(req.path.length);
+      // Collapse leading slashes too, so //example.com/ can never become an off-site redirect.
+      return res.redirect(301, `/${req.path.replace(/^\/+|\/+$/g, '')}${q}`);
+    }
+    return next();
+  });
   // YouTube embeds refuse to play (error 153) without a referrer, so send the origin to other sites.
   app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));
   app.use(compression());
