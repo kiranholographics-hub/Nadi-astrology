@@ -19,6 +19,7 @@ import { BLOG_BATCH4, blogPosts4 } from './data/blogArticles4.js';
 import { BLOG_BATCH5, BLOG_SCHEDULE_ORDER_5, blogPosts5 } from './data/blogArticles5.js';
 import { BLOG_BATCH6, BLOG_SCHEDULE_ORDER_6, blogPosts6 } from './data/blogArticles6.js';
 import SeedState from './models/SeedState.js';
+import { startIndexNow } from './utils/indexnow.js';
 import { BLOG_SCHEDULE_KEY, BLOG_SCHEDULE_ORDER, publishSlots } from './utils/blogSchedule.js';
 
 const PORT = Number(process.env.PORT) || 5000;
@@ -138,6 +139,7 @@ async function start() {
   await ensureAdmin();
 
   const server = createApp().listen(PORT, HOST, () => console.log(`[server] listening on http://${HOST}:${PORT} (${process.env.NODE_ENV || 'development'})`));
+  startIndexNow();
 
   const shutdown = (signal) => {
     console.log(`[server] ${signal} received, shutting down…`);
