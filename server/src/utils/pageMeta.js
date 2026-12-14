@@ -16,7 +16,7 @@ const HOME_TITLE_HI = 'जयपुर में ज्योतिषी — �
 const DEFAULT_DESC_HI = 'पं. रजनीश शर्मा — वैदिक, केपी और नाड़ी ज्योतिषी तथा वास्तु सलाहकार, जयपुर। 12 वर्ष, 4000+ ऑफिस विज़िट क्लाइंट, दुनिया भर में ऑनलाइन परामर्श।';
 
 const STATIC = {
-  '/nadi-astrology': ['Nadi Astrology: Palm Leaf Reading in Jaipur & Online', 'Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.'],
+  '/nadi-astrology': ['Nadi Astrology in Jaipur — Palm Leaf Reading, Office & Online', 'Nadi palm leaf reading by traditional Nadi readers, with Vedic/KP analysis and remedies by Pt. Rajneesh Sharma. Office visit in Jaipur or online video call.'],
   '/vedic-astrology': ['Vedic Astrologer in Jaipur: Birth Chart Consultation', 'Vedic birth chart consultation with Pt. Rajneesh Sharma, Jaipur — career, marriage, business, dasha periods and remedies. 30 or 60 minutes, office visit or video call.'],
   '/rahu-kaal/delhi': ['Rahu Kaal Today Delhi: Rahu Kaal & Choghadiya Timings', 'Rahu Kaal today in Delhi with Yamaganda, Gulika Kaal, sunrise, sunset, the day and night Choghadiya and a 7-day table — worked out for Delhi\'s own sunrise. Updated daily.'],
   '/rahu-kaal/mumbai': ['Rahu Kaal Today Mumbai: Rahu Kaal & Choghadiya Timings', 'Rahu Kaal today in Mumbai with Yamaganda, Gulika Kaal, sunrise, sunset, the day and night Choghadiya and a 7-day table — worked out for Mumbai\'s own sunrise. Updated daily.'],
@@ -141,7 +141,7 @@ const STATIC = {
 
 // Hindi (/hi/…) — same pages, from the Hindi PageShell title / description.
 const STATIC_HI = {
-  '/nadi-astrology': ['नाड़ी ज्योतिष: जयपुर और ऑनलाइन ताड़-पत्र रीडिंग', 'पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।'],
+  '/nadi-astrology': ['नाड़ी ज्योतिष जयपुर — ताड़-पत्र रीडिंग, ऑफिस और ऑनलाइन', 'पारंपरिक नाड़ी रीडर्स द्वारा ताड़-पत्र रीडिंग, साथ में पं. रजनीश शर्मा का वैदिक/केपी विश्लेषण और उपाय। जयपुर ऑफिस या ऑनलाइन वीडियो कॉल।'],
   '/vedic-astrology': ['जयपुर में वैदिक ज्योतिषी: कुंडली परामर्श', 'पं. रजनीश शर्मा, जयपुर से वैदिक कुंडली परामर्श — करियर, शादी, व्यापार, दशा और उपाय। 30 या 60 मिनट, ऑफिस विज़िट या वीडियो कॉल।'],
   '/rahu-kaal/delhi': ['आज का राहु काल दिल्ली — राहु काल और चौघड़िया समय', 'दिल्ली में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त, दिन-रात का चौघड़िया और 7 दिन की तालिका — दिल्ली के अपने सूर्योदय से। रोज़ अपडेट।'],
   '/rahu-kaal/mumbai': ['आज का राहु काल मुंबई — राहु काल और चौघड़िया समय', 'मुंबई में आज का राहु काल, यमगंड, गुलिक काल, सूर्योदय, सूर्यास्त, दिन-रात का चौघड़िया और 7 दिन की तालिका — मुंबई के अपने सूर्योदय से। रोज़ अपडेट।'],
