@@ -83,11 +83,13 @@ export function createApp() {
   // Behind Nginx / Hostinger / Render the real visitor IP comes in X-Forwarded-For (needed for rate limiting).
   app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY : isProd ? 1 : false);
 
-  // One address for Google: www.<domain> → <domain> (SITE_URL), so the site is not indexed twice.
+  // One address for Google: www.<domain> and Hostinger's temporary *.hostingersite.com address
+  // → <domain> (SITE_URL), so the site is not indexed twice.
   const siteUrl = (process.env.SITE_URL || '').replace(/\/$/, '');
   const siteHost = siteUrl ? new URL(siteUrl).hostname : '';
   if (siteHost && !siteHost.startsWith('www.')) {
-    app.use((req, res, next) => (req.hostname === `www.${siteHost}` ? res.redirect(301, `${siteUrl}${req.originalUrl}`) : next()));
+    const isAlias = (h) => h === `www.${siteHost}` || (h.endsWith('.hostingersite.com') && h !== siteHost);
+    app.use((req, res, next) => (isAlias(req.hostname || '') ? res.redirect(301, `${siteUrl}${req.originalUrl}`) : next()));
   }
   // YouTube embeds refuse to play (error 153) without a referrer, so send the origin to other sites.
   app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));

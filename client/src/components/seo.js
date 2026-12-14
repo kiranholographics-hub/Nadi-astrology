@@ -111,7 +111,7 @@ export const BASE_SCHEMA = () => ({
 export function applySeo({ title, description, path, image, lang = 'en' }) {
   const hi = lang === 'hi';
   const name = hi ? 'पं. रजनीश शर्मा' : SITE.name;
-  const full = title ? `${title} | ${name}` : hi ? 'पं. रजनीश शर्मा — वैदिक, केपी, नाड़ी ज्योतिषी एवं वास्तु सलाहकार, जयपुर' : `${SITE.name} — Vedic, KP, Nadi & Vastu Consultant, Jaipur`;
+  const full = title ? `${title} | ${name}` : hi ? 'जयपुर में ज्योतिषी — पं. रजनीश शर्मा | नाड़ी, वैदिक, केपी व वास्तु' : `Astrologer in Jaipur — ${SITE.name} | Nadi, Vedic, KP & Vastu`;
   document.title = full;
   const desc = description || (hi
     ? 'पं. रजनीश शर्मा — वैदिक, केपी और नाड़ी ज्योतिषी तथा वास्तु सलाहकार, जयपुर। 12 वर्ष, 4000+ ऑफिस विज़िट क्लाइंट, दुनिया भर में ऑनलाइन परामर्श।'
