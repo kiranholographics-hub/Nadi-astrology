@@ -1,43 +1,43 @@
 {
-  "_BookingForm-B2qRYKJc.js": {
-    "file": "assets/BookingForm-B2qRYKJc.js",
+  "_BookingForm-ssYiL11O.js": {
+    "file": "assets/BookingForm-ssYiL11O.js",
     "name": "BookingForm",
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js"
     ]
   },
-  "_Icons-DfFDYf2N.js": {
-    "file": "assets/Icons-DfFDYf2N.js",
+  "_Icons-dzqPPLpJ.js": {
+    "file": "assets/Icons-dzqPPLpJ.js",
     "name": "Icons",
     "imports": [
       "index.html"
     ]
   },
-  "_Layout-C8m4uUyh.js": {
-    "file": "assets/Layout-C8m4uUyh.js",
+  "_Layout-DHnMbYuQ.js": {
+    "file": "assets/Layout-DHnMbYuQ.js",
     "name": "Layout",
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js"
+      "_Icons-dzqPPLpJ.js"
     ]
   },
-  "_PhotoRows-C0ETZcGH.js": {
-    "file": "assets/PhotoRows-C0ETZcGH.js",
+  "_PhotoRows-e_aeR_ho.js": {
+    "file": "assets/PhotoRows-e_aeR_ho.js",
     "name": "PhotoRows",
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
+      "_Icons-dzqPPLpJ.js",
       "_gallery-CfuoY3Nq.js"
     ]
   },
-  "_Yantra-DwCtB-2U.js": {
-    "file": "assets/Yantra-DwCtB-2U.js",
+  "_Yantra-D1Wrw-y4.js": {
+    "file": "assets/Yantra-D1Wrw-y4.js",
     "name": "Yantra",
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
+      "_Icons-dzqPPLpJ.js",
       "_yantraI18n-BtQ8xmNS.js"
     ]
   },
@@ -74,8 +74,8 @@
     "file": "assets/jyotish-CHXlTyId.js",
     "name": "jyotish"
   },
-  "_muhurat-pD9FLBAk.js": {
-    "file": "assets/muhurat-pD9FLBAk.js",
+  "_muhurat-u57gDteA.js": {
+    "file": "assets/muhurat-u57gDteA.js",
     "name": "muhurat",
     "imports": [
       "index.html",
@@ -105,12 +105,12 @@
     "file": "assets/services-Dj7_rlNQ.js",
     "name": "services"
   },
-  "_ui-7CXq-Tou.js": {
-    "file": "assets/ui-7CXq-Tou.js",
+  "_ui-D2w8DJtY.js": {
+    "file": "assets/ui-D2w8DJtY.js",
     "name": "ui",
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js"
+      "_Icons-dzqPPLpJ.js"
     ]
   },
   "_videos-B48XKARS.js": {
@@ -122,7 +122,7 @@
     "name": "yantraI18n"
   },
   "index.html": {
-    "file": "assets/index-h8fdTKgK.js",
+    "file": "assets/index-BMBKWSGl.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -161,6 +161,8 @@
       "src/pages/VivahMuhurat.jsx",
       "src/pages/GrihaPravesh.jsx",
       "src/pages/VahanMuhurat.jsx",
+      "src/pages/AnnaprashanMuhurat.jsx",
+      "src/pages/ShubhMuhurat.jsx",
       "src/pages/MundanMuhurat.jsx",
       "src/pages/Festivals.jsx",
       "src/pages/Festivals.jsx",
@@ -174,109 +176,127 @@
     ]
   },
   "src/admin/AdminApp.jsx": {
-    "file": "assets/AdminApp-B-uxkN_o.js",
+    "file": "assets/AdminApp-Bqlz4Lwv.js",
     "name": "AdminApp",
     "src": "src/admin/AdminApp.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_services-Dj7_rlNQ.js",
-      "_Yantra-DwCtB-2U.js",
+      "_Yantra-D1Wrw-y4.js",
       "_yantraI18n-BtQ8xmNS.js",
-      "_Icons-DfFDYf2N.js"
+      "_Icons-dzqPPLpJ.js"
     ],
     "css": [
       "assets/AdminApp-ZqX_HekM.css"
     ]
   },
   "src/pages/AajKaPanchang.jsx": {
-    "file": "assets/AajKaPanchang-C4OBosHS.js",
+    "file": "assets/AajKaPanchang-BeKVBagC.js",
     "name": "AajKaPanchang",
     "src": "src/pages/AajKaPanchang.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_dailyPanchang-Bw6DOa6J.js"
     ]
   },
   "src/pages/About.jsx": {
-    "file": "assets/About-D-nu3z26.js",
+    "file": "assets/About-lCvz8w9C.js",
     "name": "About",
     "src": "src/pages/About.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js"
+    ]
+  },
+  "src/pages/AnnaprashanMuhurat.jsx": {
+    "file": "assets/AnnaprashanMuhurat-BwfH8ZBS.js",
+    "name": "AnnaprashanMuhurat",
+    "src": "src/pages/AnnaprashanMuhurat.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
+      "_panchang-CDVuMLKN.js",
+      "_jyotish-CHXlTyId.js",
+      "_dailyPanchang-Bw6DOa6J.js",
+      "_festivals-Bmv7naFW.js",
+      "_planets-AbZunowQ.js"
     ]
   },
   "src/pages/Blog.jsx": {
-    "file": "assets/Blog-CFYfx87p.js",
+    "file": "assets/Blog-tFbPCWm5.js",
     "name": "Blog",
     "src": "src/pages/Blog.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "src/pages/NotFound.jsx"
     ]
   },
   "src/pages/Book.jsx": {
-    "file": "assets/Book-fgTAGz4y.js",
+    "file": "assets/Book-0hpyD_5c.js",
     "name": "Book",
     "src": "src/pages/Book.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_services-Dj7_rlNQ.js"
     ]
   },
   "src/pages/Cart.jsx": {
-    "file": "assets/Cart-BUlCYjUc.js",
+    "file": "assets/Cart-cz0K8YK5.js",
     "name": "Cart",
     "src": "src/pages/Cart.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_yantraI18n-BtQ8xmNS.js"
     ]
   },
   "src/pages/Contact.jsx": {
-    "file": "assets/Contact-DEqQJLJZ.js",
+    "file": "assets/Contact-DCHizPlx.js",
     "name": "Contact",
     "src": "src/pages/Contact.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js"
     ]
   },
   "src/pages/CountryPage.jsx": {
-    "file": "assets/CountryPage-mCMQtPDK.js",
+    "file": "assets/CountryPage-Cv5E4N-R.js",
     "name": "CountryPage",
     "src": "src/pages/CountryPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "src/pages/Blog.jsx",
       "_services-Dj7_rlNQ.js",
       "_gallery-CfuoY3Nq.js",
@@ -284,28 +304,28 @@
     ]
   },
   "src/pages/FaqPage.jsx": {
-    "file": "assets/FaqPage-BJX-Pw_f.js",
+    "file": "assets/FaqPage-Bb5Bz5ix.js",
     "name": "FaqPage",
     "src": "src/pages/FaqPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_faqs-C-M-J-mj.js"
     ]
   },
   "src/pages/Festivals.jsx": {
-    "file": "assets/Festivals-ClPDJoBK.js",
+    "file": "assets/Festivals-CXRfFVdc.js",
     "name": "Festivals",
     "src": "src/pages/Festivals.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_dailyPanchang-Bw6DOa6J.js",
       "_festivals-Bmv7naFW.js",
@@ -313,15 +333,15 @@
     ]
   },
   "src/pages/FreeKundli.jsx": {
-    "file": "assets/FreeKundli-C5WHs9dS.js",
+    "file": "assets/FreeKundli-DIXwvprS.js",
     "name": "FreeKundli",
     "src": "src/pages/FreeKundli.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_planets-AbZunowQ.js",
@@ -329,30 +349,30 @@
     ]
   },
   "src/pages/Gallery.jsx": {
-    "file": "assets/Gallery-nPIgbUqS.js",
+    "file": "assets/Gallery-KWsweum8.js",
     "name": "Gallery",
     "src": "src/pages/Gallery.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_PhotoRows-C0ETZcGH.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_PhotoRows-e_aeR_ho.js",
       "_gallery-CfuoY3Nq.js"
     ]
   },
   "src/pages/GrihaPravesh.jsx": {
-    "file": "assets/GrihaPravesh-CqHS97_O.js",
+    "file": "assets/GrihaPravesh-bA-8EoaX.js",
     "name": "GrihaPravesh",
     "src": "src/pages/GrihaPravesh.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_muhurat-pD9FLBAk.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
       "_panchang-CDVuMLKN.js",
       "_dailyPanchang-Bw6DOa6J.js",
       "_jyotish-CHXlTyId.js",
@@ -361,30 +381,30 @@
     ]
   },
   "src/pages/GunaMilan.jsx": {
-    "file": "assets/GunaMilan-YSLr35sX.js",
+    "file": "assets/GunaMilan-BMY4cqem.js",
     "name": "GunaMilan",
     "src": "src/pages/GunaMilan.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_gunaMilan-KmpRaqf8.js"
     ]
   },
   "src/pages/HinduCalendar.jsx": {
-    "file": "assets/HinduCalendar-DeJcISLK.js",
+    "file": "assets/HinduCalendar-BIBNpo9W.js",
     "name": "HinduCalendar",
     "src": "src/pages/HinduCalendar.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_dailyPanchang-Bw6DOa6J.js",
       "src/pages/NotFound.jsx",
@@ -392,89 +412,89 @@
     ]
   },
   "src/pages/Home.jsx": {
-    "file": "assets/Home-D0fp8m4D.js",
+    "file": "assets/Home-Bu2RrXpP.js",
     "name": "Home",
     "src": "src/pages/Home.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_Yantra-DwCtB-2U.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_Yantra-D1Wrw-y4.js",
       "src/pages/Blog.jsx",
       "_videos-B48XKARS.js",
       "_faqs-C-M-J-mj.js",
       "_gallery-CfuoY3Nq.js",
-      "_PhotoRows-C0ETZcGH.js",
+      "_PhotoRows-e_aeR_ho.js",
       "_yantraI18n-BtQ8xmNS.js",
       "src/pages/NotFound.jsx"
     ]
   },
   "src/pages/KPPrashna.jsx": {
-    "file": "assets/KPPrashna-CQHbU_Lj.js",
+    "file": "assets/KPPrashna-C6FUd6nv.js",
     "name": "KPPrashna",
     "src": "src/pages/KPPrashna.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/KundliMilan.jsx": {
-    "file": "assets/KundliMilan-DoQtArJ3.js",
+    "file": "assets/KundliMilan-Ldkqtfc-.js",
     "name": "KundliMilan",
     "src": "src/pages/KundliMilan.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/Legal.jsx": {
-    "file": "assets/Legal-wXJWx2C0.js",
+    "file": "assets/Legal-BeoutErQ.js",
     "name": "Legal",
     "src": "src/pages/Legal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js"
     ]
   },
   "src/pages/Manglik.jsx": {
-    "file": "assets/Manglik-CyqH50Jy.js",
+    "file": "assets/Manglik-Bv3IcXNn.js",
     "name": "Manglik",
     "src": "src/pages/Manglik.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_planets-AbZunowQ.js"
     ]
   },
   "src/pages/MundanMuhurat.jsx": {
-    "file": "assets/MundanMuhurat-7IWmllXM.js",
+    "file": "assets/MundanMuhurat-DDV9aEYr.js",
     "name": "MundanMuhurat",
     "src": "src/pages/MundanMuhurat.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_muhurat-pD9FLBAk.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_dailyPanchang-Bw6DOa6J.js",
@@ -483,28 +503,28 @@
     ]
   },
   "src/pages/Nadi.jsx": {
-    "file": "assets/Nadi-BgULiBpb.js",
+    "file": "assets/Nadi-GSmgkdBD.js",
     "name": "Nadi",
     "src": "src/pages/Nadi.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/Nakshatra.jsx": {
-    "file": "assets/Nakshatra-ChkAxP-7.js",
+    "file": "assets/Nakshatra-D2lhgpgq.js",
     "name": "Nakshatra",
     "src": "src/pages/Nakshatra.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_jyotish-CHXlTyId.js",
       "_gunaMilan-KmpRaqf8.js",
       "_nakshatraInfo-CxZtZiAk.js",
@@ -512,127 +532,145 @@
     ]
   },
   "src/pages/NotFound.jsx": {
-    "file": "assets/NotFound-BSLAJfph.js",
+    "file": "assets/NotFound-Cb5o7cSl.js",
     "name": "NotFound",
     "src": "src/pages/NotFound.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js"
     ]
   },
   "src/pages/Numerology.jsx": {
-    "file": "assets/Numerology-r74AujiY.js",
+    "file": "assets/Numerology-BlkJov7Y.js",
     "name": "Numerology",
     "src": "src/pages/Numerology.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "src/pages/NotFound.jsx"
     ]
   },
   "src/pages/OnlineVastu.jsx": {
-    "file": "assets/OnlineVastu-CVLJvE6y.js",
+    "file": "assets/OnlineVastu-C7omUM4G.js",
     "name": "OnlineVastu",
     "src": "src/pages/OnlineVastu.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/RahuKaal.jsx": {
-    "file": "assets/RahuKaal-CZUKIiHP.js",
+    "file": "assets/RahuKaal-BMRmc4Sw.js",
     "name": "RahuKaal",
     "src": "src/pages/RahuKaal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
+      "_Icons-dzqPPLpJ.js",
       "src/pages/NotFound.jsx",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js"
     ]
   },
   "src/pages/RashiCalculator.jsx": {
-    "file": "assets/RashiCalculator-MGOmZyML.js",
+    "file": "assets/RashiCalculator-CmzGK6l7.js",
     "name": "RashiCalculator",
     "src": "src/pages/RashiCalculator.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_nakshatraInfo-CxZtZiAk.js",
       "_jyotish-CHXlTyId.js"
     ]
   },
   "src/pages/Rashifal.jsx": {
-    "file": "assets/Rashifal-C2yftNRd.js",
+    "file": "assets/Rashifal-BOM52X7B.js",
     "name": "Rashifal",
     "src": "src/pages/Rashifal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_jyotish-CHXlTyId.js",
       "_planets-AbZunowQ.js",
       "src/pages/NotFound.jsx"
     ]
   },
   "src/pages/SadeSati.jsx": {
-    "file": "assets/SadeSati-DsUb7gIz.js",
+    "file": "assets/SadeSati-yCJPHa4I.js",
     "name": "SadeSati",
     "src": "src/pages/SadeSati.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_planets-AbZunowQ.js"
     ]
   },
+  "src/pages/ShubhMuhurat.jsx": {
+    "file": "assets/ShubhMuhurat-C2iSXfkG.js",
+    "name": "ShubhMuhurat",
+    "src": "src/pages/ShubhMuhurat.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
+      "_panchang-CDVuMLKN.js",
+      "_dailyPanchang-Bw6DOa6J.js",
+      "_festivals-Bmv7naFW.js",
+      "_jyotish-CHXlTyId.js",
+      "_planets-AbZunowQ.js"
+    ]
+  },
   "src/pages/TithiYear.jsx": {
-    "file": "assets/TithiYear-WWGnvWDE.js",
+    "file": "assets/TithiYear-DM-YVB_S.js",
     "name": "TithiYear",
     "src": "src/pages/TithiYear.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_panchang-CDVuMLKN.js",
       "_dailyPanchang-Bw6DOa6J.js",
       "_jyotish-CHXlTyId.js"
     ]
   },
   "src/pages/VahanMuhurat.jsx": {
-    "file": "assets/VahanMuhurat-LL3QrmTR.js",
+    "file": "assets/VahanMuhurat-COeD2igR.js",
     "name": "VahanMuhurat",
     "src": "src/pages/VahanMuhurat.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_muhurat-pD9FLBAk.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
       "_panchang-CDVuMLKN.js",
       "_jyotish-CHXlTyId.js",
       "_dailyPanchang-Bw6DOa6J.js",
@@ -641,55 +679,55 @@
     ]
   },
   "src/pages/Vastu.jsx": {
-    "file": "assets/Vastu-BIj9CN42.js",
+    "file": "assets/Vastu-DCR-NbG8.js",
     "name": "Vastu",
     "src": "src/pages/Vastu.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/Vedic.jsx": {
-    "file": "assets/Vedic-DbsrvF_l.js",
+    "file": "assets/Vedic-C8as4thl.js",
     "name": "Vedic",
     "src": "src/pages/Vedic.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_BookingForm-B2qRYKJc.js"
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_BookingForm-ssYiL11O.js"
     ]
   },
   "src/pages/Videos.jsx": {
-    "file": "assets/Videos-DyKi52FB.js",
+    "file": "assets/Videos-KnVvTDkR.js",
     "name": "Videos",
     "src": "src/pages/Videos.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
       "_videos-B48XKARS.js"
     ]
   },
   "src/pages/VivahMuhurat.jsx": {
-    "file": "assets/VivahMuhurat-B4Ac9mcP.js",
+    "file": "assets/VivahMuhurat-C_K2HnrH.js",
     "name": "VivahMuhurat",
     "src": "src/pages/VivahMuhurat.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_muhurat-pD9FLBAk.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_muhurat-u57gDteA.js",
       "_panchang-CDVuMLKN.js",
       "_dailyPanchang-Bw6DOa6J.js",
       "_jyotish-CHXlTyId.js",
@@ -698,31 +736,31 @@
     ]
   },
   "src/pages/YantraDetail.jsx": {
-    "file": "assets/YantraDetail-BG8JUzPc.js",
+    "file": "assets/YantraDetail-diftKWin.js",
     "name": "YantraDetail",
     "src": "src/pages/YantraDetail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Icons-DfFDYf2N.js",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_Yantra-DwCtB-2U.js",
+      "_Icons-dzqPPLpJ.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_Yantra-D1Wrw-y4.js",
       "_yantraI18n-BtQ8xmNS.js",
       "src/pages/NotFound.jsx"
     ]
   },
   "src/pages/YantraShop.jsx": {
-    "file": "assets/YantraShop-urFDR7Z7.js",
+    "file": "assets/YantraShop-B6ndFXSM.js",
     "name": "YantraShop",
     "src": "src/pages/YantraShop.jsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Layout-C8m4uUyh.js",
-      "_ui-7CXq-Tou.js",
-      "_Yantra-DwCtB-2U.js",
-      "_Icons-DfFDYf2N.js",
+      "_Layout-DHnMbYuQ.js",
+      "_ui-D2w8DJtY.js",
+      "_Yantra-D1Wrw-y4.js",
+      "_Icons-dzqPPLpJ.js",
       "_yantraI18n-BtQ8xmNS.js"
     ]
   }
