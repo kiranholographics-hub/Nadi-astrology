@@ -117,6 +117,16 @@ export const MUNDAN_TITHIS = [1, 2, 4, 6, 9, 10, 12, 16, 17, 19, 21, 24, 26];
 // Monday, Wednesday, Thursday and Friday.
 export const MUNDAN_WEEKDAYS = [1, 3, 4, 5];
 
+// Annaprashan (first solid food): the movable, light, soft and fixed nakshatras — Ashwini, Rohini,
+// Mrigashira, Punarvasu, Pushya, Uttara Phalguni, Hasta, Chitra, Swati, Anuradha, Uttarashadha, Shravana,
+// Dhanishtha, Shatabhisha, Uttara Bhadrapada, Revati.
+export const ANNAPRASHAN_NAKSHATRAS = [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26];
+// Dwitiya, Tritiya, Panchami, Saptami, Dashami and Trayodashi of both halves, and Purnima
+// (this set reproduces the published January–March 2026 annaprashan lists).
+export const ANNAPRASHAN_TITHIS = [1, 2, 4, 6, 9, 12, 14, 16, 17, 19, 21, 24, 27];
+// Monday, Wednesday, Thursday and Friday.
+export const ANNAPRASHAN_WEEKDAYS = [1, 3, 4, 5];
+
 const ALL_BLOCKS = ['chaturmas', 'adhik', 'kharmas', 'asta'];
 const RULES = {
   vivah: { nakshatras: VIVAH_NAKSHATRAS, tithis: VIVAH_TITHIS, weekdays: null, blocks: ALL_BLOCKS },
@@ -124,6 +134,8 @@ const RULES = {
   // A vehicle can be bought in any month; only Adhik maas and Pitru Paksha are avoided.
   vahan: { nakshatras: VAHAN_NAKSHATRAS, tithis: VAHAN_TITHIS, weekdays: VAHAN_WEEKDAYS, blocks: ['adhik', 'pitru'] },
   // As in the published lists, mundan is avoided in Chaturmas and Adhik maas but not in Kharmas.
+  // Annaprashan follows the child's age (6th or 8th month for a boy, 5th or 7th for a girl), so only Adhik maas is avoided.
+  annaprashan: { nakshatras: ANNAPRASHAN_NAKSHATRAS, tithis: ANNAPRASHAN_TITHIS, weekdays: ANNAPRASHAN_WEEKDAYS, blocks: ['adhik'] },
   mundan: { nakshatras: MUNDAN_NAKSHATRAS, tithis: MUNDAN_TITHIS, weekdays: MUNDAN_WEEKDAYS, blocks: ['chaturmas', 'adhik'] },
 };
 
@@ -132,6 +144,7 @@ export const grihaPraveshMuhurats = (year, city) => muhurats('griha', year, city
 
 export const vahanMuhurats = (year, city) => muhurats('vahan', year, city);
 export const mundanMuhurats = (year, city) => muhurats('mundan', year, city);
+export const annaprashanMuhurats = (year, city) => muhurats('annaprashan', year, city);
 function muhurats(kind, year, city) {
   const rules = RULES[kind];
   const key = `${kind}|${year}|${city.id}`;

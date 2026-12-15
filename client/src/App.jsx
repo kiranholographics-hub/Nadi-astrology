@@ -69,6 +69,8 @@ const FreeKundli = page('pages/FreeKundli.jsx', () => import('./pages/FreeKundli
 const VivahMuhurat = page('pages/VivahMuhurat.jsx', () => import('./pages/VivahMuhurat.jsx'));
 const GrihaPravesh = page('pages/GrihaPravesh.jsx', () => import('./pages/GrihaPravesh.jsx'));
 const VahanMuhurat = page('pages/VahanMuhurat.jsx', () => import('./pages/VahanMuhurat.jsx'));
+const AnnaprashanMuhurat = page('pages/AnnaprashanMuhurat.jsx', () => import('./pages/AnnaprashanMuhurat.jsx'));
+const ShubhMuhurat = page('pages/ShubhMuhurat.jsx', () => import('./pages/ShubhMuhurat.jsx'));
 const MundanMuhurat = page('pages/MundanMuhurat.jsx', () => import('./pages/MundanMuhurat.jsx'));
 const FestivalHub = page('pages/Festivals.jsx', () => import('./pages/Festivals.jsx'), 'FestivalHub');
 const FestivalPage = page('pages/Festivals.jsx', () => import('./pages/Festivals.jsx'), 'FestivalPage');
@@ -111,6 +113,8 @@ const SITE_ROUTES = [
   { path: 'griha-pravesh-muhurat-2027', element: <GrihaPravesh />, page: GrihaPravesh },
   { path: 'vahan-kharid-muhurat-2027', element: <VahanMuhurat />, page: VahanMuhurat },
   { path: 'mundan-muhurat-2027', element: <MundanMuhurat />, page: MundanMuhurat },
+  { path: 'annaprashan-muhurat-2027', element: <AnnaprashanMuhurat />, page: AnnaprashanMuhurat },
+  { path: 'shubh-muhurat-2027', element: <ShubhMuhurat />, page: ShubhMuhurat },
   { path: 'numerology-calculator', element: <NumerologyCalculator />, page: NumerologyCalculator },
   { path: 'numerology/:slug', element: <NumerologyRoute />, page: NumerologyRoute },
   { path: 'manglik-dosha-calculator', element: <Manglik />, page: Manglik },
