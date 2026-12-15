@@ -17,7 +17,10 @@ let renderer; // Promise<bundle module | null>
 function loadRenderer() {
   if (!renderer) {
     renderer = fs.existsSync(BUNDLE)
-      ? import(pathToFileURL(BUNDLE).href).then((m) => m).catch((err) => {
+      ? import(pathToFileURL(BUNDLE).href).then(async (m) => {
+          await m.ready; // page files load in the background; wait for them once
+          return m;
+        }).catch((err) => {
           console.error('[ssr] bundle failed to load:', err.message);
           return null;
         })
@@ -68,6 +71,29 @@ async function loadData(p) {
   return JSON.parse(JSON.stringify(data));
 }
 
+// Vite's build manifest: which JS files a page needs, so the browser can fetch the page's own file
+// alongside the main one instead of after it.
+const MANIFEST = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../ssr/manifest.json');
+let manifest; // object, or {} when missing
+function pagePreloads(file) {
+  if (manifest === undefined) {
+    try {
+      manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+    } catch {
+      manifest = {};
+    }
+  }
+  const files = new Set();
+  const walk = (key) => {
+    const chunk = manifest[key];
+    if (!chunk || chunk.isEntry || files.has(chunk.file)) return;
+    files.add(chunk.file);
+    (chunk.imports || []).forEach(walk);
+  };
+  if (file) walk(file);
+  return [...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('\n    ');
+}
+
 // Safe inside <script>: no "</script>" and no JS line separators.
 const safeJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
@@ -83,7 +109,8 @@ export async function renderPage(url, bare) {
     const ld = (mod.takeJsonLd ? mod.takeJsonLd() : [])
       .map(([id, v]) => `<script type="application/ld+json" id="ld-${id}">${safeJson(v)}</script>`)
       .join('\n    ');
-    return { html, ld, script: `<script>window.__INITIAL_DATA__=${safeJson(data)}</script>` };
+    const preload = mod.pageFile ? pagePreloads(mod.pageFile(url.split('?')[0])) : '';
+    return { html, ld, preload, script: `<script>window.__INITIAL_DATA__=${safeJson(data)}</script>` };
   } catch (err) {
     console.error('[ssr] render failed for', url, '-', err.message);
     return null;
