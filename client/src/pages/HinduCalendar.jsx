@@ -153,6 +153,7 @@ function MonthPage({ m }) {
           {prev && <Link to={`${base}/${MONTH_SLUGS[prev - 1]}`} className="btn-ghost">‹ {t(`Hindu Calendar ${MONTH.en[prev - 1]} ${CAL_YEAR}`, `${MONTH.hi[prev - 1]} ${CAL_YEAR}`)}</Link>}
           {next && <Link to={`${base}/${MONTH_SLUGS[next - 1]}`} className="btn-ghost">{t(`Hindu Calendar ${MONTH.en[next - 1]} ${CAL_YEAR}`, `${MONTH.hi[next - 1]} ${CAL_YEAR}`)} ›</Link>}
           <Link to={`/ekadashi-${CAL_YEAR}`} className="btn-ghost">{t(`Ekadashi ${CAL_YEAR}`, `एकादशी ${CAL_YEAR}`)}</Link>
+          <Link to={`/pradosh-vrat-${CAL_YEAR}`} className="btn-ghost">{t(`Pradosh Vrat ${CAL_YEAR}`, `प्रदोष व्रत ${CAL_YEAR}`)}</Link>
           <Link to="/vedic-astrology" className="btn">{t('Ask for a muhurat', 'मुहूर्त पूछें')}</Link>
         </div>
       </section>
@@ -246,6 +247,7 @@ function YearPage() {
       <section className="section-tight">
         <div className="wrap row center" style={{ '--gap': '12px', justifyContent: 'center' }}>
           <Link to={`/ekadashi-${CAL_YEAR}`} className="btn-ghost">{t(`Ekadashi ${CAL_YEAR}`, `एकादशी ${CAL_YEAR}`)}</Link>
+          <Link to={`/pradosh-vrat-${CAL_YEAR}`} className="btn-ghost">{t(`Pradosh Vrat ${CAL_YEAR}`, `प्रदोष व्रत ${CAL_YEAR}`)}</Link>
           <Link to={`/purnima-amavasya-${CAL_YEAR}`} className="btn-ghost">{t(`Purnima & Amavasya ${CAL_YEAR}`, `पूर्णिमा और अमावस्या ${CAL_YEAR}`)}</Link>
           <Link to="/aaj-ka-panchang" className="btn-ghost">{t('Aaj Ka Panchang', 'आज का पंचांग')}</Link>
         </div>
