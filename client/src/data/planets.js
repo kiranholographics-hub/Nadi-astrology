@@ -84,3 +84,22 @@ export function rahuLongitude(jd) {
   const node = 125.0445479 - 1934.1362891 * T + 0.0020754 * T * T;
   return norm(node - ayanamsa(jde));
 }
+
+// Retrograde (vakri) and direct (margi) stations between two JDs: [{ jd, retro }]. The planet
+// model is approximate, so a station date can be a few days out; treat it as "about".
+export function stations(body, jd0, jd1) {
+  const speed = (jd) => {
+    let d = planetLongitude(body, jd + 0.5) - planetLongitude(body, jd - 0.5);
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    return d;
+  };
+  const out = [];
+  let prev = speed(jd0);
+  for (let jd = jd0 + 1; jd <= jd1; jd += 1) {
+    const s = speed(jd);
+    if ((s < 0) !== (prev < 0)) out.push({ jd, retro: s < 0 });
+    prev = s;
+  }
+  return out;
+}
