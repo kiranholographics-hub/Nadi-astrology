@@ -71,6 +71,7 @@ const GrihaPravesh = page('pages/GrihaPravesh.jsx', () => import('./pages/GrihaP
 const VahanMuhurat = page('pages/VahanMuhurat.jsx', () => import('./pages/VahanMuhurat.jsx'));
 const AnnaprashanMuhurat = page('pages/AnnaprashanMuhurat.jsx', () => import('./pages/AnnaprashanMuhurat.jsx'));
 const ShubhMuhurat = page('pages/ShubhMuhurat.jsx', () => import('./pages/ShubhMuhurat.jsx'));
+const Gochar = page('pages/Gochar.jsx', () => import('./pages/Gochar.jsx'));
 const MundanMuhurat = page('pages/MundanMuhurat.jsx', () => import('./pages/MundanMuhurat.jsx'));
 const FestivalHub = page('pages/Festivals.jsx', () => import('./pages/Festivals.jsx'), 'FestivalHub');
 const FestivalPage = page('pages/Festivals.jsx', () => import('./pages/Festivals.jsx'), 'FestivalPage');
@@ -115,6 +116,7 @@ const SITE_ROUTES = [
   { path: 'mundan-muhurat-2027', element: <MundanMuhurat />, page: MundanMuhurat },
   { path: 'annaprashan-muhurat-2027', element: <AnnaprashanMuhurat />, page: AnnaprashanMuhurat },
   { path: 'shubh-muhurat-2027', element: <ShubhMuhurat />, page: ShubhMuhurat },
+  ...['shani-gochar-2027', 'guru-gochar-2027', 'rahu-ketu-gochar-2027'].map((slug) => ({ path: slug, element: <Gochar slug={slug} />, page: Gochar })),
   { path: 'numerology-calculator', element: <NumerologyCalculator />, page: NumerologyCalculator },
   { path: 'numerology/:slug', element: <NumerologyRoute />, page: NumerologyRoute },
   { path: 'manglik-dosha-calculator', element: <Manglik />, page: Manglik },

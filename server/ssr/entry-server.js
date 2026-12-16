@@ -18514,48 +18514,49 @@ function page(file, load2, name = "default") {
   ALL.push(Page);
   return Page;
 }
-const Home = page("pages/Home.jsx", () => import("./assets/Home-6ZExw608.js"));
-const Nadi = page("pages/Nadi.jsx", () => import("./assets/Nadi-BhoJMEvU.js"));
-const Vedic = page("pages/Vedic.jsx", () => import("./assets/Vedic-DJtxfGB2.js"));
-const KPPrashna = page("pages/KPPrashna.jsx", () => import("./assets/KPPrashna-D6vBlJrM.js"));
-const Vastu = page("pages/Vastu.jsx", () => import("./assets/Vastu-BUVqbCsU.js"));
-const YantraShop = page("pages/YantraShop.jsx", () => import("./assets/YantraShop-XIFqX4Ao.js"));
-const YantraDetail = page("pages/YantraDetail.jsx", () => import("./assets/YantraDetail-D_mMmQOV.js"));
-const Videos = page("pages/Videos.jsx", () => import("./assets/Videos-Cwz-rvCF.js"));
-const About = page("pages/About.jsx", () => import("./assets/About-Bm9f1uao.js"));
-const Cart = page("pages/Cart.jsx", () => import("./assets/Cart-Fcoh5oq5.js"));
-const NotFound = page("pages/NotFound.jsx", () => import("./assets/NotFound-BsP07LOL.js"));
-const Book = page("pages/Book.jsx", () => import("./assets/Book-CE9as-0n.js"));
-const KundliMilan = page("pages/KundliMilan.jsx", () => import("./assets/KundliMilan-CSXzpoMV.js"));
-const OnlineVastu = page("pages/OnlineVastu.jsx", () => import("./assets/OnlineVastu-CjHdFqZs.js"));
-const Contact = page("pages/Contact.jsx", () => import("./assets/Contact-DGUy0mWk.js"));
-const FaqPage = page("pages/FaqPage.jsx", () => import("./assets/FaqPage-C4jymSCM.js"));
-const BlogList = page("pages/Blog.jsx", () => import("./assets/Blog-Cshp4_w8.js"), "BlogList");
-const BlogPost = page("pages/Blog.jsx", () => import("./assets/Blog-Cshp4_w8.js"), "BlogPost");
-const Legal = page("pages/Legal.jsx", () => import("./assets/Legal-CUF0FGIW.js"));
-const Gallery = page("pages/Gallery.jsx", () => import("./assets/Gallery-Bw_Fkpjh.js"));
-const CountryPage = page("pages/CountryPage.jsx", () => import("./assets/CountryPage-DjYED1kU.js"));
-const RahuKaal = page("pages/RahuKaal.jsx", () => import("./assets/RahuKaal-BeAhwhW3.js"));
-const RashiCalculator = page("pages/RashiCalculator.jsx", () => import("./assets/RashiCalculator-DovBIo9K.js"));
-const AajKaPanchang = page("pages/AajKaPanchang.jsx", () => import("./assets/AajKaPanchang-Dudi33zF.js"));
-const TithiYear = page("pages/TithiYear.jsx", () => import("./assets/TithiYear-CN0BkutK.js"));
-const Nakshatra = page("pages/Nakshatra.jsx", () => import("./assets/Nakshatra-CPB93YXH.js"));
-const SadeSati = page("pages/SadeSati.jsx", () => import("./assets/SadeSati-DwnDUub_.js"));
-const Rashifal = page("pages/Rashifal.jsx", () => import("./assets/Rashifal-CPeLR4CJ.js"));
-const NumerologyCalculator = page("pages/Numerology.jsx", () => import("./assets/Numerology-BQRVr-si.js"));
-const NumerologyRoute = page("pages/Numerology.jsx", () => import("./assets/Numerology-BQRVr-si.js"), "NumerologyRoute");
-const FreeKundli = page("pages/FreeKundli.jsx", () => import("./assets/FreeKundli-SnWV1kXQ.js"));
-const VivahMuhurat = page("pages/VivahMuhurat.jsx", () => import("./assets/VivahMuhurat-DM8T4MmT.js"));
-const GrihaPravesh = page("pages/GrihaPravesh.jsx", () => import("./assets/GrihaPravesh-BUPrTNeI.js"));
-const VahanMuhurat = page("pages/VahanMuhurat.jsx", () => import("./assets/VahanMuhurat-CTg4x0e4.js"));
-const AnnaprashanMuhurat = page("pages/AnnaprashanMuhurat.jsx", () => import("./assets/AnnaprashanMuhurat-C4owxiMD.js"));
-const ShubhMuhurat = page("pages/ShubhMuhurat.jsx", () => import("./assets/ShubhMuhurat-Bj39gBLY.js"));
-const MundanMuhurat = page("pages/MundanMuhurat.jsx", () => import("./assets/MundanMuhurat-TlbG4ef9.js"));
-const FestivalHub = page("pages/Festivals.jsx", () => import("./assets/Festivals-DRRNIun_.js"), "FestivalHub");
-const FestivalPage = page("pages/Festivals.jsx", () => import("./assets/Festivals-DRRNIun_.js"), "FestivalPage");
-const Manglik = page("pages/Manglik.jsx", () => import("./assets/Manglik-BEE3_ZqS.js"));
-const GunaMilan = page("pages/GunaMilan.jsx", () => import("./assets/GunaMilan-DOFC9sEP.js"));
-const HinduCalendar = page("pages/HinduCalendar.jsx", () => import("./assets/HinduCalendar-DsnJOTH0.js"));
+const Home = page("pages/Home.jsx", () => import("./assets/Home-0ntgmm-I.js"));
+const Nadi = page("pages/Nadi.jsx", () => import("./assets/Nadi-B8T5ZGOn.js"));
+const Vedic = page("pages/Vedic.jsx", () => import("./assets/Vedic-BZ40A1JB.js"));
+const KPPrashna = page("pages/KPPrashna.jsx", () => import("./assets/KPPrashna-Brck3LCt.js"));
+const Vastu = page("pages/Vastu.jsx", () => import("./assets/Vastu-DDKl7RsM.js"));
+const YantraShop = page("pages/YantraShop.jsx", () => import("./assets/YantraShop-DyOTn7pD.js"));
+const YantraDetail = page("pages/YantraDetail.jsx", () => import("./assets/YantraDetail-kJadUBTY.js"));
+const Videos = page("pages/Videos.jsx", () => import("./assets/Videos-Bnr_2cjL.js"));
+const About = page("pages/About.jsx", () => import("./assets/About-CAEUzI_e.js"));
+const Cart = page("pages/Cart.jsx", () => import("./assets/Cart-DBGG1MNk.js"));
+const NotFound = page("pages/NotFound.jsx", () => import("./assets/NotFound-ralOWFNB.js"));
+const Book = page("pages/Book.jsx", () => import("./assets/Book-CoV6H8oq.js"));
+const KundliMilan = page("pages/KundliMilan.jsx", () => import("./assets/KundliMilan-vFgP0UpL.js"));
+const OnlineVastu = page("pages/OnlineVastu.jsx", () => import("./assets/OnlineVastu-BFkcCCgq.js"));
+const Contact = page("pages/Contact.jsx", () => import("./assets/Contact-D5v00uWu.js"));
+const FaqPage = page("pages/FaqPage.jsx", () => import("./assets/FaqPage-C17uytRx.js"));
+const BlogList = page("pages/Blog.jsx", () => import("./assets/Blog-DMWaHUxh.js"), "BlogList");
+const BlogPost = page("pages/Blog.jsx", () => import("./assets/Blog-DMWaHUxh.js"), "BlogPost");
+const Legal = page("pages/Legal.jsx", () => import("./assets/Legal-b4_tfd8X.js"));
+const Gallery = page("pages/Gallery.jsx", () => import("./assets/Gallery-D1uKg36c.js"));
+const CountryPage = page("pages/CountryPage.jsx", () => import("./assets/CountryPage-Cz3HzHIw.js"));
+const RahuKaal = page("pages/RahuKaal.jsx", () => import("./assets/RahuKaal-DnzSmgKL.js"));
+const RashiCalculator = page("pages/RashiCalculator.jsx", () => import("./assets/RashiCalculator-BVjJnSoY.js"));
+const AajKaPanchang = page("pages/AajKaPanchang.jsx", () => import("./assets/AajKaPanchang-BlKdltUk.js"));
+const TithiYear = page("pages/TithiYear.jsx", () => import("./assets/TithiYear-CCv-et-B.js"));
+const Nakshatra = page("pages/Nakshatra.jsx", () => import("./assets/Nakshatra-BoUKpmhi.js"));
+const SadeSati = page("pages/SadeSati.jsx", () => import("./assets/SadeSati-DJDo-lRE.js"));
+const Rashifal = page("pages/Rashifal.jsx", () => import("./assets/Rashifal-CAzzI0h7.js"));
+const NumerologyCalculator = page("pages/Numerology.jsx", () => import("./assets/Numerology-DLnN7NmK.js"));
+const NumerologyRoute = page("pages/Numerology.jsx", () => import("./assets/Numerology-DLnN7NmK.js"), "NumerologyRoute");
+const FreeKundli = page("pages/FreeKundli.jsx", () => import("./assets/FreeKundli-D5aLslS_.js"));
+const VivahMuhurat = page("pages/VivahMuhurat.jsx", () => import("./assets/VivahMuhurat-Dk4XQnsk.js"));
+const GrihaPravesh = page("pages/GrihaPravesh.jsx", () => import("./assets/GrihaPravesh-Cd3Y4lNI.js"));
+const VahanMuhurat = page("pages/VahanMuhurat.jsx", () => import("./assets/VahanMuhurat-EpfiGhNn.js"));
+const AnnaprashanMuhurat = page("pages/AnnaprashanMuhurat.jsx", () => import("./assets/AnnaprashanMuhurat-CECw5d50.js"));
+const ShubhMuhurat = page("pages/ShubhMuhurat.jsx", () => import("./assets/ShubhMuhurat-D3uEbsnX.js"));
+const Gochar = page("pages/Gochar.jsx", () => import("./assets/Gochar-Db8IirEI.js"));
+const MundanMuhurat = page("pages/MundanMuhurat.jsx", () => import("./assets/MundanMuhurat-FN-BVLyl.js"));
+const FestivalHub = page("pages/Festivals.jsx", () => import("./assets/Festivals-B377EEiw.js"), "FestivalHub");
+const FestivalPage = page("pages/Festivals.jsx", () => import("./assets/Festivals-B377EEiw.js"), "FestivalPage");
+const Manglik = page("pages/Manglik.jsx", () => import("./assets/Manglik-Yil0xFRa.js"));
+const GunaMilan = page("pages/GunaMilan.jsx", () => import("./assets/GunaMilan-MzCi0k3O.js"));
+const HinduCalendar = page("pages/HinduCalendar.jsx", () => import("./assets/HinduCalendar-CzN-ZllT.js"));
 const AdminApp = reactExports.lazy(() => import("./assets/AdminApp-2b1JpvZx.js"));
 const SITE_ROUTES = [
   { index: true, element: /* @__PURE__ */ jsxRuntimeExports.jsx(Home, {}), page: Home },
@@ -18591,6 +18592,7 @@ const SITE_ROUTES = [
   { path: "mundan-muhurat-2027", element: /* @__PURE__ */ jsxRuntimeExports.jsx(MundanMuhurat, {}), page: MundanMuhurat },
   { path: "annaprashan-muhurat-2027", element: /* @__PURE__ */ jsxRuntimeExports.jsx(AnnaprashanMuhurat, {}), page: AnnaprashanMuhurat },
   { path: "shubh-muhurat-2027", element: /* @__PURE__ */ jsxRuntimeExports.jsx(ShubhMuhurat, {}), page: ShubhMuhurat },
+  ...["shani-gochar-2027", "guru-gochar-2027", "rahu-ketu-gochar-2027"].map((slug) => ({ path: slug, element: /* @__PURE__ */ jsxRuntimeExports.jsx(Gochar, { slug }), page: Gochar })),
   { path: "numerology-calculator", element: /* @__PURE__ */ jsxRuntimeExports.jsx(NumerologyCalculator, {}), page: NumerologyCalculator },
   { path: "numerology/:slug", element: /* @__PURE__ */ jsxRuntimeExports.jsx(NumerologyRoute, {}), page: NumerologyRoute },
   { path: "manglik-dosha-calculator", element: /* @__PURE__ */ jsxRuntimeExports.jsx(Manglik, {}), page: Manglik },

@@ -228,6 +228,7 @@ function RashifalIndex() {
             </table>
           </div>
           <p className="muted" style={{ fontSize: 14, margin: 0 }}>{t('Retrograde planets can step back into the previous sign, which is why Jupiter and Saturn each appear more than once. Rahu stays in Capricorn for the whole year.', 'वक्री ग्रह पिछली राशि में लौट सकते हैं, इसीलिए गुरु और शनि एक से अधिक बार दिखते हैं। राहु पूरे वर्ष मकर में रहता है।')}</p>
+          <p style={{ margin: 0 }}>{t('Each planet in detail, with retrograde dates and its effect on all twelve signs: ', 'हर ग्रह विस्तार से, वक्री तारीखों और बारहों राशियों पर प्रभाव के साथ: ')}<Link to={`/shani-gochar-${Y}`}>{t(`Shani gochar ${Y}`, `शनि गोचर ${Y}`)}</Link>{' · '}<Link to={`/guru-gochar-${Y}`}>{t(`Guru gochar ${Y}`, `गुरु गोचर ${Y}`)}</Link>{' · '}<Link to={`/rahu-ketu-gochar-${Y}`}>{t(`Rahu Ketu gochar ${Y}`, `राहु केतु गोचर ${Y}`)}</Link></p>
         </div>
       </section>
       <section className="band">
